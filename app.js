@@ -63,7 +63,7 @@ function keepaliveCard(){
   <p class="note">Τελευταίο χειροκίνητο πάτημα: <b id="keepaliveLastPressed">${safe(time)}</b></p>
   <p class="keepalive-countdown" id="keepaliveCountdown" role="status" aria-live="polite">${safe(keepaliveTimingText())}</p>
   <button class="btn secondary" type="button" data-do="checkDatabase" ${keepaliveBusy?'disabled':''}>↻ Keep Alive τώρα</button>
-  <button class="btn secondary" type="button" data-do="toggleKeepaliveAlerts">${subscribed?'🔔 Απενεργοποίηση υπενθύμισης':'🔔 Ενεργοποίηση push Keep Alive'}</button>
+
   <p class="note">Μία υπενθύμιση push στην 4η ημέρα, μόνο σε συσκευές Admin που την έχουν ενεργοποιήσει. Ο αυτόματος ημερήσιος keep-alive συνεχίζεται ανεξάρτητα· το 5ήμερο μετρά μόνο τα πατήματα αυτού του κουμπιού.</p>
  </section>`;
 }
@@ -426,7 +426,7 @@ async function downloadFileBackup(button){
 
 function themeSettings(){
  const colors=`<section class="card settings-compact"><h2>🎨 Εμφάνιση</h2><div class="theme-options">${Object.entries(themes).map(([k,v])=>`<button type="button" class="theme-option theme-${k}" data-theme="${k}" aria-pressed="${k===chosenTheme}">${v}${k===chosenTheme?' ✓':''}</button>`).join('')}</div></section>`;
- const notifications=`<section class="card voltes-push-card" aria-labelledby="voltesPushHeading"><div class="voltes-push-heading"><span aria-hidden="true">🔔</span><h2 id="voltesPushHeading">Ειδοποιήσεις βόλτας & καιρού</h2></div><p id="voltesPushState" role="status" class="muted">Push για νέες βόλτες και προειδοποιήσεις βροχής πριν από προγραμματισμένες διαδρομές.</p><div class="voltes-push-actions" role="group" aria-label="Ειδοποιήσεις νέας βόλτας"><button type="button" class="btn" id="voltesPushEnable" aria-pressed="false">Ενεργοποίηση</button><button type="button" class="btn secondary" id="voltesPushDisable" aria-pressed="false">Απενεργοποίηση</button></div></section>`;
+ const notifications=`<section class="card voltes-push-card" aria-labelledby="voltesPushHeading"><div class="voltes-push-heading"><span aria-hidden="true">🔔</span><h2 id="voltesPushHeading">Ειδοποιήσεις βόλτας & καιρού</h2></div><p id="voltesPushState" role="status" class="muted">Push για νέες βόλτες και προειδοποιήσεις βροχής πριν από προγραμματισμένες διαδρομές.</p><div class="voltes-push-actions" role="group" aria-label="Ειδοποιήσεις νέας βόλτας"><button type="button" class="btn" id="voltesPushEnable" aria-pressed="false">Ενεργοποίηση</button><button type="button" class="btn secondary" id="voltesPushDisable" aria-pressed="false">Απενεργοποίηση</button></div>${admin?`<button class="btn secondary" type="button" data-do="toggleKeepaliveAlerts" style="width:100%;margin-top:8px" aria-pressed="${window.VoltesPush?.keepaliveAlertsActive?.()===true}">${window.VoltesPush?.keepaliveAlertsActive?.()===true?"✓ Keep Alive · μόνο Admin":"○ Keep Alive · μόνο Admin"}</button>`:""}</section>`;
  const adminPanel=admin?`
   <div class="settings-admin-primary">
    <button type="button" class="btn" data-go="new">+ Νέα βόλτα</button>
@@ -1098,7 +1098,7 @@ app.addEventListener('click',async e=>{
     toast('🔔 Η υπενθύμιση Keep Alive ενεργοποιήθηκε σε αυτή τη συσκευή.');
    }
   }catch(e){toast('Ειδοποίηση Keep Alive: '+(e?.message||'Αποτυχία'))}
-  finally{b.disabled=false}
+  finally{b.disabled=false;if(route==='settings')render()}
   break;
  }
  case 'adminLogout':if(admin){try{await api('logout')}catch{}admin=false;memberCredentialIds=null;adminIssuedRecovery=null;adminToken='';pin='';writeLocal('voltesAdminToken','');await refresh().catch(()=>{});navigate('settings')}break;
