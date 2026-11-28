@@ -79,7 +79,7 @@ function startupPushNotice(key,openSettings,enabled){
   let root=$("voltesPushPreferences");if(!root){root=document.createElement("div");root.id="voltesPushPreferences";button.parentElement.after(root);}
   if(root===prefRoot&&!force)return;prefRoot=root;
   const cred=readCredentials();const call=(action,fields={})=>{if(!cred)throw Error("Ενεργοποίησε πρώτα τις ειδοποιήσεις.");return request(action,{...cred,...fields});};
-  mountPushPreferences(root,[["ride","Νέες προγραμματισμένες βόλτες"],["weather","Προειδοποιήσεις βροχής / καιρού"]],()=>call("preferences"),disabled=>call("set_preferences",{disabled}));
+  mountPushPreferences(root,[["ride","Νέες προγραμματισμένες βόλτες"],["weather","Προειδοποιήσεις βροχής / καιρού"]],async()=>{const r=await call("preferences");setKeepaliveAlerts(r.keepalive===true);const b=document.querySelector('[data-do="toggleKeepaliveAlerts"]');if(b){const checked=active&&keepaliveAlerts;b.textContent=(checked?"✓":"○")+" Keep Alive · μόνο Admin";b.setAttribute("aria-pressed",String(checked));}return r;},disabled=>call("set_preferences",{disabled}));
  }
  function setMessage(message){lastMessage=message;updateUi()}
  function updateUi() {
