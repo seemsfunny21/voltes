@@ -1956,3 +1956,88 @@ html[data-theme] .game-title-legend .game-cosmetic-title{color:#fff3b4;backgroun
 .economy-wizard-actions>button{width:100%;min-width:0;white-space:normal;margin:0}
 .economy-wizard-hint{display:block;color:#abc6df;font-size:11px;line-height:1.35;margin:0 0 8px}
 
+
+/* Expanded profile collection: lightweight, static CSS only. */
+html[data-theme] .game-color-mint .game-identity-top h2{color:#a8f4cf}
+html[data-theme] .game-color-coral .game-identity-top h2{color:#ff9c8b}
+html[data-theme] .game-color-lavender .game-identity-top h2{color:#c8b7fa}
+html[data-theme] .game-color-lime .game-identity-top h2{color:#c4f16e}
+html[data-theme] .game-color-peach .game-identity-top h2{color:#ffc5a0}
+html[data-theme] .game-color-teal .game-identity-top h2{color:#45d1c5}
+html[data-theme] .game-color-sky .game-identity-top h2{color:#91cfff}
+html[data-theme] .game-color-rose .game-identity-top h2{color:#ff679e}
+html[data-theme] .game-color-amber .game-identity-top h2{color:#ffc35c}
+html[data-theme] .game-color-ice .game-identity-top h2{color:#c2f4ff}
+html[data-theme] .game-color-ivory .game-identity-top h2{color:#fff0d3}
+html[data-theme] .game-color-ruby .game-identity-top h2{color:#ff5874}
+html[data-theme] .game-color-emerald .game-identity-top h2{color:#36e4a0}
+html[data-theme] .game-color-sapphire .game-identity-top h2{color:#82a4ff}
+html[data-theme] .game-color-amethyst .game-identity-top h2{color:#bd8bff}
+html[data-theme] .game-frame-copper .game-identity-avatar{border:3px solid transparent;background:linear-gradient(145deg,#d99564,#233851,#d99564) border-box;box-shadow:0 0 0 1px #d99564,0 0 9px #d9956488}
+html[data-theme] .game-frame-mint .game-identity-avatar{border:3px solid transparent;background:linear-gradient(145deg,#8eefd0,#233851,#8eefd0) border-box;box-shadow:0 0 0 1px #8eefd0,0 0 9px #8eefd088}
+html[data-theme] .game-frame-rose .game-identity-avatar{border:3px solid transparent;background:linear-gradient(145deg,#f0a3b7,#233851,#f0a3b7) border-box;box-shadow:0 0 0 1px #f0a3b7,0 0 9px #f0a3b788}
+html[data-theme] .game-frame-bronze .game-identity-avatar{border:3px solid transparent;background:linear-gradient(145deg,#ba9363,#233851,#ba9363) border-box;box-shadow:0 0 0 1px #ba9363,0 0 9px #ba936388}
+html[data-theme] .game-frame-ocean .game-identity-avatar{border:3px solid transparent;background:conic-gradient(#5ba9fa,#172a43,#5ba9fa,#e9f5ff,#5ba9fa) border-box;box-shadow:0 0 0 1px #5ba9fa,0 0 9px #5ba9fa88}
+html[data-theme] .game-frame-jade .game-identity-avatar{border:3px solid transparent;background:conic-gradient(#56ce9e,#172a43,#56ce9e,#e9f5ff,#56ce9e) border-box;box-shadow:0 0 0 1px #56ce9e,0 0 9px #56ce9e88}
+html[data-theme] .game-frame-obsidian .game-identity-avatar{border:3px solid transparent;background:conic-gradient(#8993aa,#172a43,#8993aa,#e9f5ff,#8993aa) border-box;box-shadow:0 0 0 1px #8993aa,0 0 9px #8993aa88}
+html[data-theme] .game-frame-pearl .game-identity-avatar{border:3px solid transparent;background:conic-gradient(#f5e8ff,#172a43,#f5e8ff,#e9f5ff,#f5e8ff) border-box;box-shadow:0 0 0 1px #f5e8ff,0 0 9px #f5e8ff88}
+html[data-theme] .game-frame-ruby .game-identity-avatar{border:5px solid transparent;background:conic-gradient(#ff5274,#fff,#ff5274,#23304c,#ff5274) border-box;box-shadow:0 0 0 1px #ff5274,0 0 15px #ff527488}
+html[data-theme] .game-frame-sapphire .game-identity-avatar{border:5px solid transparent;background:conic-gradient(#728eff,#fff,#728eff,#23304c,#728eff) border-box;box-shadow:0 0 0 1px #728eff,0 0 15px #728eff88}
+html[data-theme] .game-frame-amethyst .game-identity-avatar{border:5px solid transparent;background:conic-gradient(#d6a0ff,#fff,#d6a0ff,#23304c,#d6a0ff) border-box;box-shadow:0 0 0 1px #d6a0ff,0 0 15px #d6a0ff88}
+html[data-theme] .game-frame-frost .game-identity-avatar{border:5px solid transparent;background:conic-gradient(#a2efff,#fff,#a2efff,#23304c,#a2efff) border-box;box-shadow:0 0 0 1px #a2efff,0 0 15px #a2efff88}
+html[data-theme] .game-frame-sun .game-identity-avatar{border:5px solid transparent;background:conic-gradient(from 204deg,#ffcf6e,#eaf6ff,#8ca5f9,#ffcf6e,#1b243e,#ffcf6e) border-box;box-shadow:0 0 0 1px #ffcf6e,0 0 15px #ffcf6e88}
+html[data-theme] .game-frame-emerald .game-identity-avatar{border:5px solid transparent;background:conic-gradient(from 221deg,#40ebaa,#eaf6ff,#8ca5f9,#40ebaa,#1b243e,#40ebaa) border-box;box-shadow:0 0 0 1px #40ebaa,0 0 15px #40ebaa88}
+html[data-theme] .game-frame-prism .game-identity-avatar{border:5px solid transparent;background:conic-gradient(from 238deg,#aee6ff,#eaf6ff,#8ca5f9,#aee6ff,#1b243e,#aee6ff) border-box;box-shadow:0 0 0 1px #aee6ff,0 0 15px #aee6ff88}
+html[data-theme] .game-frame-eclipse .game-identity-avatar{border:5px solid transparent;background:conic-gradient(from 255deg,#b698ff,#eaf6ff,#8ca5f9,#b698ff,#1b243e,#b698ff) border-box;box-shadow:0 0 0 1px #b698ff,0 0 15px #b698ff88}
+html[data-theme] .game-background-lagoon{background:radial-gradient(ellipse at 75% 65%,#68d3c866,transparent 58%),linear-gradient(145deg,#167477,#10374e)}
+html[data-theme] .game-background-meadow{background:radial-gradient(circle,#ffe69a88 0 1px,transparent 3px) 0 0/24px 24px,linear-gradient(145deg,#527b40,#153729)}
+html[data-theme] .game-background-rain{background:repeating-linear-gradient(110deg,transparent 0 17px,#c3e3ff38 18px 19px,transparent 20px 34px),linear-gradient(145deg,#465e79,#192941)}
+html[data-theme] .game-background-autumn{background:radial-gradient(ellipse at 80% 10%,#ffb56088,transparent 60%),linear-gradient(145deg,#9b5b39,#402f30)}
+html[data-theme] .game-background-winter{background:linear-gradient(145deg,transparent 55%,#e0f6ff70 56% 65%,transparent 66%),linear-gradient(145deg,#6a93ab,#253b56)}
+html[data-theme] .game-background-cherry{background:radial-gradient(ellipse,#ff9ad060 0 10%,transparent 14%) 0 0/45px 31px,linear-gradient(145deg,#8e557b,#392643)}
+html[data-theme] .game-background-oceanfloor{background:radial-gradient(circle at 75% 10%,#8ce9fb80,transparent 48%),linear-gradient(145deg,#155c88,#101f46)}
+html[data-theme] .game-background-canyon{background:repeating-linear-gradient(12deg,transparent 0 12px,#e6a07933 13px 15px,transparent 16px 27px),linear-gradient(145deg,#945b46,#39293b)}
+html[data-theme] .game-background-volcano{background:radial-gradient(ellipse at 80% 100%,#ff953b99,transparent 50%),linear-gradient(145deg,#8a3836,#311c35)}
+html[data-theme] .game-background-moon{background:radial-gradient(circle at 82% 26%,#eff4cf 0 8%,#e9ecbb44 9% 15%,transparent 23%),linear-gradient(145deg,#4b557a,#151a35)}
+html[data-theme] .game-background-neoncity{background:repeating-linear-gradient(90deg,transparent 0 18px,#eaa6ff50 19px 21px,transparent 22px 33px),linear-gradient(145deg,#4a3278,#10243b)}
+html[data-theme] .game-background-aurora{background:linear-gradient(130deg,transparent 10%,#74f3c877 27%,transparent 48%,#ac83f988 70%,transparent 90%),linear-gradient(145deg,#176d6c,#251948)}
+html[data-theme] .game-background-nebula{background:radial-gradient(ellipse at 78% 40%,#fd9bfa77,transparent 43%),radial-gradient(circle,#fff 1px,transparent 2px) 0 0/33px 39px,linear-gradient(145deg,#654d9d,#20194a)}
+html[data-theme] .game-background-mosaic{background:repeating-conic-gradient(#e4c18c40 0 25%,transparent 0 50%) 0 0/22px 22px,linear-gradient(145deg,#765e87,#30213b)}
+html[data-theme] .game-background-temple{background:repeating-linear-gradient(90deg,transparent 0 26px,#f9dc8660 27px 30px,transparent 31px 44px),linear-gradient(145deg,#8b6a36,#332749)}
+html[data-theme] .game-background-eclipse{background:radial-gradient(circle at 80% 45%,#151426 0 13%,#ffc871 14% 15%,#f6a96a44 16% 23%,transparent 30%),linear-gradient(145deg,#504272,#17142c)}
+html[data-theme] .game-effect-bubbles::before{background:radial-gradient(circle,transparent 0 4px,#8ce8ff80 5px 6px,transparent 7px) 0 0/35px 41px;opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-confetti::before{background:radial-gradient(circle,#ffd783aa 0 2px,transparent 3px) 0 0/29px 35px,radial-gradient(circle,#ff8aca99 0 2px,transparent 3px) 13px 6px/43px 31px;opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-leaves::before{background:radial-gradient(ellipse at 50% 50%,#87e6a290 0 12%,transparent 15%) 0 0/36px 22px;opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-rain::before{background:repeating-linear-gradient(115deg,transparent 0 17px,#84cfff70 18px 19px,transparent 20px 38px);opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-petals::before{background:radial-gradient(ellipse,#ffa6d790 0 12%,transparent 15%) 0 0/32px 38px;opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-embers::before{background:radial-gradient(circle,#ffb466b0 0 1px,transparent 4px) 0 0/25px 31px,radial-gradient(ellipse at 50% 100%,#ff682b66,transparent 60%);opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-mist::before{background:linear-gradient(0deg,#c7e0f860,transparent 48%,#c7e0f840 65%,transparent);opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-waves::before{background:repeating-radial-gradient(ellipse at 10% 110%,#59d3ef66 0 2px,transparent 4px 16px);opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-glitter::before{background:radial-gradient(circle,#ffe18b 0 1px,transparent 4px) 0 0/17px 19px;opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-crystal::before{background:repeating-linear-gradient(45deg,transparent 0 21px,#b8f5ff60 22px 23px,transparent 24px 39px),repeating-linear-gradient(-45deg,transparent 0 26px,#b8f5ff40 27px 28px,transparent 29px 47px);opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-rays::before{background:repeating-conic-gradient(from 25deg at 85% 50%,#ffe2a138 0 8deg,transparent 9deg 30deg);opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-matrix::before{background:repeating-linear-gradient(0deg,#71e6a533 0 1px,transparent 2px 14px),repeating-linear-gradient(90deg,#71e6a533 0 1px,transparent 2px 14px);opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-comets::before{background:repeating-linear-gradient(140deg,transparent 0 35px,#bddaff88 36px 38px,transparent 39px 75px);opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-prism::before{background:linear-gradient(115deg,transparent 8%,#ff81b966 18%,#f9d56d55 31%,#75e7c566 46%,#84aaff66 62%,transparent 85%);opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-lightning_gold::before{background:repeating-linear-gradient(130deg,transparent 0 42px,#ffda8290 43px 45px,transparent 46px 81px);opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-vortex::before{background:repeating-radial-gradient(ellipse at 70% 45%,transparent 0 8px,#b6a4ff55 9px 11px,transparent 12px 21px);opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-cosmic::before{background:radial-gradient(ellipse at 25% 80%,#70c9ff88,transparent 42%),radial-gradient(ellipse at 80% 30%,#f0b5ff88,transparent 40%),radial-gradient(circle,#fff 1px,transparent 2px) 0 0/31px 29px;opacity:.65;animation:none!important;pointer-events:none}
+html[data-theme] .game-effect-phoenix::before{background:radial-gradient(ellipse at 15% 100%,#ff672caa,transparent 48%),radial-gradient(ellipse at 85% 100%,#ffc05aaa,transparent 45%),repeating-conic-gradient(from 0deg at 50% 100%,#f98e6033 0 7deg,transparent 8deg 25deg);opacity:.65;animation:none!important;pointer-events:none}
+.game-profile-trophy[data-trophy="pred_trophy_cup_copper"]{border-color:hsl(24 72% 70%);background:linear-gradient(145deg,hsl(24 42% 34%),#162439);box-shadow:0 0 8px hsl(24 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_ribbon"]{border-color:hsl(61 72% 70%);background:linear-gradient(145deg,hsl(61 42% 34%),#162439);box-shadow:0 0 8px hsl(61 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_shield"]{border-color:hsl(98 72% 70%);background:linear-gradient(145deg,hsl(98 42% 34%),#162439);box-shadow:0 0 8px hsl(98 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_star"]{border-color:hsl(135 72% 70%);background:linear-gradient(145deg,hsl(135 42% 34%),#162439);box-shadow:0 0 8px hsl(135 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_crown"]{border-color:hsl(172 72% 70%);background:linear-gradient(145deg,hsl(172 42% 34%),#162439);box-shadow:0 0 8px hsl(172 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_compass"]{border-color:hsl(209 72% 70%);background:linear-gradient(145deg,hsl(209 42% 34%),#162439);box-shadow:0 0 8px hsl(209 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_laurel"]{border-color:hsl(246 72% 70%);background:linear-gradient(145deg,hsl(246 42% 34%),#162439);box-shadow:0 0 8px hsl(246 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_flame"]{border-color:hsl(283 72% 70%);background:linear-gradient(145deg,hsl(283 42% 34%),#162439);box-shadow:0 0 8px hsl(283 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_sword"]{border-color:hsl(320 72% 70%);background:linear-gradient(145deg,hsl(320 42% 34%),#162439);box-shadow:0 0 8px hsl(320 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_eagle"]{border-color:hsl(357 72% 70%);background:linear-gradient(145deg,hsl(357 42% 34%),#162439);box-shadow:0 0 8px hsl(357 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_crystal"]{border-color:hsl(34 72% 70%);background:linear-gradient(145deg,hsl(34 42% 34%),#162439);box-shadow:0 0 8px hsl(34 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_sun"]{border-color:hsl(71 72% 70%);background:linear-gradient(145deg,hsl(71 42% 34%),#162439);box-shadow:0 0 8px hsl(71 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_moon"]{border-color:hsl(108 72% 70%);background:linear-gradient(145deg,hsl(108 42% 34%),#162439);box-shadow:0 0 8px hsl(108 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_phoenix"]{border-color:hsl(145 72% 70%);background:linear-gradient(145deg,hsl(145 42% 34%),#162439);box-shadow:0 0 8px hsl(145 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_dragon"]{border-color:hsl(182 72% 70%);background:linear-gradient(145deg,hsl(182 42% 34%),#162439);box-shadow:0 0 8px hsl(182 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_comet"]{border-color:hsl(219 72% 70%);background:linear-gradient(145deg,hsl(219 42% 34%),#162439);box-shadow:0 0 8px hsl(219 70% 60% / .35)}
+.game-profile-trophy[data-trophy="pred_trophy_infinity"]{border-color:hsl(256 72% 70%);background:linear-gradient(145deg,hsl(256 42% 34%),#162439);box-shadow:0 0 8px hsl(256 70% 60% / .35)}
+.game-profile-trophy{display:inline-grid;place-items:center;vertical-align:middle;margin-left:5px;width:25px;height:25px;border:1px solid #d5bc80;border-radius:8px;font-size:15px;line-height:1;background:#23384d;text-shadow:none;color:#fff;white-space:nowrap;box-sizing:border-box}
