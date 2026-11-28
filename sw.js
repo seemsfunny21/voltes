@@ -1,8 +1,8 @@
 /* Cycling PWA offline shell and new-ride Web Push receiver. */
-const CACHE="podilasia-distinct-effects-20261128";
+const CACHE="podilasia-push-preferences-20261128";
 const ASSETS=[
   "./",'./index.html','./style.css?v=distinct-effects-20261128','./app.js?v=profile-variety-20261128',
-  './voltes-push.js?v=5','./completion.js','./strava-ocr.js?v=40',
+  './voltes-push.js?v=push-preferences-20261128','./completion.js','./strava-ocr.js?v=40',
   './config.js','./icon.svg?v=2','./hero-cyclist.webp','./manifest.webmanifest'
 ];
 self.addEventListener("install",event=>{
