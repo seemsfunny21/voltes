@@ -58,6 +58,29 @@ function startupPushNotice(key,openSettings,enabled){
    if(!response.ok||!result.ok)throw Error(result.error||"Η υπηρεσία Push δεν είναι διαθέσιμη.");
    return result;
  }
+ function mountPushPreferences(root,items,read,write){
+ if(!root)return;
+ const head=document.createElement("strong");head.textContent="Τι ειδοποιήσεις θέλεις;";
+ const note=document.createElement("small");note.textContent="Φόρτωση επιλογών…";note.style.display="block";note.setAttribute("role","status");
+ const list=document.createElement("div");list.style.cssText="display:grid;gap:5px;margin:8px 0";
+ const inputs=items.map(([key,label])=>{const row=document.createElement("label"),caption=document.createElement("span"),input=document.createElement("input");row.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid #477fbd55;border-radius:8px;font-size:13px;text-align:left";caption.textContent=label;input.type="checkbox";input.disabled=true;input.style.cssText="width:20px;height:20px;margin:0;flex:0 0 20px;accent-color:#69b7ff";row.append(caption,input);list.append(row);return {key,input};});
+ const save=document.createElement("button");save.type="button";save.textContent="Αποθήκευση επιλογών";save.style.cssText="width:100%;margin:4px 0 6px";save.disabled=true;
+ root.style.cssText="margin-top:12px;padding-top:10px;border-top:1px solid #477fbd55";root.replaceChildren(head,list,save,note);
+ let ready=false,busy=false;
+ const lock=()=>{save.disabled=!ready||busy;for(const {input} of inputs)input.disabled=!ready||busy};
+ const display=values=>{const set=new Set(values||[]);for(const {key,input} of inputs)input.checked=!set.has(key);};
+ async function load(){try{const r=await read();if(!root.isConnected)return;display(r.disabled);ready=true;note.textContent="Οι επιλογές ισχύουν για αυτή τη συσκευή.";}catch(e){note.textContent=e.message||"Δεν φορτώθηκαν οι επιλογές.";}finally{lock()}}
+ save.onclick=async()=>{if(!ready||busy)return;busy=true;lock();try{const r=await write(inputs.filter(x=>!x.input.checked).map(x=>x.key));display(r.disabled);note.textContent="✓ Αποθηκεύτηκαν.";}catch(e){note.textContent=e.message||"Δεν αποθηκεύτηκαν οι επιλογές.";}finally{busy=false;lock()}};
+ void load();
+}
+ let prefRoot=null;
+ function renderPushPrefs(force=false){
+  const button=$("voltesPushDisable");if(!button)return;
+  let root=$("voltesPushPreferences");if(!root){root=document.createElement("div");root.id="voltesPushPreferences";button.parentElement.after(root);}
+  if(root===prefRoot&&!force)return;prefRoot=root;
+  const cred=readCredentials();const call=(action,fields={})=>{if(!cred)throw Error("Ενεργοποίησε πρώτα τις ειδοποιήσεις.");return request(action,{...cred,...fields});};
+  mountPushPreferences(root,[["ride","Νέες προγραμματισμένες βόλτες"],["weather","Προειδοποιήσεις βροχής / καιρού"]],()=>call("preferences"),disabled=>call("set_preferences",{disabled}));
+ }
  function setMessage(message){lastMessage=message;updateUi()}
  function updateUi() {
    const state=$("voltesPushState");
@@ -85,7 +108,7 @@ function startupPushNotice(key,openSettings,enabled){
    disable.setAttribute("aria-pressed",String(!checking&&!confirmed));
    enable.disabled=busy||checking||confirmed||!supportedHere||Notification.permission==="denied";
    disable.disabled=busy||checking||!confirmed;
-   state.dataset.pushStatus=checking?"checking":confirmed?"active":"inactive";
+   state.dataset.pushStatus=checking?"checking":confirmed?"active":"inactive";if(!checking)renderPushPrefs();
  }
  async function worker(){
    return await navigator.serviceWorker.register("./sw.js",{scope:"./"});
@@ -112,7 +135,7 @@ function startupPushNotice(key,openSettings,enabled){
      if(!credentials)credentials=makeCredentials();
      if(!saveCredentials(credentials))throw Error("Δεν επιτρέπεται η αποθήκευση στη συσκευή.");
      await request("register",{...credentials,subscription:subscription.toJSON()});
-     active=true;lastMessage="";updateUi();
+     active=true;lastMessage="";updateUi();renderPushPrefs(true);
    }catch(error){active=false;setMessage(error?.message||"Η ενεργοποίηση Push απέτυχε.");}
    finally{busy=false;updateUi()}
  }
@@ -125,7 +148,7 @@ function startupPushNotice(key,openSettings,enabled){
      const reg=await navigator.serviceWorker.getRegistration(new URL("./",location.href).href);
      const subscription=await reg?.pushManager.getSubscription();
      if(subscription)await subscription.unsubscribe();
-     removeCredentials();active=false;setKeepaliveAlerts(false);
+     active=false;setKeepaliveAlerts(false);
      setMessage("Οι ειδοποιήσεις βόλτας και καιρού απενεργοποιήθηκαν.");
    }catch(error){setMessage(error?.message||"Η απενεργοποίηση απέτυχε.");}
    finally{busy=false;updateUi()}
@@ -173,7 +196,7 @@ function startupPushNotice(key,openSettings,enabled){
      lastMessage="Η σύνδεση Push δεν επιβεβαιώθηκε. Πάτησε Ενεργοποίηση για νέα προσπάθεια.";
    }finally{
      checking=false;
-     updateUi();
+     updateUi();renderPushPrefs(true);
      if(supported())startupPushNotice("voltes.push.notice.hide",()=>{navigate("settings");document.getElementById("voltesPushEnable")?.scrollIntoView({block:"center"})},active);
    }
  }
