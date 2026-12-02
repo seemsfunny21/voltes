@@ -427,6 +427,13 @@ async function downloadFileBackup(button){
 function themeSettings(){
  const colors=`<section class="card settings-compact"><h2>🎨 Εμφάνιση</h2><div class="theme-options">${Object.entries(themes).map(([k,v])=>`<button type="button" class="theme-option theme-${k}" data-theme="${k}" aria-pressed="${k===chosenTheme}">${v}${k===chosenTheme?' ✓':''}</button>`).join('')}</div></section>`;
  const notifications=`<section class="card voltes-push-card" aria-labelledby="voltesPushHeading"><div class="voltes-push-heading"><span aria-hidden="true">🔔</span><h2 id="voltesPushHeading">Ειδοποιήσεις βόλτας & καιρού</h2></div><p id="voltesPushState" role="status" class="muted">Push για νέες βόλτες και προειδοποιήσεις βροχής πριν από προγραμματισμένες διαδρομές.</p><div class="voltes-push-actions" role="group" aria-label="Ειδοποιήσεις νέας βόλτας"><button type="button" class="btn" id="voltesPushEnable" aria-pressed="false">Ενεργοποίηση</button><button type="button" class="btn secondary" id="voltesPushDisable" aria-pressed="false">Απενεργοποίηση</button></div>${admin?`<button class="btn secondary" type="button" data-do="toggleKeepaliveAlerts" style="width:100%;margin-top:8px" aria-pressed="${window.VoltesPush?.keepaliveAlertsActive?.()===true}">${window.VoltesPush?.keepaliveAlertsActive?.()===true?"✓ Keep Alive · μόνο Admin":"○ Keep Alive · μόνο Admin"}</button>`:""}</section>`;
+ const activitySteps=`<section class="card activity-connect-card settings-activity-card" aria-labelledby="activityConnectHeading">
+  <h2 id="activityConnectHeading">⌚ Βήματα από ρολόι ή κινητό</h2>
+  <p class="muted">Σύνδεσε την εφαρμογή Δραστηριότητα για να περνούν αυτόματα τα ημερήσια βήματά σου και να υπολογίζονται οι ανταμοιβές άθλησης.</p>
+  ${memberAccount&&memberToken?`<p class="note">Η σύνδεση θα γίνει με το προσωπικό προφίλ: <b>${safe(memberName())}</b>.</p><button type="button" class="btn" data-do="connectActivity">Σύνδεση Activity με το προφίλ μου</button>`:`<p class="note">Η σύνδεση είναι προσωπική για κάθε μέλος. Συνδέσου πρώτα στο προφίλ σου για να ενεργοποιήσεις τον συγχρονισμό.</p><button type="button" class="btn" data-do="connectActivity">Σύνδεση ή είσοδος μέλους</button>`}
+  <small class="note">Θα ανοίξει το Activity και θα συνδεθεί αυτόματα με τον λογαριασμό σου. Η πρόσβαση στα βήματα εγκρίνεται στο Health Connect.</small>
+  <a class="btn secondary" href="https://github.com/seemsfunny21/activity/releases/download/latest/activity.apk" target="_blank" rel="noopener noreferrer">Κατέβασε το Activity APK</a>
+ </section>`;
  const adminPanel=admin?`
   <div class="settings-admin-primary">
    <button type="button" class="btn" data-go="new">+ Νέα βόλτα</button>
@@ -451,7 +458,7 @@ function themeSettings(){
   <button type="button" class="btn secondary settings-admin-logout" data-do="adminLogout">Αποσύνδεση Admin</button>
  `:'<button type="button" class="btn secondary" data-go="auth">Είσοδος Admin</button>';
  const expired=admin&&db.rides.some(expiredRide)?`<section class="card"><h2>Παλιές προγραμματισμένες βόλτες</h2><p class="muted">Αποσύρθηκαν από την Αρχική. Μπορείς να τις ολοκληρώσεις ή να τις διαγράψεις.</p>${db.rides.filter(expiredRide).map(rideCard).join('')}</section>`:'';
- return `<h1>Ρυθμίσεις</h1>${colors}${notifications}<section class="card settings-compact settings-admin-card"><h2>🛡️ Διαχείριση Admin</h2>${adminPanel}</section>${expired}`;
+ return `<h1>Ρυθμίσεις</h1>${colors}${notifications}${activitySteps}<section class="card settings-compact settings-admin-card"><h2>🛡️ Διαχείριση Admin</h2>${adminPanel}</section>${expired}`;
 }
 /* Password-backed member profiles. The former locally chosen name is never authorization. */
 const memberSessionKey='voltesMemberTokenV1';
@@ -608,13 +615,6 @@ function memberProfilePage(){
  return `<h1>Το προφίλ μου</h1><section class="card member-profile">
   ${gx?gameIdentity(gx,member||{name:memberName()},true):`<div class="member-profile-head">${member?riderAvatar(member):'<span class="rider-avatar avatar-initials" aria-hidden="true">🚴</span>'}<div><h2>${safe(memberName())}</h2><p class="muted">Προσωπικό προφίλ μέλους</p></div></div>`}
   <div class="member-profile-metrics"><div><b>${count}/${total}</b><small>Συμμετοχές</small></div><div><b>${km}</b><small>Χλμ. ομάδας</small></div></div>
-  <section class="activity-connect-card">
-   <h3>⌚ Βήματα από ρολόι ή κινητό</h3>
-   <p class="muted">Σύνδεσε την εφαρμογή Δραστηριότητα για να περνούν αυτόματα τα ημερήσια βήματά σου και να υπολογίζονται οι ανταμοιβές άθλησης.</p>
-   <button type="button" class="btn" data-do="connectActivity">Σύνδεση Activity με το προφίλ μου</button>
-   <small class="note">Θα ανοίξει το Activity και θα συνδεθεί αυτόματα με τον λογαριασμό σου. Θα χρειαστεί μόνο να εγκρίνεις την πρόσβαση στα βήματα στο Health Connect.</small>
-   <a class="btn secondary" href="https://github.com/seemsfunny21/activity/releases/download/latest/activity.apk" target="_blank" rel="noopener noreferrer">Κατέβασε το Activity APK</a>
-  </section>
   <h3 class="profile-tools-title">Το ποδήλατό μου</h3>
   <div class="profile-tools" role="group" aria-label="Ποδήλατα και σέρβις">
    <button type="button" class="profile-tool" data-go="bikeDetails"><span aria-hidden="true">🚴</span><strong>Πληροφορίες ποδηλάτου</strong></button>
