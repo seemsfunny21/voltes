@@ -132,6 +132,32 @@ Deno.serve(async req=>{
    const token=await createSession(member.id);
    return reply({ok:true,member:{id:member.id,name:member.name},memberToken:token});
   }
+  if(action==='createActivityPairCode'){
+   const member=await validMember(p.memberToken);
+   if(!member)return bad('Συνδέσου πρώτα στην Ποδηλασία.',401);
+   const code=toHex(crypto.getRandomValues(new Uint8Array(32)));
+   const now=new Date().toISOString();
+   const cleanup=await db.from('voltes_activity_pair_codes').delete().eq('member_id',member.id).lt('expires_at',now);
+   if(cleanup.error)throw cleanup.error;
+   const expiresAt=new Date(Date.now()+5*60*1000).toISOString();
+   const saved=await db.from('voltes_activity_pair_codes').insert({token_hash:await digest(code),member_id:member.id,expires_at:expiresAt});
+   if(saved.error)throw saved.error;
+   return reply({ok:true,pairCode:code,expiresAt});
+  }
+  if(action==='exchangeActivityPairCode'){
+   if(!isToken(p.pairCode))return bad('Ο σύνδεσμος σύνδεσης δεν είναι έγκυρος.',400);
+   const now=new Date().toISOString();
+   const consumed=await db.from('voltes_activity_pair_codes').update({consumed_at:now})
+    .eq('token_hash',await digest(p.pairCode)).is('consumed_at',null)
+    .gt('expires_at',now).select('member_id').maybeSingle();
+   if(consumed.error)throw consumed.error;
+   if(!consumed.data)return bad('Ο σύνδεσμος σύνδεσης έληξε ή χρησιμοποιήθηκε. Άνοιξε ξανά τη σύνδεση από το προφίλ σου.',410);
+   const member=await db.from('voltes_riders').select('id,name').eq('id',consumed.data.member_id).eq('member',true).maybeSingle();
+   if(member.error)throw member.error;
+   if(!member.data)return bad('Το μέλος δεν είναι πλέον ενεργό.',403);
+   const token=await createSession(member.data.id);
+   return reply({ok:true,member:{id:member.data.id,name:member.data.name},memberToken:token});
+  }
   if(action==='adminAccountStates'){
    if(!await adminAuthorized(p.adminToken))return bad('Απαιτείται Admin.',403);
    const {data,error}=await db.from('voltes_member_credentials').select('member_id');
