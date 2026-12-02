@@ -1,3 +1,7 @@
 # Preserve the existing PIN-authorized anonymous API contract.
 [functions.rapid-responder]
 verify_jwt = false
+
+# Activity APK authenticates with the existing Voltes member session token.
+[functions.activity-sync]
+verify_jwt = false
