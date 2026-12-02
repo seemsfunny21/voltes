@@ -608,6 +608,13 @@ function memberProfilePage(){
  return `<h1>Το προφίλ μου</h1><section class="card member-profile">
   ${gx?gameIdentity(gx,member||{name:memberName()},true):`<div class="member-profile-head">${member?riderAvatar(member):'<span class="rider-avatar avatar-initials" aria-hidden="true">🚴</span>'}<div><h2>${safe(memberName())}</h2><p class="muted">Προσωπικό προφίλ μέλους</p></div></div>`}
   <div class="member-profile-metrics"><div><b>${count}/${total}</b><small>Συμμετοχές</small></div><div><b>${km}</b><small>Χλμ. ομάδας</small></div></div>
+  <section class="activity-connect-card">
+   <h3>⌚ Βήματα από ρολόι ή κινητό</h3>
+   <p class="muted">Σύνδεσε την εφαρμογή Δραστηριότητα για να περνούν αυτόματα τα ημερήσια βήματά σου και να υπολογίζονται οι ανταμοιβές άθλησης.</p>
+   <a class="btn" href="seemsfunnyactivity://connect">Σύνδεση δεδομένων υγείας</a>
+   <small class="note">Θα ανοίξει η εφαρμογή Δραστηριότητα. Εκεί συνδέεσαι με τα ίδια στοιχεία μέλους και εγκρίνεις την πρόσβαση στα βήματα από το Health Connect. Η άδεια δίνεται μόνο μέσα από το Android.</small>
+   <a class="btn secondary" href="https://github.com/seemsfunny21/activity" target="_blank" rel="noopener noreferrer">Εφαρμογή Δραστηριότητα · APK και οδηγίες</a>
+  </section>
   <h3 class="profile-tools-title">Το ποδήλατό μου</h3>
   <div class="profile-tools" role="group" aria-label="Ποδήλατα και σέρβις">
    <button type="button" class="profile-tool" data-go="bikeDetails"><span aria-hidden="true">🚴</span><strong>Πληροφορίες ποδηλάτου</strong></button>
