@@ -2114,3 +2114,10 @@ html[data-theme] .game-preview-dialog .game-identity.game-effect-cosmic::before{
 html[data-theme] .game-preview-dialog .game-identity.game-effect-phoenix::before{animation:fx-phoenix 6s linear infinite!important}
 }
 @media(prefers-reduced-motion:reduce){html[data-theme] .game-identity[class*="game-effect-"]:not(.game-effect-)::before{animation:none!important;opacity:.86}}
+
+/* Health Connect entry point in the member profile. */
+.activity-connect-card{display:grid;gap:8px;margin:14px 0 18px;padding:13px;border:1px solid #3998ff66;border-radius:14px;background:linear-gradient(135deg,#102b48,#0b2038)}
+.activity-connect-card h3{margin:0;color:var(--text,#eaf3ff);font-size:15px}
+.activity-connect-card p{margin:0;font-size:12px;line-height:1.5}
+.activity-connect-card .btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;box-sizing:border-box}
+.activity-connect-card .note{font-size:11px;line-height:1.45}
