@@ -611,9 +611,9 @@ function memberProfilePage(){
   <section class="activity-connect-card">
    <h3>⌚ Βήματα από ρολόι ή κινητό</h3>
    <p class="muted">Σύνδεσε την εφαρμογή Δραστηριότητα για να περνούν αυτόματα τα ημερήσια βήματά σου και να υπολογίζονται οι ανταμοιβές άθλησης.</p>
-   <a class="btn" href="seemsfunnyactivity://connect">Σύνδεση δεδομένων υγείας</a>
-   <small class="note">Θα ανοίξει η εφαρμογή Δραστηριότητα. Εκεί συνδέεσαι με τα ίδια στοιχεία μέλους και εγκρίνεις την πρόσβαση στα βήματα από το Health Connect. Η άδεια δίνεται μόνο μέσα από το Android.</small>
-   <a class="btn secondary" href="https://github.com/seemsfunny21/activity" target="_blank" rel="noopener noreferrer">Εφαρμογή Δραστηριότητα · APK και οδηγίες</a>
+   <button type="button" class="btn" data-do="connectActivity">Σύνδεση Activity με το προφίλ μου</button>
+   <small class="note">Θα ανοίξει το Activity και θα συνδεθεί αυτόματα με τον λογαριασμό σου. Θα χρειαστεί μόνο να εγκρίνεις την πρόσβαση στα βήματα στο Health Connect.</small>
+   <a class="btn secondary" href="https://github.com/seemsfunny21/activity/releases/download/latest/activity.apk" target="_blank" rel="noopener noreferrer">Κατέβασε το Activity APK</a>
   </section>
   <h3 class="profile-tools-title">Το ποδήλατό μου</h3>
   <div class="profile-tools" role="group" aria-label="Ποδήλατα και σέρβις">
@@ -894,7 +894,19 @@ app.addEventListener('change',async e=>{
 });
 
 app.addEventListener('click',async e=>{
- let b=e.target.closest('button');if(!b)return;if(b.dataset.game)return handleGameClick(b);
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.do==='connectActivity'){
+  if(!memberAccount||!memberToken){toast('Συνδέσου πρώτα στο προφίλ της Ποδηλασίας.');navigate('memberLogin');return}
+  b.disabled=true;
+  try{
+   const data=await memberApi('createActivityPairCode');
+   if(!/^[0-9a-f]{64}$/.test(data.pairCode||''))throw Error('Δεν δημιουργήθηκε σύνδεσμος ασφαλούς σύνδεσης.');
+   window.location.href='seemsfunnyactivity://connect?code='+encodeURIComponent(data.pairCode);
+  }catch(err){toast(err?.message||'Δεν ήταν δυνατή η σύνδεση με το Activity.')}
+  finally{b.disabled=false}
+  return;
+ }
+ if(b.dataset.game)return handleGameClick(b);
  if(b.dataset.do==='cancelBikeDetailsField'){bikeDetailsFieldKey='';render();return}
  if(b.dataset.do==='editBikeDetails'){
   const bike=ownBikes().find(x=>x.id===b.dataset.bikeId);
