@@ -2121,3 +2121,11 @@ html[data-theme] .game-preview-dialog .game-identity.game-effect-phoenix::before
 .activity-connect-card p{margin:0;font-size:12px;line-height:1.5}
 .activity-connect-card .btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;box-sizing:border-box}
 .activity-connect-card .note{font-size:11px;line-height:1.45}
+
+
+/* Prevent accidental page-level horizontal scrolling on narrow mobile screens. */
+html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+.shell,#app{width:100%;min-width:0;max-width:100%;overflow-x:clip;box-sizing:border-box}
+#app>*{min-width:0;max-width:100%;box-sizing:border-box}
+#app img,#app video,#app canvas{max-width:100%;height:auto}
+#app .card,#app .row,#app .actions,#app .item{min-width:0;max-width:100%}
