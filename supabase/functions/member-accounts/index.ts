@@ -18,7 +18,8 @@ const digest=async(text:string)=>toHex(new Uint8Array(await crypto.subtle.digest
 const isToken=(x:unknown):x is string=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
 const isUuid=(x:unknown)=>typeof x==='string'&&/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(x);
 const cleanName=(x:unknown)=>typeof x==='string'?x.normalize('NFC').trim():'';
-const validPassword=(x:unknown):x is string=>typeof x==='string'&&x.length>=6&&x.length<=64&&x.trim()===x;
+const validExistingPassword=(x:unknown):x is string=>typeof x==='string'&&x.length>=4&&x.length<=64&&x.trim()===x;
+const validNewPassword=(x:unknown):x is string=>typeof x==='string'&&x.trim()===x&&(/^[0-9]{4,8}$/.test(x)||(x.length>=5&&x.length<=15));
 const iterations=210000;
 const recoveryAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const normalizeRecovery=(v:unknown)=>typeof v==='string'?v.trim().toUpperCase().replace(/[\\s-]/g,''):'';
@@ -89,8 +90,8 @@ Deno.serve(async req=>{
  try{
   if(action==='register'){
    const name=cleanName(p.name),password=p.password;
-   if(name.length<2||name.length>70||!validPassword(password))
-    return bad('Γράψε όνομα ή ψευδώνυμο 2–70 χαρακτήρων και κωδικό 6–64 χαρακτήρων.');
+   if(name.length<2||name.length>70||!validNewPassword(password))
+    return bad('Γράψε όνομα ή ψευδώνυμο 2–70 χαρακτήρων και PIN 4–8 ψηφίων ή κωδικό 5–15 χαρακτήρων.');
    const salt=toHex(crypto.getRandomValues(new Uint8Array(16)));
    const hash=await passwordHash(password,salt);
    const {data,error}=await db.rpc('voltes_member_register',{
@@ -106,7 +107,7 @@ Deno.serve(async req=>{
   }
   if(action==='login'){
    const name=cleanName(p.name),password=p.password;
-   if(name.length<2||name.length>70||(!validPassword(password)&&password!=='1234'))return bad('Λάθος όνομα ή κωδικός.',403);
+   if(name.length<2||name.length>70||(!validExistingPassword(password)&&password!=='1234'))return bad('Λάθος όνομα ή κωδικός.',403);
    const {data:riders,error}=await db.from('voltes_riders').select('id,name,member').eq('member',true);
    if(error)throw error;
    const member=(riders||[]).find((r:any)=>cleanName(r.name).toLocaleLowerCase('el-GR')===name.toLocaleLowerCase('el-GR'));
@@ -123,7 +124,7 @@ Deno.serve(async req=>{
    // A four-character bootstrap code is never allowed to create a normal session.
    if(password==='1234'){
     if(p.newPassword===undefined)return reply({ok:true,mustChangePassword:true});
-    if(!validPassword(p.newPassword))return bad('Ο νέος κωδικός πρέπει να έχει 6–64 χαρακτήρες.');
+    if(!validNewPassword(p.newPassword))return bad('Ο νέος κωδικός πρέπει να είναι PIN 4–8 ψηφίων ή κωδικός 5–15 χαρακτήρων.');
     const salt=toHex(crypto.getRandomValues(new Uint8Array(16))),hash=await passwordHash(p.newPassword,salt);
     const changed=await db.from('voltes_member_credentials').update({password_hash:hash,salt,iterations,updated_at:new Date().toISOString()}).eq('member_id',member.id).eq('password_hash',stored.password_hash).select('member_id').maybeSingle();
     if(changed.error)throw changed.error;
@@ -189,8 +190,8 @@ Deno.serve(async req=>{
    const name=cleanName(p.name);
    const reset=normalizeRecovery(p.resetCode);
    const password=p.newPassword;
-   if(name.length<2||name.length>70||!validRecovery(reset)||!validPassword(password))
-    return bad('Συμπλήρωσε έγκυρο όνομα, προσωρινό κωδικό και νέο κωδικό 6–64 χαρακτήρων.');
+   if(name.length<2||name.length>70||!validRecovery(reset)||!validNewPassword(password))
+    return bad('Συμπλήρωσε έγκυρο όνομα, προσωρινό κωδικό και PIN 4–8 ψηφίων ή κωδικό 5–15 χαρακτήρων.');
    const {data:members,error:membersError}=await db.from('voltes_riders')
      .select('id,name').eq('member',true);
    if(membersError)throw membersError;
@@ -218,7 +219,7 @@ Deno.serve(async req=>{
   }
   if(action==='adminSetPassword'){
    if(!await adminAuthorized(p.adminToken))return bad('Απαιτείται Admin.',403);
-   if(!isUuid(p.memberId)||!validPassword(p.password))return bad('Απαιτείται κωδικός 6–64 χαρακτήρων.');
+   if(!isUuid(p.memberId)||!validNewPassword(p.password))return bad('Απαιτείται PIN 4–8 ψηφίων ή κωδικός 5–15 χαρακτήρων.');
    const found=await db.from('voltes_riders').select('id,name,member').eq('id',p.memberId).eq('member',true).maybeSingle();
    if(found.error)throw found.error;
    if(!found.data)return bad('Το μέλος δεν βρέθηκε.',404);
@@ -261,8 +262,8 @@ Deno.serve(async req=>{
   if(action==='changePassword'){
    const member=await validMember(p.memberToken);
    if(!member)return bad('Συνδέσου στο προσωπικό σου προφίλ.',403);
-   if(!validPassword(p.currentPassword)||!validPassword(p.newPassword))
-    return bad('Ο νέος κωδικός πρέπει να έχει 6–64 χαρακτήρες.');
+   if(!validExistingPassword(p.currentPassword)||!validNewPassword(p.newPassword))
+    return bad('Ο νέος κωδικός πρέπει να είναι PIN 4–8 ψηφίων ή κωδικός 5–15 χαρακτήρων.');
    const stored=await db.from('voltes_member_credentials').select('password_hash,salt,iterations').eq('member_id',member.id).maybeSingle();
    if(stored.error)throw stored.error;
    if(!stored.data)return bad('Ζήτησε ενεργοποίηση από τον Admin.',403);
