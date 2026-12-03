@@ -156,8 +156,44 @@ Deno.serve(async req=>{
    const member=await db.from('voltes_riders').select('id,name').eq('id',consumed.data.member_id).eq('member',true).maybeSingle();
    if(member.error)throw member.error;
    if(!member.data)return bad('Το μέλος δεν είναι πλέον ενεργό.',403);
-   const token=await createSession(member.data.id);
+   const previous=await db.from('voltes_activity_links').select('token_hash').eq('member_id',member.data.id).maybeSingle();
+   if(previous.error)throw previous.error;
+   if(previous.data?.token_hash){
+    const removed=await db.from('voltes_member_sessions').delete().eq('token_hash',previous.data.token_hash);
+    if(removed.error)throw removed.error;
+   }
+   const token=await createSession(member.data.id),tokenHash=await digest(token);
+   const linked=await db.from('voltes_activity_links').upsert({member_id:member.data.id,token_hash:tokenHash,linked_at:now},{onConflict:'member_id'});
+   if(linked.error)throw linked.error;
    return reply({ok:true,member:{id:member.data.id,name:member.data.name},memberToken:token});
+  }
+  if(action==='activityLinkStatus'){
+   const member=await validMember(p.memberToken);
+   if(!member)return bad('Συνδέσου πρώτα στην Ποδηλασία.',401);
+   const link=await db.from('voltes_activity_links').select('token_hash,linked_at').eq('member_id',member.id).maybeSingle();
+   if(link.error)throw link.error;
+   if(!link.data)return reply({ok:true,connected:false});
+   const session=await db.from('voltes_member_sessions').select('expires_at').eq('token_hash',link.data.token_hash).gt('expires_at',new Date().toISOString()).maybeSingle();
+   if(session.error)throw session.error;
+   if(!session.data){
+    const removed=await db.from('voltes_activity_links').delete().eq('member_id',member.id);
+    if(removed.error)throw removed.error;
+    return reply({ok:true,connected:false});
+   }
+   return reply({ok:true,connected:true,linkedAt:link.data.linked_at});
+  }
+  if(action==='revokeActivityLink'){
+   const member=await validMember(p.memberToken);
+   if(!member)return bad('Συνδέσου πρώτα στην Ποδηλασία.',401);
+   const link=await db.from('voltes_activity_links').select('token_hash').eq('member_id',member.id).maybeSingle();
+   if(link.error)throw link.error;
+   if(link.data?.token_hash){
+    const removed=await db.from('voltes_member_sessions').delete().eq('token_hash',link.data.token_hash);
+    if(removed.error)throw removed.error;
+   }
+   const unlinked=await db.from('voltes_activity_links').delete().eq('member_id',member.id);
+   if(unlinked.error)throw unlinked.error;
+   return reply({ok:true,connected:false});
   }
   if(action==='adminAccountStates'){
    if(!await adminAuthorized(p.adminToken))return bad('Απαιτείται Admin.',403);
@@ -246,8 +282,11 @@ Deno.serve(async req=>{
   }
   if(action==='logout'){
    if(isToken(p.memberToken)){
-    const result=await db.from('voltes_member_sessions').delete().eq('token_hash',await digest(p.memberToken));
+    const tokenHash=await digest(p.memberToken);
+    const result=await db.from('voltes_member_sessions').delete().eq('token_hash',tokenHash);
     if(result.error)throw result.error;
+    const link=await db.from('voltes_activity_links').delete().eq('token_hash',tokenHash);
+    if(link.error)throw link.error;
    }
    return reply({ok:true});
   }
