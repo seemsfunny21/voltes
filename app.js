@@ -427,11 +427,18 @@ async function downloadFileBackup(button){
 function themeSettings(){
  const colors=`<section class="card settings-compact"><h2>🎨 Εμφάνιση</h2><div class="theme-options">${Object.entries(themes).map(([k,v])=>`<button type="button" class="theme-option theme-${k}" data-theme="${k}" aria-pressed="${k===chosenTheme}">${v}${k===chosenTheme?' ✓':''}</button>`).join('')}</div></section>`;
  const notifications=`<section class="card voltes-push-card" aria-labelledby="voltesPushHeading"><div class="voltes-push-heading"><span aria-hidden="true">🔔</span><h2 id="voltesPushHeading">Ειδοποιήσεις βόλτας & καιρού</h2></div><p id="voltesPushState" role="status" class="muted">Push για νέες βόλτες και προειδοποιήσεις βροχής πριν από προγραμματισμένες διαδρομές.</p><div class="voltes-push-actions" role="group" aria-label="Ειδοποιήσεις νέας βόλτας"><button type="button" class="btn" id="voltesPushEnable" aria-pressed="false">Ενεργοποίηση</button><button type="button" class="btn secondary" id="voltesPushDisable" aria-pressed="false">Απενεργοποίηση</button></div>${admin?`<button class="btn secondary" type="button" data-do="toggleKeepaliveAlerts" style="width:100%;margin-top:8px" aria-pressed="${window.VoltesPush?.keepaliveAlertsActive?.()===true}">${window.VoltesPush?.keepaliveAlertsActive?.()===true?"✓ Keep Alive · μόνο Admin":"○ Keep Alive · μόνο Admin"}</button>`:""}</section>`;
+ const activityState=!memberAccount||!memberToken
+  ?'<p class="note">Δεν έχει συνδεθεί λογαριασμός Activity. Συνδέσου πρώτα στο προφίλ της Ποδηλασίας.</p>'
+  :activityLinkStatus===true
+   ?'<p class="note" role="status">✓ <b>Συνδεδεμένο με Activity</b> · '+safe(memberName())+'</p><button type="button" class="btn secondary" data-do="disconnectActivity">Αποσύνδεση Activity</button>'
+   :activityLinkStatus===false
+    ?'<p class="note" role="status">Δεν έχει συνδεθεί το Activity με αυτό το προφίλ.</p><button type="button" class="btn" data-do="connectActivity">Σύνδεση Activity με το προφίλ μου</button>'
+    :'<p class="note" role="status">'+(activityLinkLoading?'Έλεγχος κατάστασης σύνδεσης…':'Δεν ήταν δυνατός ο έλεγχος της σύνδεσης.')+'</p><button type="button" class="btn secondary" data-do="refreshActivityLink">Έλεγχος ξανά</button>';
  const activitySteps=`<section class="card activity-connect-card settings-activity-card" aria-labelledby="activityConnectHeading">
   <h2 id="activityConnectHeading">⌚ Βήματα από ρολόι ή κινητό</h2>
   <p class="muted">Σύνδεσε την εφαρμογή Δραστηριότητα για να περνούν αυτόματα τα ημερήσια βήματά σου και να υπολογίζονται οι ανταμοιβές άθλησης.</p>
-  ${memberAccount&&memberToken?`<p class="note">Η σύνδεση θα γίνει με το προσωπικό προφίλ: <b>${safe(memberName())}</b>.</p><button type="button" class="btn" data-do="connectActivity">Σύνδεση Activity με το προφίλ μου</button>`:`<p class="note">Η σύνδεση είναι προσωπική για κάθε μέλος. Συνδέσου πρώτα στο προφίλ σου για να ενεργοποιήσεις τον συγχρονισμό.</p><button type="button" class="btn" data-do="connectActivity">Σύνδεση ή είσοδος μέλους</button>`}
-  <small class="note">Θα ανοίξει το Activity και θα συνδεθεί αυτόματα με τον λογαριασμό σου. Η πρόσβαση στα βήματα εγκρίνεται στο Health Connect.</small>
+  ${memberAccount&&memberToken?'<p class="note">Προσωπικό προφίλ: <b>'+safe(memberName())+'</b>.</p>'+activityState:activityState+'<button type="button" class="btn" data-do="connectActivity">Σύνδεση ή είσοδος μέλους</button>'}
+  <small class="note">Η πρόσβαση στα βήματα εγκρίνεται στο Health Connect. Η κατάσταση σύνδεσης ανανεώνεται αυτόματα όταν επιστρέφεις στην εφαρμογή.</small>
   <a class="btn secondary" href="https://github.com/seemsfunny21/activity/releases/download/latest/activity.apk" target="_blank" rel="noopener noreferrer">Κατέβασε το Activity APK</a>
  </section>`;
  const adminPanel=admin?`
@@ -464,7 +471,15 @@ function themeSettings(){
 const memberSessionKey='voltesMemberTokenV1';
 const accountApiUrl=API_URL.replace(/\/rapid-responder\/?(?:\?.*)?$/,'/member-accounts');
 let memberToken=readLocal(memberSessionKey),memberAccount=null;
+let activityLinkStatus=null,activityLinkLoading=false;
 let memberCredentialIds=null,adminIssuedRecovery=null;
+async function loadActivityLinkStatus(){
+ if(!memberToken||!memberAccount){activityLinkStatus=false;activityLinkLoading=false;if(route==='settings')render();return}
+ activityLinkLoading=true;
+ try{const data=await memberApi('activityLinkStatus');activityLinkStatus=data.connected===true}
+ catch{activityLinkStatus=null}
+ finally{activityLinkLoading=false;if(route==='settings')render()}
+}
 async function loadMemberCredentialStatus(){
  if(!admin)return;
  try{
@@ -524,6 +539,7 @@ async function api(action,fields={}){
 async function refresh(){const result=await api('state');db={rides:result.rides||[],riders:result.riders||[],members:result.members||0,routeTemplates:result.routeTemplates||[],publicMembers:result.publicMembers||[]};admin=!!result.admin;if(!admin&&adminToken){adminToken='';writeLocal('voltesAdminToken','')}completionV2=result.capabilities?.rideCompletionV2===true;if(!admin){trashItems=[];trashError='';backupDraft=null;backupFilename=''}render()}
 async function perform(action,fields,success){try{await api(action,fields);await refresh();return true}catch(e){toast(e.message);return false}}
 const embeddedAdminRoute=(()=>{if(window.self===window.top)return "";const k=new URLSearchParams(location.search).get("adminView");return ["new","settings","backup","riders","stats","routes","trash"].includes(k)?k:""})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&route==='settings'&&memberAccount)void loadActivityLinkStatus()});
 async function start(){
  if(!API_URL){app.innerHTML='<p class="alert">Η εφαρμογή χρειάζεται ρύθμιση του Supabase. Συμπλήρωσε το API_URL στο config.js σύμφωνα με το README.</p>';return}
  try{await refresh();if(embeddedAdminRoute)navigate(admin?embeddedAdminRoute:'auth');await restoreMemberSession();await autoSyncBikeCloud()}catch(e){if(route==='bikeHistory'||route==='bikeService'||route==='bikeDetails'||route==='bikeMaintenance')toast(e.message);else if(!db.publicMembers.length)app.innerHTML=`<p class="alert">${safe(e.message)}</p>`}
@@ -531,7 +547,7 @@ async function start(){
 const datefmt=d=>new Date(d+'T12:00:00').toLocaleDateString('el-GR',{day:'2-digit',month:'2-digit',year:'numeric'});
 function toast(v){message=v;render()}
 let memberDirectoryOrigin='members',directorySelectedName='',directoryView='members';
-function navigate(v){if(v!==route){gamePreviewItem='';if(v==='activityGame'){gameStoreGroup='';gameStoreFilter='';gameStorePage=1;}}if(v==='memberDirectory'&&route!=='memberDirectory'){directorySelectedName='';directoryView='members';memberDirectoryOrigin=route==='communityGame'&&gameTab==='members'?'communityGame':route==='more'?'more':'members';}if(v==='sportGame')gameTab='activity';if(v==='activityAppearance')gameTab='owned';if(v==='bikeDetails'){bikeDetailsEditId='';bikeDetailsFieldKey='';bikeLastFetch=0;autoSyncBikeCloud().catch(e=>toast(e.message))}if(v==='bikeMaintenance'){bikeLastFetch=0;autoSyncBikeCloud().catch(e=>toast(e.message))}if(v==='bikeService'){resetBikeWizard();autoSyncBikeCloud().catch(e=>toast(e.message))}if(v==='bikeHistory'){autoSyncBikeCloud().catch(e=>toast(e.message))}if(v==='new')quickRideState={day:'',date:'',period:'',time:'',showTimePicker:false,routeId:'',placeMode:'mavili',customPlace:'',step:1};route=v;if(v==='history')historyLimit=5;nav.classList.add('hidden');document.querySelector('[data-bottom-route="menu"]')?.setAttribute('aria-expanded','false');render();if(v==='activityAppearance')gameTab='owned';if((['activityGame','activityAppearance','sportGame','communityGame','memberDirectory'].includes(v))&&memberAccount){void gameCall('state');render();}if(v==='activityAdmin'&&admin)void gameCall('admin_state',{},true);if((v==='members'||v==='memberProfile')&&memberAccount&&gameOwner!==memberToken)void gameCall('state');if(v==='trash'&&admin)loadTrash().catch(e=>toast(e.message));if(v==='riders'&&admin){memberCredentialIds=null;loadMemberCredentialStatus().catch(e=>toast(e.message))}if(v==='settings'&&admin)loadKeepaliveInfo().catch(e=>toast(e.message));if(v==='auth')document.querySelector('#login input[name="pin"]')?.focus({preventScroll:true});document.querySelector(".shell").scrollTo(0,0)}
+function navigate(v){if(v!==route){gamePreviewItem='';if(v==='activityGame'){gameStoreGroup='';gameStoreFilter='';gameStorePage=1;}}if(v==='memberDirectory'&&route!=='memberDirectory'){directorySelectedName='';directoryView='members';memberDirectoryOrigin=route==='communityGame'&&gameTab==='members'?'communityGame':route==='more'?'more':'members';}if(v==='sportGame')gameTab='activity';if(v==='activityAppearance')gameTab='owned';if(v==='bikeDetails'){bikeDetailsEditId='';bikeDetailsFieldKey='';bikeLastFetch=0;autoSyncBikeCloud().catch(e=>toast(e.message))}if(v==='bikeMaintenance'){bikeLastFetch=0;autoSyncBikeCloud().catch(e=>toast(e.message))}if(v==='bikeService'){resetBikeWizard();autoSyncBikeCloud().catch(e=>toast(e.message))}if(v==='bikeHistory'){autoSyncBikeCloud().catch(e=>toast(e.message))}if(v==='new')quickRideState={day:'',date:'',period:'',time:'',showTimePicker:false,routeId:'',placeMode:'mavili',customPlace:'',step:1};route=v;if(v==='history')historyLimit=5;nav.classList.add('hidden');document.querySelector('[data-bottom-route="menu"]')?.setAttribute('aria-expanded','false');render();if(v==='settings'&&memberAccount)void loadActivityLinkStatus();if(v==='activityAppearance')gameTab='owned';if((['activityGame','activityAppearance','sportGame','communityGame','memberDirectory'].includes(v))&&memberAccount){void gameCall('state');render();}if(v==='activityAdmin'&&admin)void gameCall('admin_state',{},true);if((v==='members'||v==='memberProfile')&&memberAccount&&gameOwner!==memberToken)void gameCall('state');if(v==='trash'&&admin)loadTrash().catch(e=>toast(e.message));if(v==='riders'&&admin){memberCredentialIds=null;loadMemberCredentialStatus().catch(e=>toast(e.message))}if(v==='settings'&&admin)loadKeepaliveInfo().catch(e=>toast(e.message));if(v==='auth')document.querySelector('#login input[name="pin"]')?.focus({preventScroll:true});document.querySelector(".shell").scrollTo(0,0)}
 function renderNotice(){return message?`<p class="alert" role="status">${safe(message)}</p>`:''}
 function stats(){let completed=db.rides.filter(x=>x.done);return `<section class="metrics"><div class="metric"><b>${completed.length}</b><small>Βόλτες</small></div><div class="metric"><b>${Math.round(completed.reduce((a,x)=>a+Number(x.km||0),0))}</b><small>Χιλιόμετρα</small></div><div class="metric"><b>${(admin?db.riders.filter(x=>x.member).length:db.members)}</b><small>Μέλη</small></div></section>`}
 function expiredRide(r){return !r.done&&Date.now()-new Date(String(r.date)+'T'+String(r.time||'10:00')+':00').getTime()>86400000}
@@ -895,6 +911,14 @@ app.addEventListener('change',async e=>{
 
 app.addEventListener('click',async e=>{
  let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.do==='refreshActivityLink'){void loadActivityLinkStatus();return}
+ if(b.dataset.do==='disconnectActivity'){
+  if(!memberAccount||!memberToken){toast('Συνδέσου πρώτα στο προφίλ της Ποδηλασίας.');return}
+  b.disabled=true;
+  try{await memberApi('revokeActivityLink');activityLinkStatus=false;render();toast('Το Activity αποσυνδέθηκε από το προφίλ σου.')}
+  catch(err){toast(err?.message||'Δεν ήταν δυνατή η αποσύνδεση.')}
+  return;
+ }
  if(b.dataset.do==='connectActivity'){
   if(!memberAccount||!memberToken){toast('Συνδέσου πρώτα στο προφίλ της Ποδηλασίας.');navigate('memberLogin');return}
   b.disabled=true;
