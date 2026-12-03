@@ -540,7 +540,7 @@ async function api(action,fields={}){
 async function refresh(){const result=await api('state');db={rides:result.rides||[],riders:result.riders||[],members:result.members||0,routeTemplates:result.routeTemplates||[],publicMembers:result.publicMembers||[]};admin=!!result.admin;if(!admin&&adminToken){adminToken='';writeLocal('voltesAdminToken','')}completionV2=result.capabilities?.rideCompletionV2===true;if(!admin){trashItems=[];trashError='';backupDraft=null;backupFilename=''}render()}
 async function perform(action,fields,success){try{await api(action,fields);await refresh();return true}catch(e){toast(e.message);return false}}
 const embeddedAdminRoute=(()=>{if(window.self===window.top)return "";const k=new URLSearchParams(location.search).get("adminView");return ["new","settings","backup","riders","stats","routes","trash"].includes(k)?k:""})();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&route==='settings'&&memberAccount)void loadActivityLinkStatus()});
+document.addEventListener?.('visibilitychange',()=>{if(!document.hidden&&route==='settings'&&memberAccount)void loadActivityLinkStatus()});
 async function start(){
  if(!API_URL){app.innerHTML='<p class="alert">Η εφαρμογή χρειάζεται ρύθμιση του Supabase. Συμπλήρωσε το API_URL στο config.js σύμφωνα με το README.</p>';return}
  try{await refresh();if(embeddedAdminRoute)navigate(admin?embeddedAdminRoute:'auth');await restoreMemberSession();await autoSyncBikeCloud()}catch(e){if(route==='bikeHistory'||route==='bikeService'||route==='bikeDetails'||route==='bikeMaintenance')toast(e.message);else if(!db.publicMembers.length)app.innerHTML=`<p class="alert">${safe(e.message)}</p>`}
