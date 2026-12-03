@@ -476,6 +476,7 @@ let memberCredentialIds=null,adminIssuedRecovery=null;
 async function loadActivityLinkStatus(){
  if(!memberToken||!memberAccount){activityLinkStatus=false;activityLinkLoading=false;if(route==='settings')render();return}
  activityLinkLoading=true;
+ if(route==='settings')render();
  try{const data=await memberApi('activityLinkStatus');activityLinkStatus=data.connected===true}
  catch{activityLinkStatus=null}
  finally{activityLinkLoading=false;if(route==='settings')render()}
