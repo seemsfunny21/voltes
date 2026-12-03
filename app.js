@@ -430,7 +430,7 @@ function themeSettings(){
  const activityState=!memberAccount||!memberToken
   ?'<p class="note">Δεν έχει συνδεθεί λογαριασμός Activity. Συνδέσου πρώτα στο προφίλ της Ποδηλασίας.</p>'
   :activityLinkStatus===true
-   ?'<p class="note" role="status">✓ <b>Συνδεδεμένο με Activity</b> · '+safe(memberName())+'</p><button type="button" class="btn secondary" data-do="disconnectActivity">Αποσύνδεση Activity</button>'
+   ?'<p class="note" role="status">✓ <b>Συνδεδεμένο με Activity</b> · '+safe(memberName())+'</p><button type="button" class="btn" data-do="connectActivity">Επανασύνδεση Activity</button><button type="button" class="btn secondary" data-do="disconnectActivity">Αποσύνδεση Activity</button>'
    :activityLinkStatus===false
     ?'<p class="note" role="status">Δεν έχει συνδεθεί το Activity με αυτό το προφίλ.</p><button type="button" class="btn" data-do="connectActivity">Σύνδεση Activity με το προφίλ μου</button>'
     :'<p class="note" role="status">'+(activityLinkLoading?'Έλεγχος κατάστασης σύνδεσης…':'Δεν ήταν δυνατός ο έλεγχος της σύνδεσης.')+'</p><button type="button" class="btn secondary" data-do="refreshActivityLink">Έλεγχος ξανά</button>';
