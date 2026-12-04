@@ -2132,3 +2132,9 @@ html,body{width:100%;max-width:100%;overflow-x:hidden!important}
 
 /* Center-first typography. Existing explicit left/right rules remain for readable tables, long instructions and icon-led rows. */
 body { text-align: center; }
+
+
+/* Center every label and value inside the four activity metrics in the member profile. */
+.game-profile-steps .game-history-grid>div{ text-align:center; justify-items:center; align-content:center; }
+.game-profile-steps .game-history-grid>div>span,
+.game-profile-steps .game-history-grid>div>b{ display:block; width:100%; text-align:center; overflow-wrap:anywhere; }
