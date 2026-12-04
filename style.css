@@ -2129,3 +2129,6 @@ html,body{width:100%;max-width:100%;overflow-x:hidden!important}
 #app>*{min-width:0;max-width:100%;box-sizing:border-box}
 #app img,#app video,#app canvas{max-width:100%;height:auto}
 #app .card,#app .row,#app .actions,#app .item{min-width:0;max-width:100%}
+
+/* Center-first typography. Existing explicit left/right rules remain for readable tables, long instructions and icon-led rows. */
+body { text-align: center; }
