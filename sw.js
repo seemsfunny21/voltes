@@ -1,7 +1,7 @@
 /* Cycling PWA offline shell and new-ride Web Push receiver. */
 const CACHE="podilasia-no-horizontal-scroll-20261203";
 const ASSETS=[
-  "./",'./index.html','./style.css?v=no-horizontal-scroll-20261203','./app.js?v=profile-activity-panel-20261202',
+  "./",'./index.html','./style.css?v=no-horizontal-scroll-20261203','./app.js?v=activity-sync-metrics-20261204',
   './voltes-push.js?v=push-category-admin-20261128','./completion.js','./strava-ocr.js?v=40',
   './config.js','./icon.svg?v=2','./hero-cyclist.webp','./manifest.webmanifest'
 ];
