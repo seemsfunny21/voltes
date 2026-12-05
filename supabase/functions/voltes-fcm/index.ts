@@ -1,0 +1,104 @@
+import { createClient } from "npm:@supabase/supabase-js@2.57.4";
+import { sendFcm } from "../_shared/fcm.ts";
+const PROJECT_URL = Deno.env.get("SUPABASE_URL") || "";
+const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+if (!PROJECT_URL || !KEY) throw new Error("Missing Supabase runtime credentials");
+const db = createClient(PROJECT_URL, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+const CORS: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type", "Cache-Control": "no-store", "Vary": "Origin"
+};
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json; charset=utf-8" } });
+const fail = (error: string, status = 400) => json({ ok: false, error }, status);
+async function sha256(value: string) {
+  const bytes = new TextEncoder().encode(value);
+  return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+async function verifiedAdmin(token: unknown): Promise<boolean> {
+  const pin = Deno.env.get("ADMIN_PIN") || "";
+  if (!pin || typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)) return false;
+  const hash = await sha256(token);
+  const { data, error } = await db.from("voltes_admin_sessions").select("pin_version").eq("token_hash", hash).maybeSingle();
+  if (error) throw error;
+  return Boolean(data && data.pin_version === await sha256(KEY + ":" + pin));
+}
+function validDevice(id: unknown, token: unknown) {
+  return typeof id === "string" && UUID.test(id) && typeof token === "string" && /^[A-Za-z0-9_-]{40,100}$/.test(token);
+}
+async function authorised(id: string, token: string) {
+  const { data, error } = await db.from("voltes_fcm_devices").select("*").eq("device_id", id).maybeSingle();
+  if (error) throw error;
+  if (!data || data.token_hash !== await sha256(token)) return null;
+  return data;
+}
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  if (req.method !== "POST") return fail("Method not allowed", 405);
+  try {
+    const raw = await req.text();
+    if (raw.length > 12000) return fail("Request too large", 413);
+    let p: Record<string, unknown>;
+    try { p = JSON.parse(raw); } catch { return fail("Invalid JSON"); }
+    if (!p || typeof p !== "object" || !validDevice(p.deviceId, p.token)) return fail("Invalid device credentials");
+    const id = p.deviceId as string, token = p.token as string;
+    if (p.action === "register") {
+      if (typeof p.fcmToken !== "string" || p.fcmToken.length < 20 || p.fcmToken.length > 4096) return fail("Invalid FCM token");
+      const existing = await authorised(id, token);
+      if (!existing) {
+        const { data: present, error: lookupError } = await db.from("voltes_fcm_devices").select("device_id").eq("device_id", id).maybeSingle();
+        if (lookupError) throw lookupError;
+        if (present) return fail("Device credentials rejected", 403);
+        const { count, error: countError } = await db.from("voltes_fcm_devices").select("*", { count: "exact", head: true }).eq("enabled", true);
+        if (countError) throw countError;
+        if ((count || 0) >= 180) return fail("Subscription limit reached", 429);
+      }
+      const { error } = await db.from("voltes_fcm_devices").upsert({
+        device_id: id, token_hash: await sha256(token), fcm_token: p.fcmToken, enabled: true, updated_at: new Date().toISOString()
+      }, { onConflict: "device_id" });
+      if (error) throw error;
+      return json({ ok: true, enabled: true });
+    }
+    const device = await authorised(id, token);
+    if (!device) return fail("Device credentials rejected", 403);
+    if (p.action === "status") {
+      return json({ ok: true, enabled: Boolean(device.enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts) });
+    }
+    if (p.action === "disable") {
+      const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
+      if (error) throw error;
+      return json({ ok: true, enabled: false });
+    }
+    if (p.action === "test") {
+      if (!device.enabled) return fail("Notifications disabled", 403);
+      if (device.last_test_at && Date.now() - new Date(device.last_test_at).getTime() < 45000)
+        return fail("Περίμενε λίγο πριν από νέα δοκιμή.", 429);
+      const { error } = await db.from("voltes_fcm_devices").update({ last_test_at: new Date().toISOString() }).eq("device_id", id);
+      if (error) throw error;
+      const result = await sendFcm(device.fcm_token, {
+        title: "🚴 Ποδηλασία στα Ιωάννινα",
+        body: "Οι ειδοποιήσεις της Android εφαρμογής είναι ενεργές.",
+        tag: "voltes-native-push-test",
+        url: "https://seemsfunny21.github.io/voltes/"
+      });
+      if (!result.ok) {
+        if (result.body.includes("UNREGISTERED") || result.body.includes("NOT_FOUND"))
+          await db.from("voltes_fcm_devices").update({ enabled: false }).eq("device_id", id);
+        return fail("Η αποστολή δοκιμής απέτυχε.", 502);
+      }
+      return json({ ok: true, sent: true });
+    }
+    if (p.action === "adminAlerts") {
+      if (!await verifiedAdmin(p.adminToken)) return fail("Admin session required", 403);
+      if (typeof p.enabled !== "boolean") return fail("Invalid state");
+      if (p.enabled && !device.enabled) return fail("Enable notifications first", 409);
+      const { error } = await db.from("voltes_fcm_devices").update({ admin_keepalive_alerts: p.enabled, updated_at: new Date().toISOString() }).eq("device_id", id);
+      if (error) throw error;
+      return json({ ok: true, enabled: p.enabled });
+    }
+    return fail("Unknown action", 404);
+  } catch (error) {
+    console.error("Voltes FCM registration", String(error));
+    return fail("Temporary server error", 500);
+  }
+});

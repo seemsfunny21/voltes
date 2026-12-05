@@ -5,3 +5,6 @@ verify_jwt = false
 # Activity APK authenticates with the existing Voltes member session token.
 [functions.activity-sync]
 verify_jwt = false
+
+[functions.voltes-fcm]
+verify_jwt = false

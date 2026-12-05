@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import * as webpush from "jsr:@negrel/webpush@0.5.0";
+import { sendFcm } from "../_shared/fcm.ts";
 
 const PROJECT_URL = Deno.env.get("SUPABASE_URL") || "";
 const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
@@ -68,7 +69,7 @@ async function applicationServer() {
  })().catch(e=>{serverPromise=null;throw e;});
  return serverPromise;
 }
-type PushDevice = {device_id:string,token_hash:string,endpoint:string,p256dh:string,auth:string,enabled:boolean,last_test_at:string|null};
+type PushDevice = {device_id:string,token_hash:string,endpoint:string,p256dh:string,auth:string,enabled:boolean,last_test_at:string|null,disabled_kinds:string[]};
 async function authorised(deviceId:unknown,token:unknown):Promise<PushDevice|null> {
  if(!validDevice(deviceId,token))return null;
  const {data,error}=await db.from("voltes_push_devices").select("*").eq("device_id",deviceId).maybeSingle();
@@ -90,11 +91,17 @@ function errorStatus(error:unknown):number {
 async function handleDispatch() {
  const {data:events,error}=await db.rpc("voltes_push_claim_events",{p_limit:12});
  if(error)throw error;
- if(!events?.length)return json({ok:true,claimed:0,delivered:0,failed:0});
+ if(!events?.length)return json({ok:true,claimed:0,delivered:0,failed:0,fcmDelivered:0,fcmFailed:0});
  const {data:devices,error:devicesError}=await db.from("voltes_push_devices")
-    .select("device_id,endpoint,p256dh,auth").eq("enabled",true).limit(180);
+    .select("device_id,endpoint,p256dh,auth").eq("enabled",true).not("disabled_kinds","cs","{ride}").limit(180);
  if(devicesError)throw devicesError;
- let delivered=0,failed=0;
+ let fcmDevices: {device_id:string,fcm_token:string}[] = [];
+ if(Deno.env.get("FIREBASE_SERVICE_ACCOUNT")) {
+   const native=await db.from("voltes_fcm_devices").select("device_id,fcm_token").eq("enabled",true).limit(180);
+   if(native.error)throw native.error;
+   fcmDevices=(native.data||[]) as typeof fcmDevices;
+ }
+ let delivered=0,failed=0,fcmDelivered=0,fcmFailed=0;
  for(const event of events) {
    const day=new Date(String(event.ride_date)+"T12:00:00Z");
    const date=Number.isFinite(day.getTime())
@@ -122,8 +129,22 @@ async function handleDispatch() {
        }
      }));
    }
+   for(let i=0;i<fcmDevices.length;i+=8) {
+     await Promise.all(fcmDevices.slice(i,i+8).map(async device=>{
+       try {
+         const result=await sendFcm(device.fcm_token,{title:payload.title,body:payload.body,tag:payload.tag,url:payload.url});
+         if(result.ok)fcmDelivered++;
+         else {
+           fcmFailed++;
+           if(result.body.includes("UNREGISTERED")||result.body.includes("NOT_FOUND"))
+             await db.from("voltes_fcm_devices").update({enabled:false}).eq("device_id",device.device_id);
+           console.error("Native FCM delivery failed",result.status,result.body.slice(0,250));
+         }
+       } catch(e) { fcmFailed++;console.error("Native FCM error",String(e).slice(0,250)); }
+     }));
+   }
  }
- return json({ok:true,claimed:events.length,devices:(devices||[]).length,delivered,failed});
+ return json({ok:true,claimed:events.length,devices:(devices||[]).length,delivered,failed,fcmDevices:fcmDevices.length,fcmDelivered,fcmFailed});
 }
 async function handleKeepaliveReminder(){
  const {data:status,error:statusError}=await db.from("voltes_keepalive_state")
@@ -138,16 +159,23 @@ async function handleKeepaliveReminder(){
     .select("device_id,endpoint,p256dh,auth")
     .eq("enabled",true).eq("admin_keepalive_alerts",true).limit(20);
  if(error)throw error;
- if(!devices?.length)return json({ok:true,due:true,devices:0,delivered:0});
- let sent=0,failed=0;
+ let fcmDevices: {device_id:string,fcm_token:string}[] = [];
+ if(Deno.env.get("FIREBASE_SERVICE_ACCOUNT")) {
+   const native=await db.from("voltes_fcm_devices").select("device_id,fcm_token")
+     .eq("enabled",true).eq("admin_keepalive_alerts",true).limit(20);
+   if(native.error)throw native.error;
+   fcmDevices=(native.data||[]) as typeof fcmDevices;
+ }
+ if(!(devices||[]).length&&!fcmDevices.length)return json({ok:true,due:true,devices:0,delivered:0,fcmDevices:0});
+ let sent=0,failed=0,fcmSent=0,fcmFailed=0;
  const payload={
   title:"⏳ Keep Alive – 1 ημέρα απομένει",
   body:"Το κουμπί Keep Alive στην Ποδηλασία δεν πατήθηκε εδώ και 4 ημέρες. Άνοιξε το Admin για έλεγχο.",
   tag:"voltes-admin-keepalive-warning",
   url:"https://seemsfunny21.github.io/voltes/"
  };
- for(let i=0;i<devices.length;i+=8){
-  await Promise.all(devices.slice(i,i+8).map(async d=>{
+ for(let i=0;i<(devices||[]).length;i+=8){
+  await Promise.all((devices||[]).slice(i,i+8).map(async d=>{
    try{await pushTo(d,payload);sent++;}
    catch(e){
     failed++;console.error("Keepalive push failed",errorStatus(e),String(e).slice(0,250));
@@ -156,14 +184,28 @@ async function handleKeepaliveReminder(){
    }
   }));
  }
- // One alert per manual-check cycle, only after successful push delivery.
- if(sent>0){
+ for(let i=0;i<fcmDevices.length;i+=8){
+  await Promise.all(fcmDevices.slice(i,i+8).map(async d=>{
+   try{
+    const result=await sendFcm(d.fcm_token,{title:payload.title,body:payload.body,tag:payload.tag,url:payload.url});
+    if(result.ok)fcmSent++;
+    else{
+     fcmFailed++;
+     if(result.body.includes("UNREGISTERED")||result.body.includes("NOT_FOUND"))
+      await db.from("voltes_fcm_devices").update({enabled:false}).eq("device_id",d.device_id);
+     console.error("Native FCM Keep Alive failed",result.status,result.body.slice(0,250));
+    }
+   }catch(e){fcmFailed++;console.error("Native FCM Keep Alive error",String(e).slice(0,250));}
+  }));
+ }
+ // One alert per manual-check cycle, only after at least one successful delivery.
+ if(sent>0||fcmSent>0){
   const updated=await db.from("voltes_keepalive_state")
    .update({last_notified_for:last}).eq("id",true)
    .eq("last_pressed_at",last).is("last_notified_for",null);
   if(updated.error)throw updated.error;
  }
- return json({ok:true,due:true,devices:devices.length,delivered:sent,failed});
+ return json({ok:true,due:true,devices:(devices||[]).length,delivered:sent,failed,fcmDevices:fcmDevices.length,fcmDelivered:fcmSent,fcmFailed});
 }
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:CORS});
@@ -221,6 +263,19 @@ Deno.serve(async(req:Request)=>{
    }
    const device=await authorised(payload.deviceId,payload.token);
    if(!device)return fail("Device credentials rejected",403);
+   if(payload.action==="preferences"||payload.action==="set_preferences"){
+     if(payload.action==="set_preferences"){
+       const values=payload.disabled;
+       if(!Array.isArray(values)||values.length>2||values.some((v:unknown)=>typeof v!=="string"||!["ride","weather"].includes(v as string)))
+         return fail("Invalid notification categories",400);
+       const {error}=await db.from("voltes_push_devices").update({disabled_kinds:[...new Set(values)]}).eq("device_id",device.device_id);
+       if(error)throw error;
+     }
+     const {data:pref,error:pe}=await db.from("voltes_push_devices")
+       .select("disabled_kinds,admin_keepalive_alerts").eq("device_id",device.device_id).single();
+     if(pe)throw pe;
+     return json({ok:true,disabled:pref.disabled_kinds||[],keepalive:pref.admin_keepalive_alerts===true});
+   }
    if(payload.action==="disable") {
      const {error}=await db.from("voltes_push_devices").update({enabled:false,updated_at:new Date().toISOString()}).eq("device_id",device.device_id);
      if(error)throw error;
