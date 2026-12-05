@@ -24,5 +24,7 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      - name: Configure Deno 2 npm dependency resolution
+        run: echo '{"nodeModulesDir":"auto"}' > deno.json
       - name: Type-check native FCM and existing Voltes push functions
         run: deno check supabase/functions/_shared/fcm.ts supabase/functions/voltes-fcm/index.ts supabase/functions/voltes-push/index.ts
