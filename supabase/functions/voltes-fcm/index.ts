@@ -46,6 +46,39 @@ async function predictionsAccount(session: unknown): Promise<string | null> {
   return account?.status === "approved" ? row.account_id : null;
 }
 
+async function predictionsAdminAccount(session: unknown): Promise<string | null> {
+  if (typeof session !== "string" || !/^[0-9a-f]{64}$/i.test(session)) return null;
+  const hash = await sha256(session);
+  const { data: row, error } = await db.from("predictions_sessions")
+    .select("account_id").eq("token_hash", hash).gt("expires_at", new Date().toISOString()).maybeSingle();
+  if (error) throw error;
+  if (!row) return null;
+  const { data: account, error: accountError } = await db.from("predictions_accounts")
+    .select("status,is_admin").eq("id", row.account_id).maybeSingle();
+  if (accountError) throw accountError;
+  return account?.status === "approved" && account?.is_admin ? row.account_id : null;
+}
+
+async function sendAdminFcm(body: string, tag: string) {
+  const { data: devices, error } = await db.from("voltes_fcm_devices")
+    .select("device_id,fcm_token").eq("admin_backup_enabled", true).eq("enabled", true);
+  if (error) throw error;
+  let sent = 0, failed = 0;
+  for (const device of devices || []) {
+    const result = await sendFcm(device.fcm_token, {
+      module: "admin", title: "Διαχείριση συστήματος", body, tag,
+      url: "https://seemsfunny21.github.io/admin/"
+    });
+    if (result.ok) sent++;
+    else {
+      failed++;
+      if (result.body.includes("UNREGISTERED") || result.body.includes("NOT_FOUND"))
+        await db.from("voltes_fcm_devices").update({ enabled: false, updated_at: new Date().toISOString() }).eq("device_id", device.device_id);
+    }
+  }
+  return { sent, failed };
+}
+
 async function sendPredictions(accountId: string, title: string, body: string, kind: string) {
   const { data: devices, error } = await db.from("voltes_fcm_devices")
     .select("device_id,fcm_token")
@@ -90,6 +123,16 @@ Deno.serve(async (req: Request) => {
       const result = await sendPredictions(p.accountId, p.title, p.body, p.kind);
       return json({ ok: true, ...result });
     }
+    if (p.action === "sendAdminBackup") {
+      const cronSecret = req.headers.get("x-admin-backup-cron") || "";
+      const { data: config, error: configError } = await db.from("reminder_push_secrets").select("value").eq("name", "admin-backup-cron").maybeSingle();
+      if (configError) throw configError;
+      if (!config?.value?.token || cronSecret !== config.value.token) return fail("Forbidden", 403);
+      if (typeof p.body !== "string" || p.body.length < 1 || p.body.length > 500 ||
+          typeof p.tag !== "string" || !/^[a-z0-9_-]{1,60}$/.test(p.tag)) return fail("Invalid notification payload");
+      const result = await sendAdminFcm(p.body, p.tag);
+      return json({ ok: true, ...result });
+    }
     if (!validDevice(p.deviceId, p.token)) return fail("Invalid device credentials");
     const id = p.deviceId as string, token = p.token as string;
     if (p.action === "register") {
@@ -119,10 +162,10 @@ Deno.serve(async (req: Request) => {
     const device = await authorised(id, token);
     if (!device) return fail("Device credentials rejected", 403);
     if (p.action === "status") {
-      return json({ ok: true, enabled: Boolean(device.enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts), predictionsEnabled: Boolean(device.predictions_enabled) });
+      return json({ ok: true, enabled: Boolean(device.enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts), predictionsEnabled: Boolean(device.predictions_enabled), adminBackupEnabled: Boolean(device.admin_backup_enabled) });
     }
     if (p.action === "disable") {
-      const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, predictions_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
+      const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, predictions_enabled: false, admin_backup_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
       if (error) throw error;
       return json({ ok: true, enabled: false });
     }
@@ -140,6 +183,31 @@ Deno.serve(async (req: Request) => {
       const { error } = await db.from("voltes_fcm_devices").update({ predictions_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
       if (error) throw error;
       return json({ ok: true, predictionsEnabled: false });
+    }
+    if (p.action === "adminBackupEnabled") {
+      if (typeof p.enabled !== "boolean") return fail("Invalid state");
+      if (p.enabled) {
+        const accountId = await predictionsAdminAccount(p.predictionsSession);
+        if (!accountId) return fail("Απαιτείται εγκεκριμένος λογαριασμός Admin.", 403);
+        const { error } = await db.from("voltes_fcm_devices").update({
+          predictions_account_id: accountId, admin_backup_enabled: true, updated_at: new Date().toISOString()
+        }).eq("device_id", id);
+        if (error) throw error;
+        return json({ ok: true, adminBackupEnabled: true });
+      }
+      const { error } = await db.from("voltes_fcm_devices").update({ admin_backup_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
+      if (error) throw error;
+      return json({ ok: true, adminBackupEnabled: false });
+    }
+    if (p.action === "adminBackupTest") {
+      if (!device.enabled || !device.admin_backup_enabled) return fail("Οι ειδοποιήσεις Admin δεν είναι ενεργές.", 403);
+      const result = await sendFcm(device.fcm_token, {
+        module: "admin", title: "Διαχείριση συστήματος",
+        body: "Οι native ειδοποιήσεις Admin λειτουργούν.",
+        tag: "admin-native-push-test", url: "https://seemsfunny21.github.io/admin/"
+      });
+      if (!result.ok) return fail("Η δοκιμή ειδοποίησης Admin απέτυχε.", 502);
+      return json({ ok: true, sent: true });
     }
     if (p.action === "test") {
       if (!device.enabled) return fail("Notifications disabled", 403);
