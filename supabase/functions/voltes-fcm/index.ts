@@ -160,6 +160,22 @@ Deno.serve(async (req: Request) => {
       }
       return json({ ok: true, sent: true });
     }
+    if (p.action === "predictionsTest") {
+      if (!device.enabled || !device.predictions_enabled) return fail("Οι ειδοποιήσεις Προβλέψεων δεν είναι ενεργές.", 403);
+      const result = await sendFcm(device.fcm_token, {
+        module: "predictions",
+        title: "Προβλέψεις",
+        body: "Οι ειδοποιήσεις της ενότητας Προβλέψεις λειτουργούν.",
+        tag: "predictions-native-push-test",
+        url: "https://seemsfunny21.github.io/predictions/"
+      });
+      if (!result.ok) {
+        if (result.body.includes("UNREGISTERED") || result.body.includes("NOT_FOUND"))
+          await db.from("voltes_fcm_devices").update({ enabled: false }).eq("device_id", id);
+        return fail("Η δοκιμή ειδοποίησης Προβλέψεων απέτυχε.", 502);
+      }
+      return json({ ok: true, sent: true });
+    }
     if (p.action === "adminAlerts") {
       if (!await verifiedAdmin(p.adminToken)) return fail("Admin session required", 403);
       if (typeof p.enabled !== "boolean") return fail("Invalid state");
