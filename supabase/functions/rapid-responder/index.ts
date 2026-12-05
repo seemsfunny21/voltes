@@ -277,10 +277,10 @@ Deno.serve(async req=>{
   if(action==='editPlannedRide'){
    const id=norm(payload.id,40);
    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))return bad('Μη έγκυρη βόλτα.');
-   const old=await db.from('voltes_rides').select('id,date,time,time_period,route_template_id,route_points,done').eq('id',id).maybeSingle();
+   const old=await db.from('voltes_rides').select('id,date,time,time_period,route_type,route_template_id,route_points,done').eq('id',id).maybeSingle();
    if(old.error)throw old.error;
    if(!old.data||old.data.done)return bad('Η βόλτα δεν είναι πλέον προγραμματισμένη.',409);
-   if(payload.keepRoute===true){fields.route_template_id=old.data.route_template_id;fields.route_points=old.data.route_points;}
+   if(payload.keepRoute===true){fields.route_type=old.data.route_type;fields.route_template_id=old.data.route_template_id;fields.route_points=old.data.route_points;}
    const updated=await db.from('voltes_rides').update({...fields,public_forecast_minutes:null}).eq('id',id).eq('done',false).select('id').maybeSingle();
    if(updated.error)throw updated.error;
    if(!updated.data)return bad('Η βόλτα δεν είναι πλέον προγραμματισμένη.',409);
