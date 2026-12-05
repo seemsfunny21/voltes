@@ -6,7 +6,7 @@ if (!PROJECT_URL || !KEY) throw new Error("Missing Supabase runtime credentials"
 const db = createClient(PROJECT_URL, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 const CORS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type", "Cache-Control": "no-store", "Vary": "Origin"
+  "Access-Control-Allow-Headers": "Content-Type, x-predictions-dispatch-secret", "Cache-Control": "no-store", "Vary": "Origin"
 };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json; charset=utf-8" } });
@@ -32,6 +32,43 @@ async function authorised(id: string, token: string) {
   if (!data || data.token_hash !== await sha256(token)) return null;
   return data;
 }
+
+async function predictionsAccount(session: unknown): Promise<string | null> {
+  if (typeof session !== "string" || !/^[0-9a-f]{64}$/i.test(session)) return null;
+  const hash = await sha256(session);
+  const { data: row, error } = await db.from("predictions_sessions")
+    .select("account_id").eq("token_hash", hash).gt("expires_at", new Date().toISOString()).maybeSingle();
+  if (error) throw error;
+  if (!row) return null;
+  const { data: account, error: accountError } = await db.from("predictions_accounts")
+    .select("status").eq("id", row.account_id).maybeSingle();
+  if (accountError) throw accountError;
+  return account?.status === "approved" ? row.account_id : null;
+}
+
+async function sendPredictions(accountId: string, title: string, body: string, kind: string) {
+  const { data: devices, error } = await db.from("voltes_fcm_devices")
+    .select("device_id,fcm_token")
+    .eq("predictions_account_id", accountId)
+    .eq("predictions_enabled", true)
+    .eq("enabled", true);
+  if (error) throw error;
+  let sent = 0, failed = 0;
+  for (const device of devices || []) {
+    const result = await sendFcm(device.fcm_token, {
+      module: "predictions", kind, title, body,
+      tag: "predictions-" + kind,
+      url: "https://seemsfunny21.github.io/predictions/"
+    });
+    if (result.ok) sent++;
+    else {
+      failed++;
+      if (result.body.includes("UNREGISTERED") || result.body.includes("NOT_FOUND"))
+        await db.from("voltes_fcm_devices").update({ enabled: false, updated_at: new Date().toISOString() }).eq("device_id", device.device_id);
+    }
+  }
+  return { sent, failed };
+}
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return fail("Method not allowed", 405);
@@ -40,7 +77,20 @@ Deno.serve(async (req: Request) => {
     if (raw.length > 12000) return fail("Request too large", 413);
     let p: Record<string, unknown>;
     try { p = JSON.parse(raw); } catch { return fail("Invalid JSON"); }
-    if (!p || typeof p !== "object" || !validDevice(p.deviceId, p.token)) return fail("Invalid device credentials");
+    if (!p || typeof p !== "object") return fail("Invalid request");
+    if (p.action === "sendPredictions") {
+      const dispatchSecret = req.headers.get("x-predictions-dispatch-secret") || "";
+      if (!/^[0-9a-f]{64}$/i.test(dispatchSecret)) return fail("Forbidden", 403);
+      const { data: allowed, error: authError } = await db.rpc("predictions_cron_authorized", { p_secret: dispatchSecret });
+      if (authError || !allowed) return fail("Forbidden", 403);
+      if (typeof p.accountId !== "string" || !UUID.test(p.accountId) ||
+          typeof p.title !== "string" || p.title.length < 1 || p.title.length > 120 ||
+          typeof p.body !== "string" || p.body.length < 1 || p.body.length > 500 ||
+          typeof p.kind !== "string" || !/^[a-z0-9_-]{1,40}$/.test(p.kind)) return fail("Invalid notification payload");
+      const result = await sendPredictions(p.accountId, p.title, p.body, p.kind);
+      return json({ ok: true, ...result });
+    }
+    if (!validDevice(p.deviceId, p.token)) return fail("Invalid device credentials");
     const id = p.deviceId as string, token = p.token as string;
     if (p.action === "register") {
       if (typeof p.fcmToken !== "string" || p.fcmToken.length < 20 || p.fcmToken.length > 4096) return fail("Invalid FCM token");
@@ -53,21 +103,43 @@ Deno.serve(async (req: Request) => {
         if (countError) throw countError;
         if ((count || 0) >= 180) return fail("Subscription limit reached", 429);
       }
-      const { error } = await db.from("voltes_fcm_devices").upsert({
+      const patch: Record<string, unknown> = {
         device_id: id, token_hash: await sha256(token), fcm_token: p.fcmToken, enabled: true, updated_at: new Date().toISOString()
-      }, { onConflict: "device_id" });
+      };
+      if (p.predictionsSession !== undefined) {
+        const accountId = await predictionsAccount(p.predictionsSession);
+        if (!accountId) return fail("Η σύνδεση Προβλέψεων δεν είναι ενεργή.", 403);
+        patch.predictions_account_id = accountId;
+        patch.predictions_enabled = true;
+      }
+      const { error } = await db.from("voltes_fcm_devices").upsert(patch, { onConflict: "device_id" });
       if (error) throw error;
       return json({ ok: true, enabled: true });
     }
     const device = await authorised(id, token);
     if (!device) return fail("Device credentials rejected", 403);
     if (p.action === "status") {
-      return json({ ok: true, enabled: Boolean(device.enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts) });
+      return json({ ok: true, enabled: Boolean(device.enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts), predictionsEnabled: Boolean(device.predictions_enabled) });
     }
     if (p.action === "disable") {
-      const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
+      const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, predictions_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
       if (error) throw error;
       return json({ ok: true, enabled: false });
+    }
+    if (p.action === "predictionsEnabled") {
+      if (typeof p.enabled !== "boolean") return fail("Invalid state");
+      if (p.enabled) {
+        const accountId = await predictionsAccount(p.predictionsSession);
+        if (!accountId) return fail("Η σύνδεση Προβλέψεων δεν είναι ενεργή.", 403);
+        const { error } = await db.from("voltes_fcm_devices").update({
+          predictions_account_id: accountId, predictions_enabled: true, updated_at: new Date().toISOString()
+        }).eq("device_id", id);
+        if (error) throw error;
+        return json({ ok: true, predictionsEnabled: true });
+      }
+      const { error } = await db.from("voltes_fcm_devices").update({ predictions_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
+      if (error) throw error;
+      return json({ ok: true, predictionsEnabled: false });
     }
     if (p.action === "test") {
       if (!device.enabled) return fail("Notifications disabled", 403);
