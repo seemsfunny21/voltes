@@ -174,8 +174,8 @@ async function handleKeepaliveReminder(){
   tag:"voltes-admin-keepalive-warning",
   url:"https://seemsfunny21.github.io/voltes/"
  };
- for(let i=0;i<devices.length;i+=8){
-  await Promise.all(devices.slice(i,i+8).map(async d=>{
+ for(let i=0;i<(devices||[]).length;i+=8){
+  await Promise.all((devices||[]).slice(i,i+8).map(async d=>{
    try{await pushTo(d,payload);sent++;}
    catch(e){
     failed++;console.error("Keepalive push failed",errorStatus(e),String(e).slice(0,250));
