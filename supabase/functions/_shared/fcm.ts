@@ -1,3 +1,4 @@
+// Firebase Cloud Messaging HTTP v1 helper; keep service-account credentials server-side only.
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 function base64Url(bytes: Uint8Array): string {
   let binary = "";
