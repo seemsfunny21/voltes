@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import * as webpush from "jsr:@negrel/webpush@0.5.0";
+import { sendFcm } from "../_shared/fcm.ts";
 
 const PROJECT_URL = Deno.env.get("SUPABASE_URL") || "";
 const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
@@ -90,11 +91,17 @@ function errorStatus(error:unknown):number {
 async function handleDispatch() {
  const {data:events,error}=await db.rpc("voltes_push_claim_events",{p_limit:12});
  if(error)throw error;
- if(!events?.length)return json({ok:true,claimed:0,delivered:0,failed:0});
+ if(!events?.length)return json({ok:true,claimed:0,delivered:0,failed:0,fcmDelivered:0,fcmFailed:0});
  const {data:devices,error:devicesError}=await db.from("voltes_push_devices")
     .select("device_id,endpoint,p256dh,auth").eq("enabled",true).limit(180);
  if(devicesError)throw devicesError;
- let delivered=0,failed=0;
+ let fcmDevices: {device_id:string,fcm_token:string}[] = [];
+ if(Deno.env.get("FIREBASE_SERVICE_ACCOUNT")) {
+   const native=await db.from("voltes_fcm_devices").select("device_id,fcm_token").eq("enabled",true).limit(180);
+   if(native.error)throw native.error;
+   fcmDevices=(native.data||[]) as typeof fcmDevices;
+ }
+ let delivered=0,failed=0,fcmDelivered=0,fcmFailed=0;
  for(const event of events) {
    const day=new Date(String(event.ride_date)+"T12:00:00Z");
    const date=Number.isFinite(day.getTime())
@@ -122,8 +129,22 @@ async function handleDispatch() {
        }
      }));
    }
+   for(let i=0;i<fcmDevices.length;i+=8) {
+     await Promise.all(fcmDevices.slice(i,i+8).map(async device=>{
+       try {
+         const result=await sendFcm(device.fcm_token,{title:payload.title,body:payload.body,tag:payload.tag,url:payload.url});
+         if(result.ok)fcmDelivered++;
+         else {
+           fcmFailed++;
+           if(result.body.includes("UNREGISTERED")||result.body.includes("NOT_FOUND"))
+             await db.from("voltes_fcm_devices").update({enabled:false}).eq("device_id",device.device_id);
+           console.error("Native FCM delivery failed",result.status,result.body.slice(0,250));
+         }
+       } catch(e) { fcmFailed++;console.error("Native FCM error",String(e).slice(0,250)); }
+     }));
+   }
  }
- return json({ok:true,claimed:events.length,devices:(devices||[]).length,delivered,failed});
+ return json({ok:true,claimed:events.length,devices:(devices||[]).length,delivered,failed,fcmDevices:fcmDevices.length,fcmDelivered,fcmFailed});
 }
 async function handleKeepaliveReminder(){
  const {data:status,error:statusError}=await db.from("voltes_keepalive_state")
@@ -138,8 +159,15 @@ async function handleKeepaliveReminder(){
     .select("device_id,endpoint,p256dh,auth")
     .eq("enabled",true).eq("admin_keepalive_alerts",true).limit(20);
  if(error)throw error;
- if(!devices?.length)return json({ok:true,due:true,devices:0,delivered:0});
- let sent=0,failed=0;
+ let fcmDevices: {device_id:string,fcm_token:string}[] = [];
+ if(Deno.env.get("FIREBASE_SERVICE_ACCOUNT")) {
+   const native=await db.from("voltes_fcm_devices").select("device_id,fcm_token")
+     .eq("enabled",true).eq("admin_keepalive_alerts",true).limit(20);
+   if(native.error)throw native.error;
+   fcmDevices=(native.data||[]) as typeof fcmDevices;
+ }
+ if(!(devices||[]).length&&!fcmDevices.length)return json({ok:true,due:true,devices:0,delivered:0,fcmDevices:0});
+ let sent=0,failed=0,fcmSent=0,fcmFailed=0;
  const payload={
   title:"⏳ Keep Alive – 1 ημέρα απομένει",
   body:"Το κουμπί Keep Alive στην Ποδηλασία δεν πατήθηκε εδώ και 4 ημέρες. Άνοιξε το Admin για έλεγχο.",
@@ -156,14 +184,28 @@ async function handleKeepaliveReminder(){
    }
   }));
  }
- // One alert per manual-check cycle, only after successful push delivery.
- if(sent>0){
+ for(let i=0;i<fcmDevices.length;i+=8){
+  await Promise.all(fcmDevices.slice(i,i+8).map(async d=>{
+   try{
+    const result=await sendFcm(d.fcm_token,{title:payload.title,body:payload.body,tag:payload.tag,url:payload.url});
+    if(result.ok)fcmSent++;
+    else{
+     fcmFailed++;
+     if(result.body.includes("UNREGISTERED")||result.body.includes("NOT_FOUND"))
+      await db.from("voltes_fcm_devices").update({enabled:false}).eq("device_id",d.device_id);
+     console.error("Native FCM Keep Alive failed",result.status,result.body.slice(0,250));
+    }
+   }catch(e){fcmFailed++;console.error("Native FCM Keep Alive error",String(e).slice(0,250));}
+  }));
+ }
+ // One alert per manual-check cycle, only after at least one successful delivery.
+ if(sent>0||fcmSent>0){
   const updated=await db.from("voltes_keepalive_state")
    .update({last_notified_for:last}).eq("id",true)
    .eq("last_pressed_at",last).is("last_notified_for",null);
   if(updated.error)throw updated.error;
  }
- return json({ok:true,due:true,devices:devices.length,delivered:sent,failed});
+ return json({ok:true,due:true,devices:(devices||[]).length,delivered:sent,failed,fcmDevices:fcmDevices.length,fcmDelivered:fcmSent,fcmFailed});
 }
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:CORS});
