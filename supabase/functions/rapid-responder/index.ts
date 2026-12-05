@@ -33,7 +33,7 @@ const weatherFor=async(r:any)=>{
 const db=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}});
 const secret=Deno.env.get('ADMIN_PIN');
 const norm=(s:unknown,max=100)=>String(s??'').trim().slice(0,max);
-const validPin=(p:unknown)=>Boolean(secret)&&typeof p==='string'&&/^\d{4}$/.test(p)&&p===secret;
+const validPin=(p:unknown)=>Boolean(secret)&&typeof p==='string'&&p.length>=4&&p.length<=256&&p===secret;
 const bad=(msg='Μη έγκυρα δεδομένα',status=400)=>reply({error:msg},status);
 const digest=async(value:string)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),b=>b.toString(16).padStart(2,'0')).join('');
 const tokenValid=(value:unknown):value is string=>typeof value==='string'&&/^[0-9a-f]{64}$/.test(value);
@@ -254,7 +254,16 @@ Deno.serve(async req=>{
   if(!data)return bad('Η διαδρομή δεν βρέθηκε.',404);
   return reply({ok:true});
  }
- if(action==='create'){
+ if(action==='deleteRoute'){
+  if(!admin)return bad('Απαιτείται σύνδεση Admin.',403);
+  const id=norm(payload.id,40);
+  if(!/^[0-9a-f-]{36}$/i.test(id))return bad('Μη έγκυρη διαδρομή.');
+  const {data,error}=await db.from('voltes_route_templates').delete().eq('id',id).select('id').maybeSingle();
+  if(error)throw error;
+  if(!data)return bad('Η διαδρομή δεν βρέθηκε.',404);
+  return reply({ok:true});
+ }
+ if(action==='create'||action==='editPlannedRide'){
   const date=norm(payload.date,10),time=norm(payload.time,5),place=norm(payload.place,120),title=norm(payload.title,100)||'Ποδηλατική βόλτα';
   const timePeriod=norm(payload.timePeriod,12);
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!place||!(['','morning','noon','afternoon'].includes(timePeriod))|| (time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))||(!time&&!timePeriod))return bad('Συμπλήρωσε έγκυρη ημερομηνία και ώρα ή μέρος της ημέρας.');
@@ -264,7 +273,24 @@ Deno.serve(async req=>{
   if(estimate!==null&&(!Number.isFinite(estimate)||estimate<=0||estimate>1000))return bad();
   let templateId=null,points:string[]=[];const requestedId=norm(payload.routeTemplateId,40);
   if(requestedId){if(!/^[0-9a-f-]{36}$/i.test(requestedId))return bad();const found=await db.from('voltes_route_templates').select('id,name,points,route_type,estimate').eq('id',requestedId).maybeSingle();if(found.error)throw found.error;if(!found.data)return bad('Η αποθηκευμένη διαδρομή δεν βρέθηκε.',404);templateId=found.data.id;points=found.data.points;}
-  const {error}=await db.from('voltes_rides').insert({date,time,time_period:timePeriod||null,place,title,estimate,route_type:routeType,route_template_id:templateId,route_points:points});if(error)throw error;
+  const fields={date,time,time_period:timePeriod||null,place,title,estimate,route_type:routeType,route_template_id:templateId,route_points:points};
+  if(action==='editPlannedRide'){
+   const id=norm(payload.id,40);
+   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))return bad('Μη έγκυρη βόλτα.');
+   const old=await db.from('voltes_rides').select('id,date,time,time_period,route_template_id,route_points,done').eq('id',id).maybeSingle();
+   if(old.error)throw old.error;
+   if(!old.data||old.data.done)return bad('Η βόλτα δεν είναι πλέον προγραμματισμένη.',409);
+   if(payload.keepRoute===true){fields.route_template_id=old.data.route_template_id;fields.route_points=old.data.route_points;}
+   const updated=await db.from('voltes_rides').update({...fields,public_forecast_minutes:null}).eq('id',id).eq('done',false).select('id').maybeSingle();
+   if(updated.error)throw updated.error;
+   if(!updated.data)return bad('Η βόλτα δεν είναι πλέον προγραμματισμένη.',409);
+   if(old.data.date!==date||String(old.data.time||'')!==time){
+    const cleared=await db.from('voltes_weather_alerts').delete().eq('ride_id',id).eq('ride_date',old.data.date);
+    if(cleared.error)console.error('Weather warning reset failed',cleared.error.code);
+   }
+  }else{
+   const {error}=await db.from('voltes_rides').insert(fields);if(error)throw error;
+  }
   return reply({ok:true});
  }
  if(action==='addRider'){
