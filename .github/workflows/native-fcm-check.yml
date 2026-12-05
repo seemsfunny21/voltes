@@ -1,0 +1,28 @@
+name: Native FCM Edge Function checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "supabase/functions/_shared/fcm.ts"
+      - "supabase/functions/voltes-fcm/**"
+      - "supabase/functions/voltes-push/**"
+      - "supabase/config.toml"
+      - "supabase/migrations/**"
+  push:
+    branches: [native-fcm-integration]
+
+permissions:
+  contents: read
+
+jobs:
+  deno-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check native FCM and existing Voltes push functions
+        run: deno check supabase/functions/_shared/fcm.ts supabase/functions/voltes-fcm/index.ts supabase/functions/voltes-push/index.ts
