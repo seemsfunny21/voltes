@@ -69,7 +69,7 @@ async function applicationServer() {
  })().catch(e=>{serverPromise=null;throw e;});
  return serverPromise;
 }
-type PushDevice = {device_id:string,token_hash:string,endpoint:string,p256dh:string,auth:string,enabled:boolean,last_test_at:string|null};
+type PushDevice = {device_id:string,token_hash:string,endpoint:string,p256dh:string,auth:string,enabled:boolean,last_test_at:string|null,disabled_kinds:string[]};
 async function authorised(deviceId:unknown,token:unknown):Promise<PushDevice|null> {
  if(!validDevice(deviceId,token))return null;
  const {data,error}=await db.from("voltes_push_devices").select("*").eq("device_id",deviceId).maybeSingle();
@@ -93,7 +93,7 @@ async function handleDispatch() {
  if(error)throw error;
  if(!events?.length)return json({ok:true,claimed:0,delivered:0,failed:0,fcmDelivered:0,fcmFailed:0});
  const {data:devices,error:devicesError}=await db.from("voltes_push_devices")
-    .select("device_id,endpoint,p256dh,auth").eq("enabled",true).limit(180);
+    .select("device_id,endpoint,p256dh,auth").eq("enabled",true).not("disabled_kinds","cs","{ride}").limit(180);
  if(devicesError)throw devicesError;
  let fcmDevices: {device_id:string,fcm_token:string}[] = [];
  if(Deno.env.get("FIREBASE_SERVICE_ACCOUNT")) {
@@ -263,6 +263,19 @@ Deno.serve(async(req:Request)=>{
    }
    const device=await authorised(payload.deviceId,payload.token);
    if(!device)return fail("Device credentials rejected",403);
+   if(payload.action==="preferences"||payload.action==="set_preferences"){
+     if(payload.action==="set_preferences"){
+       const values=payload.disabled;
+       if(!Array.isArray(values)||values.length>2||values.some((v:unknown)=>typeof v!=="string"||!["ride","weather"].includes(v as string)))
+         return fail("Invalid notification categories",400);
+       const {error}=await db.from("voltes_push_devices").update({disabled_kinds:[...new Set(values)]}).eq("device_id",device.device_id);
+       if(error)throw error;
+     }
+     const {data:pref,error:pe}=await db.from("voltes_push_devices")
+       .select("disabled_kinds,admin_keepalive_alerts").eq("device_id",device.device_id).single();
+     if(pe)throw pe;
+     return json({ok:true,disabled:pref.disabled_kinds||[],keepalive:pref.admin_keepalive_alerts===true});
+   }
    if(payload.action==="disable") {
      const {error}=await db.from("voltes_push_devices").update({enabled:false,updated_at:new Date().toISOString()}).eq("device_id",device.device_id);
      if(error)throw error;
