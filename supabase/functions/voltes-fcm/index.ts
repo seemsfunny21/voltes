@@ -79,6 +79,50 @@ async function sendAdminFcm(body: string, tag: string) {
   return { sent, failed };
 }
 
+async function verifyModuleCron(secret: string): Promise<boolean> {
+  if (!secret || secret.length < 32 || secret.length > 200) return false;
+  try {
+    const response = await fetch("https://oikcdjnxkmgrpyedxera.supabase.co/functions/v1/douleia-push", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Douleia-Cron-Secret": secret },
+      body: JSON.stringify({ action: "verifyNativeDispatch" }),
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) return false;
+    const result = await response.json();
+    return result?.ok === true;
+  } catch {
+    return false;
+  }
+}
+
+async function sendModuleFcm(module: "douleia" | "apothiki", deliveryKey: string, title: string, body: string) {
+  const flag = module === "douleia" ? "dromologia_enabled" : "apothiki_enabled";
+  const { data: devices, error } = await db.from("voltes_fcm_devices")
+    .select("device_id,fcm_token").eq(flag, true).eq("enabled", true);
+  if (error) throw error;
+  let sent = 0, failed = 0, skipped = 0;
+  for (const device of devices || []) {
+    const claim = await db.from("voltes_fcm_module_deliveries")
+      .insert({ module, delivery_key: deliveryKey, device_id: device.device_id });
+    if (claim.error?.code === "23505") { skipped++; continue; }
+    if (claim.error) throw claim.error;
+    const result = await sendFcm(device.fcm_token, {
+      module, title, body, tag: module + "-" + deliveryKey,
+      url: module === "douleia" ? "https://seemsfunny21.github.io/douleia/" : "https://seemsfunny21.github.io/Apothiki/"
+    });
+    if (result.ok) sent++;
+    else {
+      failed++;
+      await db.from("voltes_fcm_module_deliveries")
+        .delete().eq("module", module).eq("delivery_key", deliveryKey).eq("device_id", device.device_id);
+      if (result.body.includes("UNREGISTERED") || result.body.includes("NOT_FOUND"))
+        await db.from("voltes_fcm_devices").update({ enabled: false, updated_at: new Date().toISOString() }).eq("device_id", device.device_id);
+    }
+  }
+  return { sent, failed, skipped };
+}
+
 async function sendPredictions(accountId: string, title: string, body: string, kind: string) {
   const { data: devices, error } = await db.from("voltes_fcm_devices")
     .select("device_id,fcm_token")
@@ -111,6 +155,16 @@ Deno.serve(async (req: Request) => {
     let p: Record<string, unknown>;
     try { p = JSON.parse(raw); } catch { return fail("Invalid JSON"); }
     if (!p || typeof p !== "object") return fail("Invalid request");
+    if (p.action === "sendDromologia" || p.action === "sendApothiki") {
+      const dispatchSecret = req.headers.get("x-douleia-cron-secret") || "";
+      if (!await verifyModuleCron(dispatchSecret)) return fail("Forbidden", 403);
+      const module = p.action === "sendDromologia" ? "douleia" : "apothiki";
+      if (typeof p.deliveryKey !== "string" || !/^[A-Za-z0-9:_-]{1,160}$/.test(p.deliveryKey) ||
+          typeof p.title !== "string" || p.title.length < 1 || p.title.length > 120 ||
+          typeof p.body !== "string" || p.body.length < 1 || p.body.length > 500) return fail("Invalid notification payload");
+      const result = await sendModuleFcm(module, p.deliveryKey, p.title, p.body);
+      return json({ ok: true, module, ...result });
+    }
     if (p.action === "sendPredictions") {
       const dispatchSecret = req.headers.get("x-predictions-dispatch-secret") || "";
       if (!/^[0-9a-f]{64}$/i.test(dispatchSecret)) return fail("Forbidden", 403);
@@ -162,10 +216,10 @@ Deno.serve(async (req: Request) => {
     const device = await authorised(id, token);
     if (!device) return fail("Device credentials rejected", 403);
     if (p.action === "status") {
-      return json({ ok: true, enabled: Boolean(device.enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts), predictionsEnabled: Boolean(device.predictions_enabled), adminBackupEnabled: Boolean(device.admin_backup_enabled) });
+      return json({ ok: true, enabled: Boolean(device.enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts), predictionsEnabled: Boolean(device.predictions_enabled), adminBackupEnabled: Boolean(device.admin_backup_enabled), dromologiaEnabled: Boolean(device.dromologia_enabled), apothikiEnabled: Boolean(device.apothiki_enabled) });
     }
     if (p.action === "disable") {
-      const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, predictions_enabled: false, admin_backup_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
+      const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, predictions_enabled: false, admin_backup_enabled: false, dromologia_enabled: false, apothiki_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
       if (error) throw error;
       return json({ ok: true, enabled: false });
     }
@@ -183,6 +237,38 @@ Deno.serve(async (req: Request) => {
       const { error } = await db.from("voltes_fcm_devices").update({ predictions_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
       if (error) throw error;
       return json({ ok: true, predictionsEnabled: false });
+    }
+    if (p.action === "dromologiaEnabled" || p.action === "apothikiEnabled") {
+      if (typeof p.enabled !== "boolean") return fail("Invalid state");
+      const column = p.action === "dromologiaEnabled" ? "dromologia_enabled" : "apothiki_enabled";
+      if (p.enabled) {
+        const accountId = await predictionsAccount(p.predictionsSession);
+        if (!accountId) return fail("Χρειάζεται ενεργή εγκεκριμένη σύνδεση εργασίας.", 403);
+        const { error } = await db.from("voltes_fcm_devices").update({
+          predictions_account_id: accountId, [column]: true, updated_at: new Date().toISOString()
+        }).eq("device_id", id);
+        if (error) throw error;
+      } else {
+        const { error } = await db.from("voltes_fcm_devices").update({
+          [column]: false, updated_at: new Date().toISOString()
+        }).eq("device_id", id);
+        if (error) throw error;
+      }
+      return json({ ok: true, [p.action === "dromologiaEnabled" ? "dromologiaEnabled" : "apothikiEnabled"]: p.enabled });
+    }
+    if (p.action === "dromologiaTest" || p.action === "apothikiTest") {
+      const isDromologia = p.action === "dromologiaTest";
+      const active = isDromologia ? device.dromologia_enabled : device.apothiki_enabled;
+      if (!device.enabled || !active) return fail("Οι ειδοποιήσεις της ενότητας δεν είναι ενεργές.", 403);
+      const module = isDromologia ? "douleia" : "apothiki";
+      const result = await sendFcm(device.fcm_token, {
+        module, title: isDromologia ? "Δρομολόγια" : "Αποθήκη",
+        body: "Οι native ειδοποιήσεις λειτουργούν.",
+        tag: module + "-native-push-test",
+        url: isDromologia ? "https://seemsfunny21.github.io/douleia/" : "https://seemsfunny21.github.io/Apothiki/"
+      });
+      if (!result.ok) return fail("Η δοκιμή ειδοποίησης απέτυχε.", 502);
+      return json({ ok: true, sent: true });
     }
     if (p.action === "adminBackupEnabled") {
       if (typeof p.enabled !== "boolean") return fail("Invalid state");
