@@ -97,7 +97,7 @@ async function handleDispatch() {
  if(devicesError)throw devicesError;
  let fcmDevices: {device_id:string,fcm_token:string}[] = [];
  if(Deno.env.get("FIREBASE_SERVICE_ACCOUNT")) {
-   const native=await db.from("voltes_fcm_devices").select("device_id,fcm_token").eq("enabled",true).limit(180);
+   const native=await db.from("voltes_fcm_devices").select("device_id,fcm_token").eq("enabled",true).eq("voltes_enabled",true).limit(180);
    if(native.error)throw native.error;
    fcmDevices=(native.data||[]) as typeof fcmDevices;
  }
