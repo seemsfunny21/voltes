@@ -26,6 +26,6 @@ jobs:
           deno-version: v2.x
       - name: Type-check native Voltes FCM and notification dispatchers
         run: |
-          deno check --no-lock supabase/functions/voltes-fcm/index.ts
-          deno check --no-lock supabase/functions/voltes-push/index.ts
-          deno check --no-lock supabase/functions/voltes-weather/index.ts
+          deno check --node-modules-dir=auto --no-lock supabase/functions/voltes-fcm/index.ts
+          deno check --node-modules-dir=auto --no-lock supabase/functions/voltes-push/index.ts
+          deno check --node-modules-dir=auto --no-lock supabase/functions/voltes-weather/index.ts
