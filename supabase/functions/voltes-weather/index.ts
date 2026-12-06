@@ -89,7 +89,7 @@ async function sendAll(devices:Device[],payload:Record<string,string>){
   }
   return {sent,failed};
 }
-async function sendNativeFcm(devices:Array<{device_id:string;fcm_token:string}>,payload:Record<string,unknown>){
+async function sendNativeFcm(devices:Array<{device_id:string;fcm_token:string}>,payload:Record<string,string>){
   let sent=0,failed=0;
   for(let i=0;i<devices.length;i+=8){
     await Promise.all(devices.slice(i,i+8).map(async device=>{
