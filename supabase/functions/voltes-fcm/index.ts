@@ -99,10 +99,17 @@ async function verifyModuleCron(secret: string): Promise<boolean> {
 async function sendModuleFcm(module: "douleia" | "apothiki", deliveryKey: string, title: string, body: string) {
   const flag = module === "douleia" ? "dromologia_enabled" : "apothiki_enabled";
   const { data: devices, error } = await db.from("voltes_fcm_devices")
-    .select("device_id,fcm_token").eq(flag, true).eq("enabled", true);
+    .select("device_id,fcm_token,predictions_account_id").eq(flag, true).eq("enabled", true);
   if (error) throw error;
+  const accountIds = [...new Set((devices || []).map((device: any) => device.predictions_account_id).filter(Boolean))];
+  if (!accountIds.length) return { sent: 0, failed: 0, skipped: 0 };
+  const { data: accounts, error: accountError } = await db.from("predictions_accounts")
+    .select("id,status").in("id", accountIds);
+  if (accountError) throw accountError;
+  const approvedAccounts = new Set((accounts || []).filter((account: any) => account.status === "approved").map((account: any) => account.id));
+  const eligibleDevices = (devices || []).filter((device: any) => approvedAccounts.has(device.predictions_account_id));
   let sent = 0, failed = 0, skipped = 0;
-  for (const device of devices || []) {
+  for (const device of eligibleDevices) {
     const claim = await db.from("voltes_fcm_module_deliveries")
       .insert({ module, delivery_key: deliveryKey, device_id: device.device_id });
     if (claim.error?.code === "23505") { skipped++; continue; }
