@@ -377,8 +377,8 @@ Deno.serve(async (req: Request) => {
       return json({ ok: true, sent: true });
     }
     if (p.action === "adminAlerts") {
-      if (!await verifiedAdmin(p.adminToken)) return fail("Admin session required", 403);
       if (typeof p.enabled !== "boolean") return fail("Invalid state");
+      if (p.enabled && !await verifiedAdmin(p.adminToken)) return fail("Admin session required", 403);
       if (p.enabled && !device.enabled) return fail("Enable notifications first", 409);
       const { error } = await db.from("voltes_fcm_devices").update({ admin_keepalive_alerts: p.enabled, updated_at: new Date().toISOString() }).eq("device_id", id);
       if (error) throw error;
