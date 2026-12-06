@@ -6,7 +6,7 @@ if (!PROJECT_URL || !KEY) throw new Error("Missing Supabase runtime credentials"
 const db = createClient(PROJECT_URL, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 const CORS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, x-predictions-dispatch-secret", "Cache-Control": "no-store", "Vary": "Origin"
+  "Access-Control-Allow-Headers": "Content-Type, x-predictions-dispatch-secret, x-douleia-cron-secret", "Cache-Control": "no-store", "Vary": "Origin"
 };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json; charset=utf-8" } });
@@ -107,17 +107,24 @@ async function sendModuleFcm(module: "douleia" | "apothiki", deliveryKey: string
       .insert({ module, delivery_key: deliveryKey, device_id: device.device_id });
     if (claim.error?.code === "23505") { skipped++; continue; }
     if (claim.error) throw claim.error;
-    const result = await sendFcm(device.fcm_token, {
-      module, title, body, tag: module + "-" + deliveryKey,
-      url: module === "douleia" ? "https://seemsfunny21.github.io/douleia/" : "https://seemsfunny21.github.io/Apothiki/"
-    });
-    if (result.ok) sent++;
-    else {
+    try {
+      const result = await sendFcm(device.fcm_token, {
+        module, title, body, tag: module + "-" + deliveryKey,
+        url: module === "douleia" ? "https://seemsfunny21.github.io/douleia/" : "https://seemsfunny21.github.io/Apothiki/"
+      });
+      if (result.ok) sent++;
+      else {
+        failed++;
+        await db.from("voltes_fcm_module_deliveries")
+          .delete().eq("module", module).eq("delivery_key", deliveryKey).eq("device_id", device.device_id);
+        if (result.body.includes("UNREGISTERED") || result.body.includes("NOT_FOUND"))
+          await db.from("voltes_fcm_devices").update({ enabled: false, updated_at: new Date().toISOString() }).eq("device_id", device.device_id);
+      }
+    } catch (error) {
       failed++;
       await db.from("voltes_fcm_module_deliveries")
         .delete().eq("module", module).eq("delivery_key", deliveryKey).eq("device_id", device.device_id);
-      if (result.body.includes("UNREGISTERED") || result.body.includes("NOT_FOUND"))
-        await db.from("voltes_fcm_devices").update({ enabled: false, updated_at: new Date().toISOString() }).eq("device_id", device.device_id);
+      console.error("Native module FCM send failed", String(error).slice(0, 250));
     }
   }
   return { sent, failed, skipped };
