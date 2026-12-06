@@ -69,7 +69,11 @@ async function sendAdminFcm(body: string, tag: string, deliveryKey: string, kind
     .select("id,status,is_admin").in("id", accountIds);
   if (accountError) throw accountError;
   const approvedAdmins = new Set((accounts || []).filter((account: any) => account.status === "approved" && account.is_admin === true).map((account: any) => account.id));
-  const eligibleDevices = (devices || []).filter((device: any) => approvedAdmins.has(device.predictions_account_id) && !(device.admin_backup_disabled_kinds || []).includes(kind));
+  const { data: sessions, error: sessionError } = await db.from("predictions_sessions")
+    .select("account_id").in("account_id", accountIds).gt("expires_at", new Date().toISOString());
+  if (sessionError) throw sessionError;
+  const activeAccounts = new Set((sessions || []).map((session: any) => session.account_id));
+  const eligibleDevices = (devices || []).filter((device: any) => approvedAdmins.has(device.predictions_account_id) && activeAccounts.has(device.predictions_account_id) && !(device.admin_backup_disabled_kinds || []).includes(kind));
   let sent = 0, failed = 0, skipped = 0;
   for (const device of eligibleDevices) {
     const claim = await db.from("voltes_fcm_module_deliveries")
@@ -127,7 +131,11 @@ async function sendModuleFcm(module: "douleia" | "apothiki", deliveryKey: string
     .select("id,status").in("id", accountIds);
   if (accountError) throw accountError;
   const approvedAccounts = new Set((accounts || []).filter((account: any) => account.status === "approved").map((account: any) => account.id));
-  const eligibleDevices = (devices || []).filter((device: any) => approvedAccounts.has(device.predictions_account_id));
+  const { data: sessions, error: sessionError } = await db.from("predictions_sessions")
+    .select("account_id").in("account_id", accountIds).gt("expires_at", new Date().toISOString());
+  if (sessionError) throw sessionError;
+  const activeAccounts = new Set((sessions || []).map((session: any) => session.account_id));
+  const eligibleDevices = (devices || []).filter((device: any) => approvedAccounts.has(device.predictions_account_id) && activeAccounts.has(device.predictions_account_id));
   let sent = 0, failed = 0, skipped = 0;
   for (const device of eligibleDevices) {
     const claim = await db.from("voltes_fcm_module_deliveries")
@@ -158,6 +166,10 @@ async function sendModuleFcm(module: "douleia" | "apothiki", deliveryKey: string
 }
 
 async function sendPredictions(accountId: string, title: string, body: string, kind: string) {
+  const { data: activeSessions, error: sessionError } = await db.from("predictions_sessions")
+    .select("account_id").eq("account_id", accountId).gt("expires_at", new Date().toISOString()).limit(1);
+  if (sessionError) throw sessionError;
+  if (!activeSessions?.length) return { sent: 0, failed: 0, skipped: 0 };
   const { data: devices, error } = await db.from("voltes_fcm_devices")
     .select("device_id,fcm_token")
     .eq("predictions_account_id", accountId)
