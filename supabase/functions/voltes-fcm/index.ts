@@ -59,24 +59,37 @@ async function predictionsAdminAccount(session: unknown): Promise<string | null>
   return account?.status === "approved" && account?.is_admin ? row.account_id : null;
 }
 
-async function sendAdminFcm(body: string, tag: string) {
+async function sendAdminFcm(body: string, tag: string, deliveryKey: string) {
   const { data: devices, error } = await db.from("voltes_fcm_devices")
     .select("device_id,fcm_token").eq("admin_backup_enabled", true).eq("enabled", true);
   if (error) throw error;
-  let sent = 0, failed = 0;
+  let sent = 0, failed = 0, skipped = 0;
   for (const device of devices || []) {
-    const result = await sendFcm(device.fcm_token, {
-      module: "admin", title: "Διαχείριση συστήματος", body, tag,
-      url: "https://seemsfunny21.github.io/admin/"
-    });
-    if (result.ok) sent++;
-    else {
+    const claim = await db.from("voltes_fcm_module_deliveries")
+      .insert({ module: "admin", delivery_key: deliveryKey, device_id: device.device_id });
+    if (claim.error?.code === "23505") { skipped++; continue; }
+    if (claim.error) throw claim.error;
+    try {
+      const result = await sendFcm(device.fcm_token, {
+        module: "admin", title: "Διαχείριση συστήματος", body, tag,
+        url: "https://seemsfunny21.github.io/admin/"
+      });
+      if (result.ok) sent++;
+      else {
+        failed++;
+        await db.from("voltes_fcm_module_deliveries")
+          .delete().eq("module", "admin").eq("delivery_key", deliveryKey).eq("device_id", device.device_id);
+        if (result.body.includes("UNREGISTERED") || result.body.includes("NOT_FOUND"))
+          await db.from("voltes_fcm_devices").update({ enabled: false, updated_at: new Date().toISOString() }).eq("device_id", device.device_id);
+      }
+    } catch (error) {
       failed++;
-      if (result.body.includes("UNREGISTERED") || result.body.includes("NOT_FOUND"))
-        await db.from("voltes_fcm_devices").update({ enabled: false, updated_at: new Date().toISOString() }).eq("device_id", device.device_id);
+      await db.from("voltes_fcm_module_deliveries")
+        .delete().eq("module", "admin").eq("delivery_key", deliveryKey).eq("device_id", device.device_id);
+      console.error("Native Admin backup FCM failed", String(error).slice(0, 250));
     }
   }
-  return { sent, failed };
+  return { sent, failed, skipped };
 }
 
 async function verifyModuleCron(secret: string): Promise<boolean> {
@@ -197,8 +210,9 @@ Deno.serve(async (req: Request) => {
       if (configError) throw configError;
       if (!config?.value?.token || cronSecret !== config.value.token) return fail("Forbidden", 403);
       if (typeof p.body !== "string" || p.body.length < 1 || p.body.length > 500 ||
-          typeof p.tag !== "string" || !/^[a-z0-9_-]{1,60}$/.test(p.tag)) return fail("Invalid notification payload");
-      const result = await sendAdminFcm(p.body, p.tag);
+          typeof p.tag !== "string" || !/^[a-z0-9_-]{1,60}$/.test(p.tag) ||
+          typeof p.deliveryKey !== "string" || !/^[A-Za-z0-9:_-]{1,160}$/.test(p.deliveryKey)) return fail("Invalid notification payload");
+      const result = await sendAdminFcm(p.body, p.tag, p.deliveryKey);
       return json({ ok: true, ...result });
     }
     if (!validDevice(p.deviceId, p.token)) return fail("Invalid device credentials");
