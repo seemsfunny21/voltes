@@ -59,9 +59,9 @@ async function predictionsAdminAccount(session: unknown): Promise<string | null>
   return account?.status === "approved" && account?.is_admin ? row.account_id : null;
 }
 
-async function sendAdminFcm(body: string, tag: string, deliveryKey: string) {
+async function sendAdminFcm(body: string, tag: string, deliveryKey: string, kind: "backup" | "health") {
   const { data: devices, error } = await db.from("voltes_fcm_devices")
-    .select("device_id,fcm_token,predictions_account_id").eq("admin_backup_enabled", true).eq("enabled", true);
+    .select("device_id,fcm_token,predictions_account_id,admin_backup_disabled_kinds").eq("admin_backup_enabled", true).eq("enabled", true);
   if (error) throw error;
   const accountIds = [...new Set((devices || []).map((device: any) => device.predictions_account_id).filter(Boolean))];
   if (!accountIds.length) return { sent: 0, failed: 0, skipped: 0 };
@@ -69,7 +69,7 @@ async function sendAdminFcm(body: string, tag: string, deliveryKey: string) {
     .select("id,status,is_admin").in("id", accountIds);
   if (accountError) throw accountError;
   const approvedAdmins = new Set((accounts || []).filter((account: any) => account.status === "approved" && account.is_admin === true).map((account: any) => account.id));
-  const eligibleDevices = (devices || []).filter((device: any) => approvedAdmins.has(device.predictions_account_id));
+  const eligibleDevices = (devices || []).filter((device: any) => approvedAdmins.has(device.predictions_account_id) && !(device.admin_backup_disabled_kinds || []).includes(kind));
   let sent = 0, failed = 0, skipped = 0;
   for (const device of eligibleDevices) {
     const claim = await db.from("voltes_fcm_module_deliveries")
@@ -218,8 +218,9 @@ Deno.serve(async (req: Request) => {
       if (!config?.value?.token || cronSecret !== config.value.token) return fail("Forbidden", 403);
       if (typeof p.body !== "string" || p.body.length < 1 || p.body.length > 500 ||
           typeof p.tag !== "string" || !/^[a-z0-9_-]{1,60}$/.test(p.tag) ||
-          typeof p.deliveryKey !== "string" || !/^[A-Za-z0-9:_-]{1,160}$/.test(p.deliveryKey)) return fail("Invalid notification payload");
-      const result = await sendAdminFcm(p.body, p.tag, p.deliveryKey);
+          typeof p.deliveryKey !== "string" || !/^[A-Za-z0-9:_-]{1,160}$/.test(p.deliveryKey) ||
+          !["backup", "health"].includes(p.kind)) return fail("Invalid notification payload");
+      const result = await sendAdminFcm(p.body, p.tag, p.deliveryKey, p.kind);
       return json({ ok: true, ...result });
     }
     if (!validDevice(p.deviceId, p.token)) return fail("Invalid device credentials");
@@ -251,7 +252,7 @@ Deno.serve(async (req: Request) => {
     const device = await authorised(id, token);
     if (!device) return fail("Device credentials rejected", 403);
     if (p.action === "status") {
-      return json({ ok: true, enabled: Boolean(device.enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts), predictionsEnabled: Boolean(device.predictions_enabled), adminBackupEnabled: Boolean(device.admin_backup_enabled), dromologiaEnabled: Boolean(device.dromologia_enabled), apothikiEnabled: Boolean(device.apothiki_enabled) });
+      return json({ ok: true, enabled: Boolean(device.enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts), predictionsEnabled: Boolean(device.predictions_enabled), adminBackupEnabled: Boolean(device.admin_backup_enabled), adminBackupDisabledKinds: device.admin_backup_disabled_kinds || [], dromologiaEnabled: Boolean(device.dromologia_enabled), apothikiEnabled: Boolean(device.apothiki_enabled) });
     }
     if (p.action === "disable") {
       const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, predictions_enabled: false, admin_backup_enabled: false, dromologia_enabled: false, apothiki_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
@@ -319,6 +320,16 @@ Deno.serve(async (req: Request) => {
       const { error } = await db.from("voltes_fcm_devices").update({ admin_backup_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
       if (error) throw error;
       return json({ ok: true, adminBackupEnabled: false });
+    }
+    if (p.action === "adminBackupPreferences") {
+      if (!device.enabled || !device.admin_backup_enabled) return fail("Οι ειδοποιήσεις Admin δεν είναι ενεργές.", 403);
+      const disabled = Array.isArray(p.disabled) ? p.disabled : [];
+      if (disabled.length > 2 || disabled.some((kind: unknown) => typeof kind !== "string" || !["backup", "health"].includes(kind))) return fail("Invalid notification preferences");
+      const { error } = await db.from("voltes_fcm_devices").update({
+        admin_backup_disabled_kinds: [...new Set(disabled)], updated_at: new Date().toISOString()
+      }).eq("device_id", id);
+      if (error) throw error;
+      return json({ ok: true, adminBackupDisabledKinds: [...new Set(disabled)] });
     }
     if (p.action === "adminBackupTest") {
       if (!device.enabled || !device.admin_backup_enabled) return fail("Οι ειδοποιήσεις Admin δεν είναι ενεργές.", 403);
