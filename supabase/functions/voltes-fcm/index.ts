@@ -264,12 +264,29 @@ Deno.serve(async (req: Request) => {
     const device = await authorised(id, token);
     if (!device) return fail("Device credentials rejected", 403);
     if (p.action === "status") {
-      return json({ ok: true, enabled: Boolean(device.enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts), predictionsEnabled: Boolean(device.predictions_enabled), adminBackupEnabled: Boolean(device.admin_backup_enabled), adminBackupDisabledKinds: device.admin_backup_disabled_kinds || [], dromologiaEnabled: Boolean(device.dromologia_enabled), apothikiEnabled: Boolean(device.apothiki_enabled) });
+      return json({ ok: true, enabled: Boolean(device.enabled), voltesEnabled: Boolean(device.voltes_enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts), predictionsEnabled: Boolean(device.predictions_enabled), adminBackupEnabled: Boolean(device.admin_backup_enabled), adminBackupDisabledKinds: device.admin_backup_disabled_kinds || [], dromologiaEnabled: Boolean(device.dromologia_enabled), apothikiEnabled: Boolean(device.apothiki_enabled) });
     }
     if (p.action === "disable") {
-      const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, predictions_enabled: false, admin_backup_enabled: false, admin_keepalive_alerts: false, dromologia_enabled: false, apothiki_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
+      const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, voltes_enabled: false, predictions_enabled: false, admin_backup_enabled: false, admin_keepalive_alerts: false, dromologia_enabled: false, apothiki_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
       if (error) throw error;
       return json({ ok: true, enabled: false });
+    }
+    if (p.action === "voltesEnabled") {
+      if (typeof p.enabled !== "boolean") return fail("Invalid state");
+      if (p.enabled && !device.enabled) return fail("Ενεργοποίησε πρώτα τη συσκευή FCM.", 403);
+      const { error } = await db.from("voltes_fcm_devices")
+        .update({ voltes_enabled: p.enabled, updated_at: new Date().toISOString() }).eq("device_id", id);
+      if (error) throw error;
+      return json({ ok: true, voltesEnabled: p.enabled });
+    }
+    if (p.action === "voltesTest") {
+      if (!device.enabled || !device.voltes_enabled) return fail("Οι ειδοποιήσεις Ποδηλασίας δεν είναι ενεργές.", 403);
+      const result = await sendFcm(device.fcm_token, {
+        module: "voltes", title: "Ποδηλασία", body: "Οι native ειδοποιήσεις βόλτας και καιρού λειτουργούν.",
+        tag: "voltes-native-push-test", url: "https://seemsfunny21.github.io/voltes/"
+      });
+      if (!result.ok) return fail("Η δοκιμή ειδοποίησης απέτυχε.", 502);
+      return json({ ok: true, sent: true });
     }
     if (p.action === "predictionsEnabled") {
       if (typeof p.enabled !== "boolean") return fail("Invalid state");
