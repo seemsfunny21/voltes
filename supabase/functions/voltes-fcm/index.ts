@@ -228,11 +228,12 @@ Deno.serve(async (req: Request) => {
       const { data: config, error: configError } = await db.from("reminder_push_secrets").select("value").eq("name", "admin-backup-cron").maybeSingle();
       if (configError) throw configError;
       if (!config?.value?.token || cronSecret !== config.value.token) return fail("Forbidden", 403);
+      const kind = p.kind;
       if (typeof p.body !== "string" || p.body.length < 1 || p.body.length > 500 ||
           typeof p.tag !== "string" || !/^[a-z0-9_-]{1,60}$/.test(p.tag) ||
           typeof p.deliveryKey !== "string" || !/^[A-Za-z0-9:_-]{1,160}$/.test(p.deliveryKey) ||
-          !["backup", "health"].includes(p.kind)) return fail("Invalid notification payload");
-      const result = await sendAdminFcm(p.body, p.tag, p.deliveryKey, p.kind);
+          (kind !== "backup" && kind !== "health")) return fail("Invalid notification payload");
+      const result = await sendAdminFcm(p.body, p.tag, p.deliveryKey, kind);
       return json({ ok: true, ...result });
     }
     if (!validDevice(p.deviceId, p.token)) return fail("Invalid device credentials");
