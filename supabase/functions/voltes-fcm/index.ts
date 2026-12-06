@@ -255,7 +255,7 @@ Deno.serve(async (req: Request) => {
       return json({ ok: true, enabled: Boolean(device.enabled), adminKeepaliveAlerts: Boolean(device.admin_keepalive_alerts), predictionsEnabled: Boolean(device.predictions_enabled), adminBackupEnabled: Boolean(device.admin_backup_enabled), adminBackupDisabledKinds: device.admin_backup_disabled_kinds || [], dromologiaEnabled: Boolean(device.dromologia_enabled), apothikiEnabled: Boolean(device.apothiki_enabled) });
     }
     if (p.action === "disable") {
-      const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, predictions_enabled: false, admin_backup_enabled: false, dromologia_enabled: false, apothiki_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
+      const { error } = await db.from("voltes_fcm_devices").update({ enabled: false, predictions_enabled: false, admin_backup_enabled: false, admin_keepalive_alerts: false, dromologia_enabled: false, apothiki_enabled: false, updated_at: new Date().toISOString() }).eq("device_id", id);
       if (error) throw error;
       return json({ ok: true, enabled: false });
     }
