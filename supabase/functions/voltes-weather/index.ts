@@ -165,7 +165,7 @@ async function dispatch(){
     const body=String(ride.title||"Προγραμματισμένη βόλτα").slice(0,70)+
       " · "+ride.date+" "+window.when+
       " · έως "+Math.round(peak)+"% πιθανότητα βροχής στα Ιωάννινα. Δες την πρόγνωση πριν ξεκινήσεις.";
-    const payload={title,body,tag:"voltes-weather-"+ride.id+"-"+ride.date,url:origin};
+    const payload={module:"voltes",title,body,tag:"voltes-weather-"+ride.id+"-"+ride.date,url:origin};
     try{
       const result=await sendAll((devices||[]) as Device[],payload);
       const nativeResult=await sendNativeFcm(fcmDevices,payload);
