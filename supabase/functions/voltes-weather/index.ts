@@ -69,7 +69,7 @@ function httpStatus(error:unknown){
   const e=error as {response?:{status?:number};status?:number};
   return Number(e?.response?.status||e?.status||0);
 }
-async function sendAll(devices:Device[],payload:Record<string,unknown>){
+async function sendAll(devices:Device[],payload:Record<string,string>){
   const server=await pushServer();
   let sent=0,failed=0;
   for(let i=0;i<devices.length;i+=8){
