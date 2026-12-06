@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import * as webpush from "jsr:@negrel/webpush@0.5.0";
+import { sendFcm } from "../_shared/fcm.ts";
 
 const URL=Deno.env.get("SUPABASE_URL")||"";
 const ROLE=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"";
@@ -88,6 +89,24 @@ async function sendAll(devices:Device[],payload:Record<string,unknown>){
   }
   return {sent,failed};
 }
+async function sendNativeFcm(devices:Array<{device_id:string;fcm_token:string}>,payload:Record<string,unknown>){
+  let sent=0,failed=0;
+  for(let i=0;i<devices.length;i+=8){
+    await Promise.all(devices.slice(i,i+8).map(async device=>{
+      try{
+        const result=await sendFcm(device.fcm_token,payload);
+        if(result.ok)sent++;
+        else{
+          failed++;
+          if(result.body.includes("UNREGISTERED")||result.body.includes("NOT_FOUND"))
+            await db.from("voltes_fcm_devices").update({enabled:false}).eq("device_id",device.device_id);
+          console.error("Native Voltes weather FCM failed",result.status,result.body.slice(0,200));
+        }
+      }catch(error){failed++;console.error("Native Voltes weather FCM error",String(error).slice(0,200));}
+    }));
+  }
+  return {sent,failed};
+}
 async function dispatch(){
   const now=localClock();
   const nowWallMs=Date.parse(now+":00Z");
@@ -106,7 +125,14 @@ async function dispatch(){
   const {data:devices,error:deviceError}=await db.from("voltes_push_devices")
     .select("device_id,endpoint,p256dh,auth").eq("enabled",true).limit(180);
   if(deviceError)throw deviceError;
-  if(!devices?.length)return json({ok:true,checked:candidates.length,alerts:0,reason:"no subscribed devices"});
+  let fcmDevices:Array<{device_id:string;fcm_token:string}>=[];
+  if(Deno.env.get("FIREBASE_SERVICE_ACCOUNT")){
+    const native=await db.from("voltes_fcm_devices").select("device_id,fcm_token")
+      .eq("enabled",true).eq("voltes_enabled",true).limit(180);
+    if(native.error)throw native.error;
+    fcmDevices=(native.data||[]) as typeof fcmDevices;
+  }
+  if(!devices?.length&&!fcmDevices.length)return json({ok:true,checked:candidates.length,alerts:0,reason:"no subscribed devices"});
   const params=new URLSearchParams({
     latitude:"39.665",longitude:"20.8537",timezone:"Europe/Athens",
     forecast_days:"4",hourly:"precipitation_probability,precipitation"
@@ -118,7 +144,7 @@ async function dispatch(){
   const hours:Array<string>=forecast?.hourly?.time||[];
   const chances:Array<number|null>=forecast?.hourly?.precipitation_probability||[];
   if(!hours.length||chances.length!==hours.length)throw new Error("Incomplete hourly forecast");
-  let alerts=0,delivered=0,failed=0,belowThreshold=0,duplicates=0;
+  let alerts=0,delivered=0,failed=0,fcmDelivered=0,fcmFailed=0,belowThreshold=0,duplicates=0;
   for(const {ride,window} of candidates){
     let peak=-1;
     for(let j=0;j<hours.length;j++){
@@ -141,9 +167,11 @@ async function dispatch(){
       " · έως "+Math.round(peak)+"% πιθανότητα βροχής στα Ιωάννινα. Δες την πρόγνωση πριν ξεκινήσεις.";
     const payload={title,body,tag:"voltes-weather-"+ride.id+"-"+ride.date,url:origin};
     try{
-      const result=await sendAll(devices as Device[],payload);
+      const result=await sendAll((devices||[]) as Device[],payload);
+      const nativeResult=await sendNativeFcm(fcmDevices,payload);
       delivered+=result.sent;failed+=result.failed;
-      if(result.sent>0)alerts++;
+      fcmDelivered+=nativeResult.sent;fcmFailed+=nativeResult.failed;
+      if(result.sent+nativeResult.sent>0)alerts++;
       else{
         await db.from("voltes_weather_alerts").delete().eq("ride_id",ride.id).eq("ride_date",ride.date);
       }
@@ -152,7 +180,7 @@ async function dispatch(){
       throw e;
     }
   }
-  return json({ok:true,checked:candidates.length,alerts,delivered,failed,belowThreshold,duplicates});
+  return json({ok:true,checked:candidates.length,alerts,delivered,failed,fcmDevices:fcmDevices.length,fcmDelivered,fcmFailed,belowThreshold,duplicates});
 }
 Deno.serve(async(req:Request)=>{
   if(req.method!=="POST")return json({ok:false,error:"Method not allowed"},405);
