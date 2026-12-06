@@ -6,7 +6,7 @@ if (!PROJECT_URL || !KEY) throw new Error("Missing Supabase runtime credentials"
 const db = createClient(PROJECT_URL, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 const CORS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, x-predictions-dispatch-secret, x-douleia-cron-secret", "Cache-Control": "no-store", "Vary": "Origin"
+  "Access-Control-Allow-Headers": "Content-Type, x-predictions-dispatch-secret, x-douleia-cron-secret, x-admin-backup-cron", "Cache-Control": "no-store", "Vary": "Origin"
 };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json; charset=utf-8" } });
