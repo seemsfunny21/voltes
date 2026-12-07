@@ -14,10 +14,10 @@ const hex = (b: Uint8Array) => Array.from(b, x => x.toString(16).padStart(2, "0"
 const sha256 = async (s: string) => hex(new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(s))));
 const randomToken = () => hex(crypto.getRandomValues(new Uint8Array(32)));
 const tokenPattern = /^[0-9a-f]{64}$/;
-const datePattern = /^\\d{4}-\\d{2}-\\d{2}$/;
+const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 async function authenticateMember(req: Request) {
-  const token = (req.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "").trim();
+  const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
   if (!tokenPattern.test(token)) return null;
   const { data: session, error } = await db.from("voltes_member_sessions")
     .select("member_id").eq("token_hash", await sha256(token))
@@ -31,7 +31,7 @@ async function authenticateMember(req: Request) {
 }
 
 async function authenticateZelda(req: Request) {
-  const token = (req.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "").trim();
+  const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
   if (!tokenPattern.test(token)) return null;
   const { data: session, error } = await db.from("zelda_activity_sessions")
     .select("member_id").eq("token_hash", await sha256(token))
