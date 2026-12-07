@@ -65,6 +65,7 @@ Deno.serve(async (req: Request) => {
         .is("consumed_at", null).gt("expires_at", now).select("member_id").maybeSingle();
       if (pairError) throw pairError;
       if (!pair) return reply({ error: "Ο σύνδεσμος σύνδεσης έληξε ή έχει ήδη χρησιμοποιηθεί. Δημιούργησε νέο από το Activity." }, 401);
+      await db.from("zelda_activity_sessions").delete().eq("member_id", pair.member_id);
       const token = randomToken();
       const expiresAt = new Date(Date.now() + 365 * 86400000).toISOString();
       const { error: insertError } = await db.from("zelda_activity_sessions").insert({
@@ -87,6 +88,12 @@ Deno.serve(async (req: Request) => {
 
     const memberId = await authenticateMember(req);
     if (!memberId) return reply({ error: "Η σύνδεση έληξε. Συνδέσου ξανά." }, 401);
+
+    if (body.action === "revokeZelda") {
+      const { error } = await db.from("zelda_activity_sessions").delete().eq("member_id", memberId);
+      if (error) throw error;
+      return reply({ ok: true, revoked: true });
+    }
 
     if (body.action === "createZeldaPairCode") {
       const code = randomToken();
