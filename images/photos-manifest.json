@@ -1,0 +1,235 @@
+{
+ "version": "20261213-real-photos",
+ "credits": {
+  "images/shop/pred_frame_gold": {
+   "source": "https://www.flickr.com/photos/12950131@N06/7531759050",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Catedrales e Iglesias"
+  },
+  "images/shop/pred_gift_general_game": {
+   "source": "https://www.flickr.com/photos/86216322@N00/8336863",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "credit": "irodman"
+  },
+  "images/shop/pred_phone_mid": {
+   "source": "https://www.flickr.com/photos/7298413@N06/4506307928",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Hello Turkey Toe"
+  },
+  "images/shop/pred_phone_advanced": {
+   "source": "https://www.flickr.com/photos/72098626@N00/19720021623",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "credit": "Ed Yourdon"
+  },
+  "images/categories/home": {
+   "source": "https://www.flickr.com/photos/26085795@N02/5478559760",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "jemasmith"
+  },
+  "images/categories/car": {
+   "source": "https://www.flickr.com/photos/78170556@N08/7142543577",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "28704869"
+  },
+  "images/categories/motorbike": {
+   "source": "https://www.flickr.com/photos/11152639@N07/2375548895",
+   "license": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "credit": "Eyeshotpictures"
+  },
+  "images/categories/pet": {
+   "source": "https://www.flickr.com/photos/47544801@N00/4429858607",
+   "license": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "credit": "rkleine"
+  },
+  "images/categories/phone": {
+   "source": "https://www.flickr.com/photos/137643065@N06/24217686692",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "pixellaphoto"
+  },
+  "images/categories/watch": {
+   "source": "https://www.flickr.com/photos/41894183508@N01/2419970284",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "mrbill"
+  },
+  "images/categories/bike": {
+   "source": "https://www.flickr.com/photos/33227787@N05/8114821537",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "r.nial.bradshaw"
+  },
+  "images/categories/accessories": {
+   "source": "https://www.flickr.com/photos/72098626@N00/18643148179",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "credit": "Ed Yourdon"
+  },
+  "images/categories/tech": {
+   "source": "https://www.flickr.com/photos/68975104@N00/1936840027",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "credit": "phil_g"
+  },
+  "images/categories/travel": {
+   "source": "https://www.flickr.com/photos/57527070@N06/17574894754",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Lenny K Photography"
+  },
+  "images/categories/appearance": {
+   "source": "https://www.flickr.com/photos/43714106@N03/14138811964",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "FreePeopleFlickr"
+  },
+  "images/categories/colors": {
+   "source": "https://www.rawpixel.com/image/5926434/photo-image-aesthetic-background-texture",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": null
+  },
+  "images/categories/frames": {
+   "source": "https://www.flickr.com/photos/37977505@N00/2303608353",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "credit": "eriwst"
+  },
+  "images/categories/backgrounds": {
+   "source": "https://www.flickr.com/photos/27784370@N05/8547777933",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "U.S. Geological Survey"
+  },
+  "images/categories/effects": {
+   "source": "https://www.flickr.com/photos/81919516@N06/9679937170",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "credit": "Ricardo_F"
+  },
+  "images/categories/titles": {
+   "source": "https://www.flickr.com/photos/57423871@N00/51519638",
+   "license": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "credit": "xjyxjy"
+  },
+  "images/categories/amenities": {
+   "source": "https://www.flickr.com/photos/9132874@N04/7438910300",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "credit": "Giasta08"
+  },
+  "images/categories/art": {
+   "source": "https://www.flickr.com/photos/22490717@N02/11715359854",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "credit": "archer10 (Dennis)"
+  },
+  "images/categories/luxury": {
+   "source": "https://www.flickr.com/photos/127349327@N05/54224473857",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "credit": "Stuart Smith."
+  },
+  "images/categories/gifts": {
+   "source": "https://www.flickr.com/photos/63259711@N04/5754481003",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Droid Gingerbread"
+  },
+  "images/categories/trophies": {
+   "source": "https://www.flickr.com/photos/51035749109@N01/3299956469",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "credit": "afagen"
+  },
+  "images/categories/seasonal": {
+   "source": "https://www.flickr.com/photos/69668444@N03/11514842004",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "credit": "Migle Seikyte"
+  },
+  "images/categories/equipment": {
+   "source": "https://www.flickr.com/photos/71132408@N00/2517026291",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Neeta Lind"
+  },
+  "images/awards/cycling": {
+   "source": "https://www.flickr.com/photos/77751108@N00/3644543535",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "ebis50"
+  },
+  "images/awards/running": {
+   "source": "https://www.flickr.com/photos/78341140@N00/7150315181",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "waitscm"
+  },
+  "images/awards/walking": {
+   "source": "https://www.flickr.com/photos/50693818@N08/5066006972",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Grand Canyon NPS"
+  },
+  "images/awards/gym": {
+   "source": "https://www.flickr.com/photos/30901506@N06/8575341709",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Graf Spee"
+  },
+  "images/awards/level": {
+   "source": "https://www.flickr.com/photos/40279823@N00/1949650332",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "credit": "CharlesFred"
+  },
+  "images/awards/items": {
+   "source": "https://www.flickr.com/photos/54060879@N02/8317714045",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "JanetR3"
+  },
+  "images/more/history": {
+   "source": "https://www.flickr.com/photos/8590349@N05/7730834918",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Citizen 4474"
+  },
+  "images/more/members": {
+   "source": "https://www.flickr.com/photos/37216036@N05/6117303215",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Donald Lee Pardue"
+  },
+  "images/more/awards": {
+   "source": "https://www.flickr.com/photos/33863004@N00/2756424603",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "credit": "marcopako "
+  },
+  "images/more/gift": {
+   "source": "https://www.flickr.com/photos/12616828@N00/3135349141",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "credit": "Sunfrog1"
+  },
+  "images/more/chat": {
+   "source": "https://www.flickr.com/photos/40837632@N05/5244570078",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Gareth1953 All Right Now"
+  },
+  "images/more/private": {
+   "source": "https://www.flickr.com/photos/48600085697@N01/43464789",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Schnittke"
+  },
+  "images/more/plans": {
+   "source": "https://www.flickr.com/photos/33472412@N00/152626650",
+   "license": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "credit": "Mike Rohde"
+  },
+  "images/more/activity": {
+   "source": "https://www.flickr.com/photos/58491094@N00/46278041424",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "credit": "Joe Wilcox"
+  },
+  "images/more/settings": {
+   "source": "https://www.flickr.com/photos/131814204@N04/49775284433",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Go-tea 郭天"
+  },
+  "images/more/logout": {
+   "source": "https://www.flickr.com/photos/98204420@N00/16434078013",
+   "license": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "credit": ".:Mat:."
+  },
+  "images/more/admin": {
+   "source": "https://www.flickr.com/photos/22809317@N04/4369116360",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "credit": "drewgstephens"
+  },
+  "images/shop/bike_accessory_radar": {
+   "source": "https://www.flickr.com/photos/16935369@N06/14160854446",
+   "license": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "credit": "Terry Chapman"
+  },
+  "images/hero_cyclist_real": {
+   "source": "https://www.flickr.com/photos/81302543@N00/174619239",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Saint Urho"
+  }
+ }
+}

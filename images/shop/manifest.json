@@ -1,5 +1,5 @@
 {
- "version": "20261213-shop-photos",
+ "version": "20261213-real-photos",
  "items": [
   "pred_amenity_bbq",
   "pred_amenity_garden",
@@ -513,10 +513,9 @@
    "title": "silver frame"
   },
   "pred_frame_gold": {
-   "source": "https://www.flickr.com/photos/71401718@N00/6458155093",
-   "license": "CC0",
-   "credit": "Wonderlane",
-   "title": "Framed abstract art, painting, Karl Krogstad, ornate gold frame, gallery, Ballard, Seattle, Washington, USA"
+   "source": "https://www.flickr.com/photos/12950131@N06/7531759050",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Catedrales e Iglesias"
   },
   "pred_frame_glow": {
    "source": "https://www.flickr.com/photos/9000052@N02/2116034814",
@@ -841,9 +840,9 @@
    "credit": "Paul Goyette"
   },
   "pred_gift_general_game": {
-   "source": "https://commons.wikimedia.org/wiki/File:Monopoly-board.jpg",
-   "license": "Public domain",
-   "credit": "Hasbro"
+   "source": "https://www.flickr.com/photos/86216322@N00/8336863",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "credit": "irodman"
   },
   "pred_gift_general_flowers": {
    "source": "https://commons.wikimedia.org/wiki/File:Chichicastenango_Market_(Guatemala,_March_2020)_-_120.jpg",
@@ -1041,14 +1040,14 @@
    "credit": "Captainmorlypogi1959"
   },
   "pred_phone_mid": {
-   "source": "https://commons.wikimedia.org/wiki/File:Xiaomi_Redmi_Note_14_4G_running_HyperOS_3.1.png",
-   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "credit": "WaterMelon82"
+   "source": "https://www.flickr.com/photos/7298413@N06/4506307928",
+   "license": "https://creativecommons.org/licenses/by/2.0/",
+   "credit": "Hello Turkey Toe"
   },
   "pred_phone_advanced": {
-   "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A56_5G_2025_(cropped).jpg",
-   "license": "https://creativecommons.org/licenses/by-sa/4.0",
-   "credit": "Captainmorlypogi1959"
+   "source": "https://www.flickr.com/photos/72098626@N00/19720021623",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "credit": "Ed Yourdon"
   },
   "pred_phone_flagship": {
    "source": "https://commons.wikimedia.org/wiki/File:IPhone_16_Ultramarine_Rear.png",
@@ -1402,10 +1401,9 @@
    "title": "Garmin Edge 705 {Action}"
   },
   "bike_accessory_radar": {
-   "source": "https://www.flickr.com/photos/89119745@N00/10596782184",
-   "license": "BY-SA",
-   "credit": "russteaches",
-   "title": "Bicycle Tail Lights Make Great Jack-o-Lantern Lights"
+   "source": "https://www.flickr.com/photos/16935369@N06/14160854446",
+   "license": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "credit": "Terry Chapman"
   },
   "bike_accessory_power": {
    "source": "https://www.flickr.com/photos/99247795@N00/3220898843",
