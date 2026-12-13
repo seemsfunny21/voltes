@@ -18,7 +18,8 @@ async function main(){
   '202611070004_harden_privileges_and_bike_retention.sql',
   '202611070005_admin_pin_rate_limit.sql',
   '20261118_member_credentials_profiles.sql',
-  '20261118_member_password_recovery_window.sql'
+  '20261118_member_password_recovery_window.sql',
+  '20261213000100_supabase_hardening.sql'
  ];
  let count=0;
  for(const name of migrations){await db.exec(await fs.readFile(path.join(root,'supabase/migrations',name),'utf8'));console.log('PASS fresh migration '+name);count++}
@@ -34,6 +35,15 @@ async function main(){
   assert.equal(denied.can_read,false,'No anon read access '+table);
  }
  console.log('PASS member credentials, sessions and throttles are private');count++;
+ for(const table of ['zelda_activity_sessions','zelda_activity_pair_codes','voltes_activity_rate_limits','voltes_admin_sessions']){
+  const r=(await db.query("select relrowsecurity from pg_class where oid=('public.'||$1)::regclass",[table])).rows[0];
+  assert.equal(r?.relrowsecurity,true,'RLS must protect '+table);
+  for(const role of ['anon','authenticated']){
+   const denied=(await db.query("select has_table_privilege($1,('public.'||$2)::text,'SELECT') as can_read",[role,table])).rows[0];
+   assert.equal(denied.can_read,false,'No '+role+' read access '+table);
+  }
+ }
+ console.log('PASS Zelda, rate-limit and admin tables are private');count++;
  const signup=(await db.query("select public.voltes_member_register('Member Signup Test',repeat('a',64),repeat('b',32),210000) as id")).rows[0];
  assert.ok(signup.id,'Registration RPC creates account');
  const saved=(await db.query('select member_id,password_hash,salt from public.voltes_member_credentials where member_id=$1',[signup.id])).rows[0];
@@ -44,6 +54,14 @@ async function main(){
  catch(e){conflict=String(e).includes('unique')||String(e).includes('duplicate');}
  assert.ok(conflict,'Duplicate names must be rejected regardless of letter case');
  console.log('PASS atomic account registration and case-insensitive name protection');count++;
+ await db.query("insert into public.voltes_admin_sessions(token_hash,pin_version) values(repeat('a',64),'fingerprint')");
+ const adminExpiry=(await db.query("select expires_at>now()+interval '29 days' and expires_at<=now()+interval '30 days' as ok from public.voltes_admin_sessions")).rows[0];
+ assert.equal(adminExpiry.ok,true,'Admin session defaults to ~30 day expiry');
+ for(const expected of [true,true,false]){
+  const limited=(await db.query("select public.voltes_activity_rate_limit($1,'sync',2,3600) as allowed",[signup.id])).rows[0];
+  assert.equal(limited.allowed,expected,'Per-member sync rate limit');
+ }
+ console.log('PASS admin expiry default and per-member rate limit');count++;
  const resetHash='f'.repeat(64);
  await db.query(
   "insert into public.voltes_member_password_resets(member_id,reset_token_hash,expires_at) values($1,$2,now()+interval '1 hour')",

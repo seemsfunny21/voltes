@@ -13,7 +13,7 @@ Deno.serve(async req=>{
  const action=String(p.action||'');let member=null,admin=false;
  if(valid(p.memberToken)){const x=await db.from('voltes_member_sessions').select('member_id').eq('token_hash',await hash(p.memberToken)).gt('expires_at',new Date().toISOString()).maybeSingle();if(x.error)throw x.error;member=x.data?.member_id||null}
  if(['admin_state','approve_member','approve_activity','reject_activity','set_rate','approve_group','reject_group','set_multiplier','set_price','economy_plan','economy_apply','season_state','season_start'].includes(action)){
- if(valid(p.adminToken)){const x=await db.from('voltes_admin_sessions').select('pin_version').eq('token_hash',await hash(p.adminToken)).maybeSingle();if(x.error)throw x.error;const pin=Deno.env.get('ADMIN_PIN')||'';admin=!!pin&&x.data?.pin_version===await hash((Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')||'')+':'+pin)}
+ if(valid(p.adminToken)){const x=await db.from('voltes_admin_sessions').select('pin_version').eq('token_hash',await hash(p.adminToken)).gt('expires_at',new Date().toISOString()).maybeSingle();if(x.error)throw x.error;const pin=Deno.env.get('ADMIN_PIN')||'';admin=!!pin&&x.data?.pin_version===await hash((Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')||'')+':'+pin)}
  if(!admin)return reply({error:'Απαιτείται Admin'},403);
  }else if(!member)return reply({error:'Συνδέσου στο προφίλ σου'},401);
  if(action==='season_state'||action==='season_start'){

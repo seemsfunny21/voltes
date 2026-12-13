@@ -57,7 +57,7 @@ async function validMember(token:unknown){
 async function adminAuthorized(token:unknown){
  if(!isToken(token))return false;
  const {data,error}=await db.from('voltes_admin_sessions').select('pin_version')
-  .eq('token_hash',await digest(token)).maybeSingle();
+  .eq('token_hash',await digest(token)).gt('expires_at',new Date().toISOString()).maybeSingle();
  if(error)throw error;
  const secret=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')||'';
  const pin=Deno.env.get('ADMIN_PIN')||'';
