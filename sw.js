@@ -1,7 +1,7 @@
 /* Cycling PWA offline shell and new-ride Web Push receiver. */
-const CACHE="podilasia-activity-centered-sync-20261204";
+const CACHE="podilasia-shop-images-20261213";
 const ASSETS=[
-  "./",'./index.html','./style.css?v=activity-metrics-center-20261204','./app.js?v=activity-sync-metrics-20261204',
+  "./",'./index.html','./style.css?v=activity-metrics-center-20261204','./app.js?v=shop-images-20261213',
   './voltes-push.js?v=push-category-admin-20261128','./completion.js','./strava-ocr.js?v=40',
   './config.js','./icon.svg?v=2','./hero-cyclist.webp','./manifest.webmanifest'
 ];
@@ -23,10 +23,6 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   const scope = new URL(self.registration.scope);
   if (req.method !== "GET" || url.origin !== scope.origin) return;
-  const sharedPhotoPath=new URL("../predictions/images/",scope).pathname;
-  if(req.destination==="image"&&url.pathname.startsWith(sharedPhotoPath)&&/\.webp$/i.test(url.pathname)){
-    event.respondWith((async()=>{const cache=await caches.open(CACHE),hit=await cache.match(req);if(hit)return hit;const response=await fetch(req,{cache:"no-cache"});if(response.ok&&response.headers.get("content-type")?.startsWith("image/")){try{await cache.put(req,response.clone());for(const k of await cache.keys()){const u=new URL(k.url);if(u.pathname===url.pathname&&u.href!==url.href)await cache.delete(k);}}catch{}}return response})().catch(()=>Response.error()));return;
-  }
   if(!url.pathname.startsWith(scope.pathname)) return;
   const staticRequest = req.mode === "navigate" ||
     ["script", "style", "image", "font", "manifest"].includes(req.destination);
