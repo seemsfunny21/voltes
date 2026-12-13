@@ -1,205 +1,1423 @@
 {
- "version": "20261213-shop-images",
+ "version": "20261213-shop-photos",
  "items": [
   "pred_amenity_bbq",
-  "pred_amenity_cinema",
-  "pred_amenity_console",
   "pred_amenity_garden",
   "pred_amenity_gym",
   "pred_amenity_pool",
   "pred_amenity_spa",
   "pred_amenity_sports",
-  "pred_art_camera",
-  "pred_art_collection",
   "pred_art_guitar",
+  "pred_art_camera",
   "pred_art_painting",
   "pred_art_piano",
   "pred_art_sculpture",
-  "pred_art_watch",
-  "pred_background_desert",
-  "pred_background_forest",
-  "pred_background_legend",
-  "pred_background_mountain",
-  "pred_background_night",
-  "pred_background_royal",
+  "pred_art_collection",
   "pred_background_sea",
-  "pred_background_space",
+  "pred_background_forest",
   "pred_background_sunset",
-  "pred_bike_carbon",
-  "pred_bike_gravel",
+  "pred_background_night",
+  "pred_background_mountain",
+  "pred_background_desert",
+  "pred_background_space",
+  "pred_background_royal",
+  "pred_background_legend",
+  "pred_vehicle_bike",
   "pred_bike_mountain",
+  "pred_bike_gravel",
+  "pred_vehicle_roadbike",
+  "pred_bike_carbon",
   "pred_bike_pro",
-  "pred_bronze",
-  "pred_car_cabrio",
+  "pred_vehicle_citycar",
   "pred_car_sedan",
+  "pred_vehicle_suv",
+  "pred_car_cabrio",
+  "pred_vehicle_sport",
   "pred_car_super",
   "pred_color_blue",
-  "pred_color_cyan",
-  "pred_color_gold",
   "pred_color_green",
-  "pred_color_orange",
-  "pred_color_pink",
   "pred_color_purple",
-  "pred_color_rainbow",
   "pred_color_red",
+  "pred_color_pink",
+  "pred_color_orange",
+  "pred_color_cyan",
   "pred_color_silver",
-  "pred_diamond",
-  "pred_effect_aurora",
-  "pred_effect_electric",
-  "pred_effect_fire",
-  "pred_effect_galaxy",
-  "pred_effect_hearts",
-  "pred_effect_snow",
+  "pred_color_gold",
+  "pred_color_rainbow",
   "pred_effect_stars",
+  "pred_effect_snow",
+  "pred_effect_hearts",
+  "pred_effect_fire",
+  "pred_effect_electric",
+  "pred_effect_aurora",
+  "pred_effect_galaxy",
   "pred_frame_blue",
-  "pred_frame_diamond",
-  "pred_frame_electric",
-  "pred_frame_fire",
-  "pred_frame_galaxy",
-  "pred_frame_glow",
-  "pred_frame_gold",
-  "pred_frame_legend",
   "pred_frame_silver",
-  "pred_gift_box",
-  "pred_gift_chocolate",
+  "pred_frame_gold",
+  "pred_frame_glow",
+  "pred_frame_diamond",
+  "pred_frame_legend",
+  "pred_frame_fire",
+  "pred_frame_electric",
+  "pred_frame_galaxy",
   "pred_gift_coffee",
-  "pred_gift_crown",
   "pred_gift_flower",
-  "pred_gift_general_balloon",
-  "pred_gift_general_book",
+  "pred_gift_chocolate",
+  "pred_gift_star",
+  "pred_gift_box",
+  "pred_gift_crown",
+  "pred_gift_men_watch",
   "pred_gift_general_cake",
+  "pred_gift_women_rose",
+  "pred_gift_women_bouquet",
+  "pred_gift_men_car",
+  "pred_gift_general_pizza",
+  "pred_gift_women_ring",
+  "pred_gift_men_motorbike",
+  "pred_gift_general_book",
+  "pred_gift_men_glasses",
+  "pred_gift_women_bag",
+  "pred_gift_general_ticket",
+  "pred_gift_men_console",
+  "pred_gift_women_jewel",
+  "pred_gift_general_trip",
+  "pred_gift_men_tie",
+  "pred_gift_women_heels",
+  "pred_gift_general_plant",
   "pred_gift_general_camera",
-  "pred_gift_general_celebration",
-  "pred_gift_general_diamond",
-  "pred_gift_general_donut",
-  "pred_gift_general_flowers",
-  "pred_gift_general_game",
-  "pred_gift_general_heart",
-  "pred_gift_general_holiday",
+  "pred_gift_women_perfume",
+  "pred_gift_men_headphones",
+  "pred_gift_men_ball",
   "pred_gift_general_icecream",
+  "pred_gift_women_teddy",
+  "pred_gift_men_bike",
+  "pred_gift_women_dress",
+  "pred_gift_general_heart",
+  "pred_gift_women_bracelet",
+  "pred_gift_general_balloon",
+  "pred_gift_men_guitar",
+  "pred_gift_women_cosmetics",
+  "pred_gift_general_tea",
+  "pred_gift_men_wallet",
+  "pred_gift_men_shoes",
+  "pred_gift_women_scarf",
+  "pred_gift_general_donut",
+  "pred_gift_men_backpack",
+  "pred_gift_women_earrings",
   "pred_gift_general_meal",
   "pred_gift_general_movie",
-  "pred_gift_general_music",
-  "pred_gift_general_phone",
-  "pred_gift_general_pizza",
-  "pred_gift_general_plane",
-  "pred_gift_general_plant",
-  "pred_gift_general_puzzle",
-  "pred_gift_general_tablet",
-  "pred_gift_general_tea",
-  "pred_gift_general_ticket",
-  "pred_gift_general_trip",
-  "pred_gift_men_backpack",
-  "pred_gift_men_ball",
-  "pred_gift_men_bike",
-  "pred_gift_men_car",
-  "pred_gift_men_console",
-  "pred_gift_men_football",
-  "pred_gift_men_gaming",
-  "pred_gift_men_glasses",
-  "pred_gift_men_grill",
-  "pred_gift_men_guitar",
-  "pred_gift_men_headphones",
-  "pred_gift_men_laptop",
-  "pred_gift_men_motorbike",
-  "pred_gift_men_shoes",
-  "pred_gift_men_sneakers",
-  "pred_gift_men_suit",
-  "pred_gift_men_tie",
-  "pred_gift_men_toolkit",
-  "pred_gift_men_wallet",
-  "pred_gift_men_watch",
-  "pred_gift_star",
-  "pred_gift_women_bag",
-  "pred_gift_women_bouquet",
-  "pred_gift_women_bracelet",
-  "pred_gift_women_cosmetics",
-  "pred_gift_women_dress",
-  "pred_gift_women_earrings",
-  "pred_gift_women_heels",
-  "pred_gift_women_jewel",
-  "pred_gift_women_luxurybag",
-  "pred_gift_women_makeup",
   "pred_gift_women_necklace",
-  "pred_gift_women_orchid",
-  "pred_gift_women_perfume",
-  "pred_gift_women_ring",
-  "pred_gift_women_rose",
-  "pred_gift_women_scarf",
+  "pred_gift_men_football",
+  "pred_gift_men_toolkit",
+  "pred_gift_general_music",
   "pred_gift_women_spa",
+  "pred_gift_men_gaming",
+  "pred_gift_general_puzzle",
+  "pred_gift_women_makeup",
   "pred_gift_women_sunglasses",
-  "pred_gift_women_teddy",
+  "pred_gift_men_suit",
+  "pred_gift_general_game",
+  "pred_gift_general_flowers",
+  "pred_gift_men_laptop",
+  "pred_gift_women_orchid",
+  "pred_gift_men_grill",
+  "pred_gift_general_plane",
   "pred_gift_women_watch",
-  "pred_gold",
+  "pred_gift_men_sneakers",
+  "pred_gift_general_phone",
+  "pred_gift_women_luxurybag",
+  "pred_gift_general_tablet",
+  "pred_gift_general_holiday",
+  "pred_gift_general_celebration",
+  "pred_gift_general_diamond",
+  "pred_home_studio",
   "pred_home_apartment",
   "pred_home_house",
-  "pred_home_island",
   "pred_home_maisonette",
-  "pred_home_mansion",
-  "pred_home_studio",
   "pred_home_villa",
-  "pred_immortal",
-  "pred_legend",
+  "pred_home_mansion",
   "pred_luxury_jetski",
+  "pred_vehicle_boat",
   "pred_luxury_sail",
-  "pred_motor_adventure",
+  "pred_vehicle_yacht",
+  "pred_vehicle_jet",
+  "pred_home_island",
   "pred_motor_moped",
+  "pred_vehicle_scooter",
+  "pred_vehicle_motorbike",
+  "pred_motor_adventure",
   "pred_motor_sport",
   "pred_motor_super",
+  "pred_pet_fish",
+  "pred_pet_rabbit",
   "pred_pet_cat",
   "pred_pet_dog",
-  "pred_pet_fish",
-  "pred_pet_horse",
   "pred_pet_parrot",
-  "pred_pet_rabbit",
-  "pred_phone_advanced",
+  "pred_pet_horse",
   "pred_phone_basic",
-  "pred_phone_flagship",
-  "pred_phone_fold",
   "pred_phone_mid",
+  "pred_phone_advanced",
+  "pred_phone_flagship",
   "pred_phone_ultra",
-  "pred_royal",
-  "pred_seasonal_carnival",
-  "pred_seasonal_easter",
-  "pred_seasonal_festive",
-  "pred_seasonal_halloween",
-  "pred_seasonal_snowman",
-  "pred_seasonal_summer",
+  "pred_phone_fold",
   "pred_seasonal_tree",
+  "pred_seasonal_snowman",
+  "pred_seasonal_easter",
+  "pred_seasonal_carnival",
+  "pred_seasonal_summer",
+  "pred_seasonal_halloween",
   "pred_seasonal_winter",
-  "pred_silver",
-  "pred_tech_gaming",
-  "pred_tech_laptop",
-  "pred_tech_premium",
+  "pred_seasonal_festive",
   "pred_tech_tablet",
-  "pred_titan",
-  "pred_title_brain",
+  "pred_amenity_console",
+  "pred_tech_laptop",
+  "pred_tech_gaming",
+  "pred_tech_premium",
+  "pred_amenity_cinema",
+  "pred_title_prophet",
   "pred_title_chief",
+  "pred_title_brain",
+  "pred_title_wolf",
+  "pred_title_queen",
   "pred_title_king",
   "pred_title_legend",
-  "pred_title_prophet",
-  "pred_title_queen",
-  "pred_title_wolf",
   "pred_travel_islands",
-  "pred_travel_maldives",
-  "pred_travel_newyork",
-  "pred_travel_paris",
   "pred_travel_rome",
+  "pred_travel_paris",
+  "pred_travel_newyork",
+  "pred_travel_maldives",
   "pred_travel_world",
-  "pred_vehicle_bike",
-  "pred_vehicle_boat",
-  "pred_vehicle_citycar",
-  "pred_vehicle_jet",
-  "pred_vehicle_motorbike",
-  "pred_vehicle_roadbike",
-  "pred_vehicle_scooter",
-  "pred_vehicle_sport",
-  "pred_vehicle_suv",
-  "pred_vehicle_yacht",
+  "pred_bronze",
+  "pred_silver",
+  "pred_gold",
+  "pred_diamond",
+  "pred_royal",
+  "pred_legend",
+  "pred_titan",
+  "pred_immortal",
   "pred_watch_casual",
-  "pred_watch_luxury",
-  "pred_watch_premium",
+  "pred_watch_sport",
   "pred_watch_smart",
-  "pred_watch_sport"
- ]
+  "pred_watch_premium",
+  "pred_watch_luxury",
+  "pred_art_watch",
+  "bike_accessory_bottle",
+  "bike_accessory_cage",
+  "bike_accessory_bell",
+  "bike_accessory_patch",
+  "bike_accessory_tube",
+  "bike_accessory_lever",
+  "bike_accessory_pump",
+  "bike_accessory_multitool",
+  "bike_accessory_bag",
+  "bike_accessory_lights",
+  "bike_accessory_lock",
+  "bike_accessory_gloves",
+  "bike_accessory_glasses",
+  "helmet",
+  "bike_accessory_pedals",
+  "bike_accessory_cleats_shoes",
+  "bike_accessory_tyres",
+  "bike_accessory_computer",
+  "bike_accessory_radar",
+  "bike_accessory_power",
+  "bike_accessory_trainer"
+ ],
+ "credits": {
+  "pred_amenity_bbq": {
+   "source": "https://commons.wikimedia.org/wiki/File:Gasgrill_Weber_Q100.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credit": "http://chefgrill.de"
+  },
+  "pred_amenity_garden": {
+   "source": "https://commons.wikimedia.org/wiki/File:Garden_area_with_flowers_and_greenery.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Shixart1985"
+  },
+  "pred_amenity_gym": {
+   "source": "https://www.pexels.com/photo/modern-home-gym-interior-with-fitness-equipment-36777945/",
+   "license": "https://www.pexels.com/license/",
+   "credit": "Curtis Adams"
+  },
+  "pred_amenity_pool": {
+   "source": "https://commons.wikimedia.org/wiki/File:Pool_in_the_back_yard_-_Mid-City_New_Orleans_2010.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Bart Everson"
+  },
+  "pred_amenity_spa": {
+   "source": "https://commons.wikimedia.org/wiki/File:Whirlpool_bestway_lay-z-spa_Miami.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "KatastrophenKommando"
+  },
+  "pred_amenity_sports": {
+   "source": "https://commons.wikimedia.org/wiki/File:Private_tennis_court,_Velwell_Road,_Exeter_-_geograph.org.uk_-_5882168.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0",
+   "credit": "David Smith"
+  },
+  "pred_art_guitar": {
+   "source": "https://commons.wikimedia.org/wiki/File:Yamaha_F310.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Glama1"
+  },
+  "pred_art_camera": {
+   "source": "https://commons.wikimedia.org/wiki/File:Canon_EOS_R50,_Vorderansicht_30.12.2025.jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "SmallSonMarex"
+  },
+  "pred_art_painting": {
+   "source": "https://commons.wikimedia.org/wiki/File:Frederick_Waters.Wattsdedham_Watermill.Oil_Painting_Constable_Country.Circa_1850.Framed.jpg",
+   "license": "Public domain",
+   "credit": "Frederick W. Watts"
+  },
+  "pred_art_piano": {
+   "source": "https://commons.wikimedia.org/wiki/File:Yamaha_U1.jpg",
+   "license": "https://creativecommons.org/licenses/by/3.0",
+   "credit": "Daniel Christensen"
+  },
+  "pred_art_sculpture": {
+   "source": "https://commons.wikimedia.org/wiki/File:Predjamski_grad_-_doprsje_grofa_Janeza_Karla_Filipa_Kobencla_(A._Ollivier).jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Daniel Thornton"
+  },
+  "pred_art_collection": {
+   "source": "https://www.pexels.com/photo/paintings-inside-building-3004909/",
+   "license": "https://www.pexels.com/license/",
+   "credit": "Suzy Hazelwood"
+  },
+  "pred_background_sea": {
+   "source": "https://commons.wikimedia.org/wiki/File:Baltic_Sea_view_from_Schmiedeberg_hill_in_Rerik,_2025-06-23.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Radomianin",
+   "title": "File:Baltic Sea view from Schmiedeberg hill in Rerik, 2025-06-23.jpg"
+  },
+  "pred_background_forest": {
+   "source": "https://commons.wikimedia.org/wiki/File:Sunlight_in_the_forest.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Antoloji",
+   "title": "File:Sunlight in the forest.jpg"
+  },
+  "pred_background_sunset": {
+   "source": "https://commons.wikimedia.org/wiki/File:Orange_sunset_at_sea_coast1.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "meow0623",
+   "title": "File:Orange sunset at sea coast1.jpg"
+  },
+  "pred_background_night": {
+   "source": "https://commons.wikimedia.org/wiki/File:Price_Building_illuminated_at_night_in_Quebec_City.jpg",
+   "license": "CC0",
+   "credit": "Wilfredo Rodríguez (Wilfredor)",
+   "title": "File:Price Building illuminated at night in Quebec City.jpg"
+  },
+  "pred_background_mountain": {
+   "source": "https://commons.wikimedia.org/wiki/File:Mountains_in_snow,_Mountain_lake,_Chola_Valley,_Nepal,_Himalayas.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Vyacheslav Argenberg",
+   "title": "File:Mountains in snow, Mountain lake, Chola Valley, Nepal, Himalayas.jpg"
+  },
+  "pred_background_desert": {
+   "source": "https://commons.wikimedia.org/wiki/File:Dunes,_D%C3%A9sert_du_Thar.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Clément Bardot",
+   "title": "File:Dunes, Désert du Thar.jpg"
+  },
+  "pred_background_space": {
+   "source": "https://commons.wikimedia.org/wiki/File:Comets_Kick_up_Dust_in_Helix_Nebula_(PIA09178).jpg",
+   "license": "Public domain",
+   "credit": "NASA/JPL-Caltech/Univ. of Ariz.",
+   "title": "File:Comets Kick up Dust in Helix Nebula (PIA09178).jpg"
+  },
+  "pred_background_royal": {
+   "source": "https://commons.wikimedia.org/wiki/File:Royal_Opulence_The_Great_Hall_of_Pena_Palace_in_Sintra_(54937254065).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Dale Cruse - 10M views from San Francisco, CA, USA",
+   "title": "File:Royal Opulence The Great Hall of Pena Palace in Sintra (54937254065).jpg"
+  },
+  "pred_background_legend": {
+   "source": "https://commons.wikimedia.org/wiki/File:Dragon_Ljubljana.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Ville Miettinen",
+   "title": "File:Dragon Ljubljana.jpg"
+  },
+  "pred_vehicle_bike": {
+   "source": "https://commons.wikimedia.org/wiki/File:A_city_bike.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Amine Charnoubi"
+  },
+  "pred_bike_mountain": {
+   "source": "https://commons.wikimedia.org/wiki/File:Mountain_bicycle.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "credit": "Redjar at the English-language Wikipedia"
+  },
+  "pred_bike_gravel": {
+   "source": "https://commons.wikimedia.org/wiki/File:Titanium-frame-gravel-bicycle.jpg",
+   "license": "https://creativecommons.org/licenses/by/4.0",
+   "credit": "Jeff Dieffenbach"
+  },
+  "pred_vehicle_roadbike": {
+   "source": "https://commons.wikimedia.org/wiki/File:Giant_Road_Bike.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "friedjof"
+  },
+  "pred_bike_carbon": {
+   "source": "https://commons.wikimedia.org/wiki/File:Rennrad_Racing_Bicycle_noBG.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "de:Benutzer:GS"
+  },
+  "pred_bike_pro": {
+   "source": "https://commons.wikimedia.org/wiki/File:Transport_bicycle_racing,_Velo_24,_Berlin_(VB243663).jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+   "credit": "Matti Blume"
+  },
+  "pred_vehicle_citycar": {
+   "source": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_Hybrid_%28XP210%29_1X7A0366.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "credit": "Alexander Migl"
+  },
+  "pred_car_sedan": {
+   "source": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_(E210)_sedan_IMG_4189.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Alexander Migl"
+  },
+  "pred_vehicle_suv": {
+   "source": "https://commons.wikimedia.org/wiki/File:BMW_X3(1).jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "ГП"
+  },
+  "pred_car_cabrio": {
+   "source": "https://commons.wikimedia.org/wiki/File:Mazda_MX-5_(ND)_1X7A7471.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Alexander-93"
+  },
+  "pred_vehicle_sport": {
+   "source": "https://commons.wikimedia.org/wiki/File:Porsche_911_992.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Calreyn88"
+  },
+  "pred_car_super": {
+   "source": "https://commons.wikimedia.org/wiki/File:2017_Lamborghini_Huracan_LP610-4_2.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Calreyn88"
+  },
+  "pred_color_blue": {
+   "source": "https://commons.wikimedia.org/wiki/File:Blue_Paint_(35121827170)_(2).jpg",
+   "license": "CC BY 2.0",
+   "credit": "XoMEoX",
+   "title": "File:Blue Paint (35121827170) (2).jpg"
+  },
+  "pred_color_green": {
+   "source": "https://commons.wikimedia.org/wiki/File:Green_and_yellow_autumn_leaves_closeup._(50462686418).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Nenad Stojkovic",
+   "title": "File:Green and yellow autumn leaves closeup. (50462686418).jpg"
+  },
+  "pred_color_purple": {
+   "source": "https://commons.wikimedia.org/wiki/File:Grenchen_-_Maniola_jurtina_on_purple_flowers_v2.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Rudolphous",
+   "title": "File:Grenchen - Maniola jurtina on purple flowers v2.jpg"
+  },
+  "pred_color_red": {
+   "source": "https://www.flickr.com/photos/127365614@N08/16148522243",
+   "license": "BY",
+   "credit": "ProFlowers.com",
+   "title": "cake truffles from Shari's Berries coated in nuts and chocolate chips with red roses bouquet in a glass vase on a table from ProFlowers"
+  },
+  "pred_color_pink": {
+   "source": "https://commons.wikimedia.org/wiki/File:Three_pink_cherry_blossoms_in_Tuntorp.jpg",
+   "license": "CC BY 4.0",
+   "credit": "W.carter",
+   "title": "File:Three pink cherry blossoms in Tuntorp.jpg"
+  },
+  "pred_color_orange": {
+   "source": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Ivar Leidus",
+   "title": "File:Oranges - whole-halved-segment.jpg"
+  },
+  "pred_color_cyan": {
+   "source": "https://www.flickr.com/photos/19762676@N00/80019726",
+   "license": "BY",
+   "credit": "austinevan",
+   "title": "Tulum turquoise water"
+  },
+  "pred_color_silver": {
+   "source": "https://www.flickr.com/photos/9822107@N08/5302017268",
+   "license": "BY",
+   "credit": "shaire productions",
+   "title": "Silver Sequins on Black Fabric"
+  },
+  "pred_color_gold": {
+   "source": "https://commons.wikimedia.org/wiki/File:Gold_ingot_and_bar_of_Banque_de_France.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Ibex73",
+   "title": "File:Gold ingot and bar of Banque de France.jpg"
+  },
+  "pred_color_rainbow": {
+   "source": "https://commons.wikimedia.org/wiki/File:Rainbow_sky_clouds.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Microrao",
+   "title": "File:Rainbow sky clouds.jpg"
+  },
+  "pred_effect_stars": {
+   "source": "https://www.flickr.com/photos/80223459@N05/14788638453",
+   "license": "PDM",
+   "credit": "YellowstoneNPS",
+   "title": "Milky way near Mammoth Hot Springs"
+  },
+  "pred_effect_snow": {
+   "source": "https://www.flickr.com/photos/95412963@N00/2128541921",
+   "license": "BY",
+   "credit": "blacklord",
+   "title": "snowy forest"
+  },
+  "pred_effect_hearts": {
+   "source": "https://commons.wikimedia.org/wiki/File:Heart_Balloons_in_the_sky_(24190361616).jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "VillageHero from Ulm, Germany",
+   "title": "File:Heart Balloons in the sky (24190361616).jpg"
+  },
+  "pred_effect_fire": {
+   "source": "https://www.flickr.com/photos/52187251@N03/4955272432",
+   "license": "BY-SA",
+   "credit": "Julie Raccuglia",
+   "title": "Campfire"
+  },
+  "pred_effect_electric": {
+   "source": "https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Maxime Raynal from France",
+   "title": "File:Port and lighthouse overnight storm with lightning in Port-la-Nouvelle.jpg"
+  },
+  "pred_effect_aurora": {
+   "source": "https://www.rawpixel.com/image/3285190/free-photo-image-background-northern-lights-aurora-borealis",
+   "license": "CC0",
+   "credit": "",
+   "title": "Aurora borealis night sky silhouettes"
+  },
+  "pred_effect_galaxy": {
+   "source": "https://commons.wikimedia.org/wiki/File:Hubble2005-01-barred-spiral-galaxy-NGC1300.jpg",
+   "license": "Public domain",
+   "credit": "NASA, ESA, and The Hubble Heritage Team STScI/AURA)",
+   "title": "File:Hubble2005-01-barred-spiral-galaxy-NGC1300.jpg"
+  },
+  "pred_frame_blue": {
+   "source": "https://www.flickr.com/photos/88164721@N00/2199051500",
+   "license": "BY-SA",
+   "credit": "miheco",
+   "title": "Santa Fe"
+  },
+  "pred_frame_silver": {
+   "source": "https://www.flickr.com/photos/53133240@N00/3795827653",
+   "license": "BY",
+   "credit": "Muffet",
+   "title": "silver frame"
+  },
+  "pred_frame_gold": {
+   "source": "https://www.flickr.com/photos/71401718@N00/6458155093",
+   "license": "CC0",
+   "credit": "Wonderlane",
+   "title": "Framed abstract art, painting, Karl Krogstad, ornate gold frame, gallery, Ballard, Seattle, Washington, USA"
+  },
+  "pred_frame_glow": {
+   "source": "https://www.flickr.com/photos/9000052@N02/2116034814",
+   "license": "BY",
+   "credit": "Rd. Vortex",
+   "title": "Neon light"
+  },
+  "pred_frame_diamond": {
+   "source": "https://www.flickr.com/photos/31437555@N00/8477836008",
+   "license": "BY-SA",
+   "credit": "Jeffrey Beall",
+   "title": "Diamond Ring"
+  },
+  "pred_frame_legend": {
+   "source": "https://commons.wikimedia.org/wiki/File:Ancient_Vishwakarma-built_stone_temple_with_arched_doorways_and_dome_on_pond_bank_at_Pathraula_Sahijanha_Sidhi.png",
+   "license": "CC BY-SA 4.0",
+   "credit": "MaaKaliTemple",
+   "title": "File:Ancient Vishwakarma-built stone temple with arched doorways and dome on pond bank at Pathraula Sahijanha Sidhi.png"
+  },
+  "pred_frame_fire": {
+   "source": "https://www.flickr.com/photos/64097751@N00/1902322480",
+   "license": "BY",
+   "credit": "Dominic's pics",
+   "title": "Lewes Bonfire Night 2007 - Wall of Flame"
+  },
+  "pred_frame_electric": {
+   "source": "https://www.flickr.com/photos/28958738@N06/4791858841",
+   "license": "BY",
+   "credit": "Public Domain Photos",
+   "title": "Manual Metal Arc welding (MMAW)"
+  },
+  "pred_frame_galaxy": {
+   "source": "https://commons.wikimedia.org/wiki/File:PacMan_Nebula,_NGC_281.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Chuck Ayoub",
+   "title": "File:PacMan Nebula, NGC 281.jpg"
+  },
+  "pred_gift_coffee": {
+   "source": "https://commons.wikimedia.org/wiki/File:Latte_art,_espresso_with_cup_and_saucer_on_wood_table.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "HungryHuy"
+  },
+  "pred_gift_flower": {
+   "source": "https://commons.wikimedia.org/wiki/File:Rose_and_carnation_flower_bouquet_01.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Suyash Dwivedi"
+  },
+  "pred_gift_chocolate": {
+   "source": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "Mx. Granger"
+  },
+  "pred_gift_star": {
+   "source": "https://commons.wikimedia.org/wiki/File:Gold_star_christmas_ornament.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Nina Matthews from Australia"
+  },
+  "pred_gift_box": {
+   "source": "https://commons.wikimedia.org/wiki/File:Brown_gift_box_with_red_ribbon_and_bow.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Shixart1985"
+  },
+  "pred_gift_crown": {
+   "source": "https://commons.wikimedia.org/wiki/File:Spanish_Royal_Crown_1crop.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "TheRichic"
+  },
+  "pred_gift_men_watch": {
+   "source": "https://commons.wikimedia.org/wiki/File:CASIO_G-Shock_GW-M5610U.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Md. Rifat Hasan Jihan"
+  },
+  "pred_gift_general_cake": {
+   "source": "https://commons.wikimedia.org/wiki/File:Birthday_Cake_(decorated).jpg",
+   "license": "https://creativecommons.org/licenses/by/3.0",
+   "credit": "Horacio Cambeiro"
+  },
+  "pred_gift_women_rose": {
+   "source": "https://commons.wikimedia.org/wiki/File:Red-Rose-Sitia-Crete-2.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Petro Stelte",
+   "title": "File:Red-Rose-Sitia-Crete-2.jpg"
+  },
+  "pred_gift_women_bouquet": {
+   "source": "https://commons.wikimedia.org/wiki/File:Bride_holding_a_wedding_bouquet,_facing_front,_three-quarter_length_portrait_LCCN2004676310_(cropped).jpg",
+   "license": "Public domain",
+   "credit": "Unknown author",
+   "title": "File:Bride holding a wedding bouquet, facing front, three-quarter length portrait LCCN2004676310 (cropped).jpg"
+  },
+  "pred_gift_men_car": {
+   "source": "https://commons.wikimedia.org/wiki/File:KYOSHO_BMW_M3.JPG",
+   "license": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "credit": "Automodeller"
+  },
+  "pred_gift_general_pizza": {
+   "source": "https://www.pexels.com/photo/delicious-margherita-pizza-on-plate-34322095/",
+   "license": "https://www.pexels.com/license/",
+   "credit": "Novkov Visuals"
+  },
+  "pred_gift_women_ring": {
+   "source": "https://commons.wikimedia.org/wiki/File:Pandora,_Atlas,_Rings_-_Rev_232_(24579092143).png",
+   "license": "Public domain",
+   "credit": "Justin Cowart"
+  },
+  "pred_gift_men_motorbike": {
+   "source": "https://commons.wikimedia.org/wiki/File:Yzr500_tamyia.JPG",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credit": "1vince"
+  },
+  "pred_gift_general_book": {
+   "source": "https://www.pexels.com/photo/top-view-of-a-book-lying-on-the-table-12189613/",
+   "license": "https://www.pexels.com/license/",
+   "credit": "Ezgi Yelken"
+  },
+  "pred_gift_men_glasses": {
+   "source": "https://commons.wikimedia.org/wiki/File:RayBanAviator.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.5",
+   "credit": "Rich Niewiroski Jr."
+  },
+  "pred_gift_women_bag": {
+   "source": "https://commons.wikimedia.org/wiki/File:Handbag_at_Nordstrom_Rack_-_Santa_Rosa_-_December_2022_-_Sarah_Stierch.jpg",
+   "license": "https://creativecommons.org/licenses/by/4.0",
+   "credit": "Missvain"
+  },
+  "pred_gift_general_ticket": {
+   "source": "https://commons.wikimedia.org/wiki/File:2026_Poland_movie_theater_ticket_Multikino_Katowice.jpg",
+   "license": "Public domain",
+   "credit": "Unknown author"
+  },
+  "pred_gift_men_console": {
+   "source": "https://commons.wikimedia.org/wiki/File:Magnavox-Odyssey-Console-Set.jpg",
+   "license": "Public domain",
+   "credit": "Evan-Amos",
+   "title": "File:Magnavox-Odyssey-Console-Set.jpg"
+  },
+  "pred_gift_women_jewel": {
+   "source": "https://commons.wikimedia.org/wiki/File:Swarovski_crystal_snowflake_pendant_02.jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "AuroraTiara"
+  },
+  "pred_gift_general_trip": {
+   "source": "https://commons.wikimedia.org/wiki/File:Tropical_Beach_with_Palm_Trees.jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "Fagev869"
+  },
+  "pred_gift_men_tie": {
+   "source": "https://commons.wikimedia.org/wiki/File:Silk_ties_-_4046.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credit": "Jorge Royan"
+  },
+  "pred_gift_women_heels": {
+   "source": "https://commons.wikimedia.org/wiki/File:A_pair_of_high-heeled_shoes.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "April Killingsworth from Los Angeles, United States"
+  },
+  "pred_gift_general_plant": {
+   "source": "https://commons.wikimedia.org/wiki/File:Aeonium_tabuliforme_(4694028465).jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0",
+   "credit": "Leonora Enking from West Sussex, England"
+  },
+  "pred_gift_general_camera": {
+   "source": "https://commons.wikimedia.org/wiki/File:Agfa-box-45_Vintage_analog_film_camera_Nemat_Zadeh_Mohammad_14.jpg",
+   "license": "CC0",
+   "credit": "Unknown author",
+   "title": "File:Agfa-box-45 Vintage analog film camera Nemat Zadeh Mohammad 14.jpg"
+  },
+  "pred_gift_women_perfume": {
+   "source": "https://commons.wikimedia.org/wiki/File:Coco_mademoiselle.jpg",
+   "license": "https://creativecommons.org/licenses/by/3.0",
+   "credit": "Brownchl"
+  },
+  "pred_gift_men_headphones": {
+   "source": "https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones_with_Carry_Case.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credit": "Florian Fuchs/Wikipedia/CC-BY-SA 3.0"
+  },
+  "pred_gift_men_ball": {
+   "source": "https://commons.wikimedia.org/wiki/File:Football_Adidas_Finale_17_Capitano.jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "Watchduck You can name the author as \"T. Piesk\", \"Tilman Piesk\" or \"Watchduck\"."
+  },
+  "pred_gift_general_icecream": {
+   "source": "https://commons.wikimedia.org/wiki/File:Bowl_~_Ice_cream.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Mitchellhobbs"
+  },
+  "pred_gift_women_teddy": {
+   "source": "https://commons.wikimedia.org/wiki/File:Teddy_bear_on_the_window_sill_02.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Chenspec"
+  },
+  "pred_gift_men_bike": {
+   "source": "https://commons.wikimedia.org/wiki/File:Regent_Street_Motor_Show_2013_-_21.jpg",
+   "license": "CC BY 2.0",
+   "credit": "garryknight",
+   "title": "File:Regent Street Motor Show 2013 - 21.jpg"
+  },
+  "pred_gift_women_dress": {
+   "source": "https://commons.wikimedia.org/wiki/File:Mannequin_display.jpg",
+   "license": "https://creativecommons.org/licenses/by/4.0",
+   "credit": "Sandhiya madhaiyan"
+  },
+  "pred_gift_general_heart": {
+   "source": "https://commons.wikimedia.org/wiki/File:Plush_stuffed_heart_bears_with_candy_and_red_boxes_(16806018870).jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Personal Creations"
+  },
+  "pred_gift_women_bracelet": {
+   "source": "https://commons.wikimedia.org/wiki/File:Pandora_bracelet.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Toxophilus"
+  },
+  "pred_gift_general_balloon": {
+   "source": "https://commons.wikimedia.org/wiki/File:Party_balloons_(Unsplash).jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "Sofiya Levchenko sofelini"
+  },
+  "pred_gift_men_guitar": {
+   "source": "https://commons.wikimedia.org/wiki/File:Yamaha_FG110_Acoustic_Guitar.JPG",
+   "license": "Public domain",
+   "credit": "Jana C."
+  },
+  "pred_gift_women_cosmetics": {
+   "source": "https://commons.wikimedia.org/wiki/File:Cosmetics-1078712_1280.jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "camillaperrucci"
+  },
+  "pred_gift_general_tea": {
+   "source": "https://commons.wikimedia.org/wiki/File:Lipton-mug-tea.jpg",
+   "license": "Public domain",
+   "credit": "Evan-Amos"
+  },
+  "pred_gift_men_wallet": {
+   "source": "https://commons.wikimedia.org/wiki/File:Leather_bi-fold_wallet_by_Eugene_Pik_(2021)_04.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Eugenepik"
+  },
+  "pred_gift_men_shoes": {
+   "source": "https://commons.wikimedia.org/wiki/File:Geox_Sneakers_black_2025.jpg",
+   "license": "http://artlibre.org/licence/lal/en",
+   "credit": "Chianti"
+  },
+  "pred_gift_women_scarf": {
+   "source": "https://commons.wikimedia.org/wiki/File:Nuno_Felted_Scarf_-_Created_by_Debra_Meyer_Scott.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credit": "Nimrod Scott"
+  },
+  "pred_gift_general_donut": {
+   "source": "https://commons.wikimedia.org/wiki/File:Doughnut_2.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Gaurav Dhwaj Khadka"
+  },
+  "pred_gift_men_backpack": {
+   "source": "https://commons.wikimedia.org/wiki/File:Eastpak_Sugarbush_backpack_black.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Ubcule"
+  },
+  "pred_gift_women_earrings": {
+   "source": "https://commons.wikimedia.org/wiki/File:Swarovski_MATRIX_Ohrringe.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "DYVER"
+  },
+  "pred_gift_general_meal": {
+   "source": "https://commons.wikimedia.org/wiki/File:Appetizers_for_a_Greek_meal_(5178298876).jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Geoff Peters from Vancouver, BC, Canada"
+  },
+  "pred_gift_general_movie": {
+   "source": "https://commons.wikimedia.org/wiki/File:Auditorium_at_Maxim_in_May_2024.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "JIP"
+  },
+  "pred_gift_women_necklace": {
+   "source": "https://commons.wikimedia.org/wiki/File:Necklace_made_of_rough_diamonds.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "W.carter"
+  },
+  "pred_gift_men_football": {
+   "source": "https://commons.wikimedia.org/wiki/File:DZL_grip_Sock_%26_Nike_Football_Image.png",
+   "license": "https://creativecommons.org/licenses/by/4.0",
+   "credit": "Connorsansom1"
+  },
+  "pred_gift_men_toolkit": {
+   "source": "https://commons.wikimedia.org/wiki/File:Set_of_metal_tools_in_a_blue_box_arranged_neatly.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Shixart1985"
+  },
+  "pred_gift_general_music": {
+   "source": "https://commons.wikimedia.org/wiki/File:Enjoying_a_cozy_afternoon_with_coffee_and_vinyl_records_at_home.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Shixart1985"
+  },
+  "pred_gift_women_spa": {
+   "source": "https://commons.wikimedia.org/wiki/File:Massage_at_Witches_Falls_Cottages_(cropped).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Daniela",
+   "title": "File:Massage at Witches Falls Cottages (cropped).jpg"
+  },
+  "pred_gift_men_gaming": {
+   "source": "https://commons.wikimedia.org/wiki/File:Xbox_Wireless_Controller_Carbon_Black.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Der. Bellemer"
+  },
+  "pred_gift_general_puzzle": {
+   "source": "https://www.pexels.com/photo/jigsaw-puzzle-pieces-4000309/",
+   "license": "https://www.pexels.com/license/",
+   "credit": "Sharon Snider"
+  },
+  "pred_gift_women_makeup": {
+   "source": "https://commons.wikimedia.org/wiki/File:Eye_Makeup_Palette_and_Brush_Kit.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "geehairimages"
+  },
+  "pred_gift_women_sunglasses": {
+   "source": "https://commons.wikimedia.org/wiki/File:Ray-Ban_Clubround_Sunglasses.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Sentree"
+  },
+  "pred_gift_men_suit": {
+   "source": "https://commons.wikimedia.org/wiki/File:Grey_and_navy_suit_on_mannequin.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0",
+   "credit": "Paul Goyette"
+  },
+  "pred_gift_general_game": {
+   "source": "https://commons.wikimedia.org/wiki/File:Monopoly-board.jpg",
+   "license": "Public domain",
+   "credit": "Hasbro"
+  },
+  "pred_gift_general_flowers": {
+   "source": "https://commons.wikimedia.org/wiki/File:Chichicastenango_Market_(Guatemala,_March_2020)_-_120.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Bruno Rijsman",
+   "title": "File:Chichicastenango Market (Guatemala, March 2020) - 120.jpg"
+  },
+  "pred_gift_men_laptop": {
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_and_workspace_setup_on_a_desk_during_a_productive_morning_session.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Shixart1985",
+   "title": "File:Coffee and workspace setup on a desk during a productive morning session.jpg"
+  },
+  "pred_gift_women_orchid": {
+   "source": "https://commons.wikimedia.org/wiki/File:Ban_Ki-Moon_Orchid_Flower_Singapore_Feb23_D72_25479.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk page , for my information. Please contact me before commercial use. Please do not upload an edited image here without consulting me. I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved. Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract ."
+  },
+  "pred_gift_men_grill": {
+   "source": "https://commons.wikimedia.org/wiki/File:Street_foods_barbecue.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Bim24",
+   "title": "File:Street foods barbecue.jpg"
+  },
+  "pred_gift_general_plane": {
+   "source": "https://commons.wikimedia.org/wiki/File:Jetstar_Airbus_A320_in_flight(_square_cut).jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0",
+   "credit": "Jetstar Airways from Melbourne, Australia; derivative work: MagentaGreen"
+  },
+  "pred_gift_women_watch": {
+   "source": "https://commons.wikimedia.org/wiki/File:Michael_Kors_Slim_Runway_Thin_Bracelet_Stainless_Watch_MK3211.JPG",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Pepsida"
+  },
+  "pred_gift_men_sneakers": {
+   "source": "https://commons.wikimedia.org/wiki/File:Nike_Air_Max_Plus_(604133-050).jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Bojan Cvetanović"
+  },
+  "pred_gift_general_phone": {
+   "source": "https://commons.wikimedia.org/wiki/File:HK_blue_male_uniform_Linde_Group_n_close_up_hand_holding_smartphone_with_gold_chain_September_2025_N13P.jpg",
+   "license": "CC0",
+   "credit": "POLANWOK Shingua",
+   "title": "File:HK blue male uniform Linde Group n close up hand holding smartphone with gold chain September 2025 N13P.jpg"
+  },
+  "pred_gift_women_luxurybag": {
+   "source": "https://commons.wikimedia.org/wiki/File:Michael_Kors_Hamilton_LG_NS_Tote_Shopper_30S2GHMT3L_Kalbsleder_hellbraun_-_luggage_(1)_(16352049738).jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "SPERA.de Designerschuhe, Taschen und Accessoires from Deutschland"
+  },
+  "pred_gift_general_tablet": {
+   "source": "https://commons.wikimedia.org/wiki/File:A_boy_and_a_girl_looking_at_the_tablet.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Shixart1985",
+   "title": "File:A boy and a girl looking at the tablet.jpg"
+  },
+  "pred_gift_general_holiday": {
+   "source": "https://commons.wikimedia.org/wiki/File:Scenic_view_of_a_resort_pool_area_overlooking_a_beach_and_mountains.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Shixart1985"
+  },
+  "pred_gift_general_celebration": {
+   "source": "https://commons.wikimedia.org/wiki/File:Party_decoration_ideas.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Dharshini Vinayagam"
+  },
+  "pred_gift_general_diamond": {
+   "source": "https://commons.wikimedia.org/wiki/File:Asscher_cut_diamond_7.png",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "AmberLocket"
+  },
+  "pred_home_studio": {
+   "source": "https://commons.wikimedia.org/wiki/File:Studio_apartment_in_Finland.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Aaaatu"
+  },
+  "pred_home_apartment": {
+   "source": "https://commons.wikimedia.org/wiki/File:Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Shixart1985"
+  },
+  "pred_home_house": {
+   "source": "https://commons.wikimedia.org/wiki/File:26_East_Avenue,_Blairstown,_NJ.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Zeete"
+  },
+  "pred_home_maisonette": {
+   "source": "https://www.pexels.com/photo/house-in-town-16849899/",
+   "license": "https://www.pexels.com/license/",
+   "credit": "Photographer Liam Gillan"
+  },
+  "pred_home_villa": {
+   "source": "https://www.pexels.com/photo/modern-luxury-villa-with-infinity-pool-31817156/",
+   "license": "https://www.pexels.com/license/",
+   "credit": "Ahmet ÇÖTÜR"
+  },
+  "pred_home_mansion": {
+   "source": "https://www.pexels.com/photo/pool-in-a-mansion-in-the-evening-26859062/",
+   "license": "https://www.pexels.com/license/",
+   "credit": "Ahmet ÇÖTÜR"
+  },
+  "pred_luxury_jetski": {
+   "source": "https://commons.wikimedia.org/wiki/File:Sea-Doo_Spark.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Cjp24"
+  },
+  "pred_vehicle_boat": {
+   "source": "https://commons.wikimedia.org/wiki/File:Motorboat_Ryds_435DL_and_cloud_reflections_in_S%C3%A4mstad_harbor_3.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "W.carter"
+  },
+  "pred_luxury_sail": {
+   "source": "https://commons.wikimedia.org/wiki/File:Beneteau_Oceanis_281_sailboat_Attitude_I_1729.jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "Ahunt"
+  },
+  "pred_vehicle_yacht": {
+   "source": "https://commons.wikimedia.org/wiki/File:2018_SPb_Azimut_70_Yacht_01.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Andrey Korzun"
+  },
+  "pred_vehicle_jet": {
+   "source": "https://commons.wikimedia.org/wiki/File:Cessna_Citation_V_N563TM_FDK_MD2.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Acroterion"
+  },
+  "pred_home_island": {
+   "source": "https://commons.wikimedia.org/wiki/File:Anantara_Kihavah_-_Aerial_Hero_Shot_2024.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Matheenfaiz"
+  },
+  "pred_motor_moped": {
+   "source": "https://commons.wikimedia.org/wiki/File:Osaka_Auto_Messe_2019_(93)_-_Honda_Super_Cub_C125_(2BJ-JA48).jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Tokumeigakarinoaoshima"
+  },
+  "pred_vehicle_scooter": {
+   "source": "https://commons.wikimedia.org/wiki/File:Honda_PCX125_2011_Front.JPG",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credit": "Khaosaming"
+  },
+  "pred_vehicle_motorbike": {
+   "source": "https://commons.wikimedia.org/wiki/File:Honda_CB500_Hornet_2026.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "MotorideSA"
+  },
+  "pred_motor_adventure": {
+   "source": "https://commons.wikimedia.org/wiki/File:2020_Honda_CRF1100L_Africa_Twin_MT.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Chanokchon"
+  },
+  "pred_motor_sport": {
+   "source": "https://commons.wikimedia.org/wiki/File:Yamaha_YZF-R7_(55048319395).jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Alexandre Prevot from Nancy, France"
+  },
+  "pred_motor_super": {
+   "source": "https://commons.wikimedia.org/wiki/File:BMW_S_1000_RR,_right_view.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Cjp24"
+  },
+  "pred_pet_fish": {
+   "source": "https://commons.wikimedia.org/wiki/File:Exotic_goldfish_diversity.jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "AJ Gray"
+  },
+  "pred_pet_rabbit": {
+   "source": "https://commons.wikimedia.org/wiki/File:Pet_rabbit_at_home.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Chris Friese"
+  },
+  "pred_pet_cat": {
+   "source": "https://commons.wikimedia.org/wiki/File:Domestic_cat.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/2.5",
+   "credit": "No machine-readable author provided. TiHa~commonswiki assumed (based on copyright claims)."
+  },
+  "pred_pet_dog": {
+   "source": "https://commons.wikimedia.org/wiki/File:Golden_retriever_exploring_a_sunny_backyard_with_green_grass_and_a_flower_arrangement_nearby.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Shixart1985"
+  },
+  "pred_pet_parrot": {
+   "source": "https://commons.wikimedia.org/wiki/File:Psittacus_erithacus_-pet_parrot-8a.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Alex from Ithaca, NY"
+  },
+  "pred_pet_horse": {
+   "source": "https://commons.wikimedia.org/wiki/File:Domestic_horse_at_Suryachaur_and_the_mountains_in_the_back1.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Shadow Ayush"
+  },
+  "pred_phone_basic": {
+   "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A16_5G_(1).jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Captainmorlypogi1959"
+  },
+  "pred_phone_mid": {
+   "source": "https://commons.wikimedia.org/wiki/File:Xiaomi_Redmi_Note_14_4G_running_HyperOS_3.1.png",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "WaterMelon82"
+  },
+  "pred_phone_advanced": {
+   "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A56_5G_2025_(cropped).jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Captainmorlypogi1959"
+  },
+  "pred_phone_flagship": {
+   "source": "https://commons.wikimedia.org/wiki/File:IPhone_16_Ultramarine_Rear.png",
+   "license": "https://creativecommons.org/licenses/by/4.0",
+   "credit": "Padgriffin"
+  },
+  "pred_phone_ultra": {
+   "source": "https://commons.wikimedia.org/wiki/File:IPhone_16_Pro_Max_Desert_Titanium_Rear.png",
+   "license": "https://creativecommons.org/licenses/by/4.0",
+   "credit": "Padgriffin"
+  },
+  "pred_phone_fold": {
+   "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Z_Fold6.png",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Mandy Harper"
+  },
+  "pred_seasonal_tree": {
+   "source": "https://commons.wikimedia.org/wiki/File:Christmas_tree_decorated_with_baubles,_boho_ornaments_and_golden_lights._Merry_Christmas!_(51783650592).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Jernej Furman from Maribor, Slovenia",
+   "title": "File:Christmas tree decorated with baubles, boho ornaments and golden lights. Merry Christmas! (51783650592).jpg"
+  },
+  "pred_seasonal_snowman": {
+   "source": "https://commons.wikimedia.org/wiki/File:Snowman_in_Indiana_2014.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "GutMaze",
+   "title": "File:Snowman in Indiana 2014.jpg"
+  },
+  "pred_seasonal_easter": {
+   "source": "https://commons.wikimedia.org/wiki/File:Czech_easter_eggs_2.jpg",
+   "license": "CC BY-SA 2.5",
+   "credit": "che",
+   "title": "File:Czech easter eggs 2.jpg"
+  },
+  "pred_seasonal_carnival": {
+   "source": "https://commons.wikimedia.org/wiki/File:Venice_Carnival_-_Masked_Lovers_(2010).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Frank Kovalchek from Anchorage, Alaska, USA",
+   "title": "File:Venice Carnival - Masked Lovers (2010).jpg"
+  },
+  "pred_seasonal_summer": {
+   "source": "https://commons.wikimedia.org/wiki/File:Beach_of_Callao,_Peru.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Tremoro0",
+   "title": "File:Beach of Callao, Peru.jpg"
+  },
+  "pred_seasonal_halloween": {
+   "source": "https://commons.wikimedia.org/wiki/File:Halloween_Pumpkin_Lantern,_Ayrshire,_Scotland.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Rosser1954",
+   "title": "File:Halloween Pumpkin Lantern, Ayrshire, Scotland.jpg"
+  },
+  "pred_seasonal_winter": {
+   "source": "https://commons.wikimedia.org/wiki/File:Sakris%C3%B8y_village_and_mountains_Lofoten_Norway.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Smtunli",
+   "title": "File:Sakrisøy village and mountains Lofoten Norway.jpg"
+  },
+  "pred_seasonal_festive": {
+   "source": "https://commons.wikimedia.org/wiki/File:Christmas_Lights,_Oxford_Street_-_geograph.org.uk_-_3251894.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Oast House Archive",
+   "title": "File:Christmas Lights, Oxford Street - geograph.org.uk - 3251894.jpg"
+  },
+  "pred_tech_tablet": {
+   "source": "https://commons.wikimedia.org/wiki/File:20251110_181454_-_Samsung_Galaxy_Tab_A9_Back.jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "Saimmx"
+  },
+  "pred_amenity_console": {
+   "source": "https://commons.wikimedia.org/wiki/File:Playstation_5_base_edition_with_controller_(original).jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "Howardcorn33"
+  },
+  "pred_tech_laptop": {
+   "source": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk.jpg",
+   "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "credit": "Radek Grzybowski"
+  },
+  "pred_tech_gaming": {
+   "source": "https://commons.wikimedia.org/wiki/File:Gaming_computers_(1).jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Notdjey"
+  },
+  "pred_tech_premium": {
+   "source": "https://commons.wikimedia.org/wiki/File:Gaming_PC-Setup_-_Astaroth-_The_Completed_System.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0",
+   "credit": "Brian Wong"
+  },
+  "pred_amenity_cinema": {
+   "source": "https://commons.wikimedia.org/wiki/File:Dedicated_home_theater.jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Geoff Sloan"
+  },
+  "pred_title_prophet": {
+   "source": "https://commons.wikimedia.org/wiki/File:Glaskugel_CrystalBall.jpg",
+   "license": "CC BY-SA 2.5",
+   "credit": "Eva K.",
+   "title": "File:Glaskugel CrystalBall.jpg"
+  },
+  "pred_title_chief": {
+   "source": "https://commons.wikimedia.org/wiki/File:Red_Cloud,_Chief,_head_and_shoulders_portrait,_facing_left,_wearing_headdress_LCCN2006682634.jpg",
+   "license": "Public domain",
+   "credit": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+   "title": "File:Red Cloud, Chief, head and shoulders portrait, facing left, wearing headdress LCCN2006682634.jpg"
+  },
+  "pred_title_brain": {
+   "source": "https://commons.wikimedia.org/wiki/File:Chess_players_from_IsraeDSCN5383.JPG",
+   "license": "CC BY-SA 3.0",
+   "credit": "Yoav Dothan",
+   "title": "File:Chess players from IsraeDSCN5383.JPG"
+  },
+  "pred_title_wolf": {
+   "source": "https://commons.wikimedia.org/wiki/File:Canis_lupus_arctos_(Pocock,_1935).jpg",
+   "license": "CC BY 3.0",
+   "credit": "Michael Gäbler",
+   "title": "File:Canis lupus arctos (Pocock, 1935).jpg"
+  },
+  "pred_title_queen": {
+   "source": "https://commons.wikimedia.org/wiki/File:Queen_Marie_of_Romania_wearing_the_steel_crown.jpg",
+   "license": "Public domain",
+   "credit": "Adolf Klingsberg",
+   "title": "File:Queen Marie of Romania wearing the steel crown.jpg"
+  },
+  "pred_title_king": {
+   "source": "https://commons.wikimedia.org/wiki/File:King_Rama_in_full_Regalia.jpg",
+   "license": "Public domain",
+   "credit": "Unknown author",
+   "title": "File:King Rama in full Regalia.jpg"
+  },
+  "pred_title_legend": {
+   "source": "https://commons.wikimedia.org/wiki/File:Ancient_Greece_Marble_Head_of_Eubouleus_(Eubuleus),_a_mythical_hero_of_Eleusis.jpg",
+   "license": "CC0",
+   "credit": "Gary Todd from Xinzheng, China",
+   "title": "File:Ancient Greece Marble Head of Eubouleus (Eubuleus), a mythical hero of Eleusis.jpg"
+  },
+  "pred_travel_islands": {
+   "source": "https://commons.wikimedia.org/wiki/File:Santorini_Oia_Skyline.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0",
+   "credit": "Dim Leventis"
+  },
+  "pred_travel_rome": {
+   "source": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/2.5",
+   "credit": "Diliff"
+  },
+  "pred_travel_paris": {
+   "source": "https://commons.wikimedia.org/wiki/File:La_tour_eiffel_depuis_le_trocad%C3%A9ro_-_panoramio.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credit": "jean-michel gobet"
+  },
+  "pred_travel_newyork": {
+   "source": "https://commons.wikimedia.org/wiki/File:New_York_Midtown_Skyline_at_night_-_Jan_2006_edit1.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credit": "Diliff"
+  },
+  "pred_travel_maldives": {
+   "source": "https://commons.wikimedia.org/wiki/File:Aerial_shot_of_a_small_island_on_a_coral_reef_in_the_Maldives.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Dr. Ondřej Havelka (cestovatel)"
+  },
+  "pred_travel_world": {
+   "source": "https://commons.wikimedia.org/wiki/File:Travel._Trip._Vacation._Top_view_airplane_with_touristic_map_(52136224054).jpg",
+   "license": "https://creativecommons.org/licenses/by/2.0",
+   "credit": "Jernej Furman from Slovenia"
+  },
+  "pred_bronze": {
+   "source": "https://commons.wikimedia.org/wiki/File:IOI_2006_bronze_medal_(front).jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Prateek Karandikar",
+   "title": "File:IOI 2006 bronze medal (front).jpg"
+  },
+  "pred_silver": {
+   "source": "https://commons.wikimedia.org/wiki/File:Liverpool_Shipwreck_and_Humane_Society_silver_medal_and_citation.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "SpeakingArch",
+   "title": "File:Liverpool Shipwreck and Humane Society silver medal and citation.jpg"
+  },
+  "pred_gold": {
+   "source": "https://commons.wikimedia.org/wiki/File:1980_Summer_Olympics_%E2%80%93_Dainis_K%C5%ABla_gold_medal.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Edgars Košovojs",
+   "title": "File:1980 Summer Olympics – Dainis Kūla gold medal.jpg"
+  },
+  "pred_diamond": {
+   "source": "https://commons.wikimedia.org/wiki/File:Diamond_princess_cut.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Stephen Durham from Pine Bluff, AR, USA",
+   "title": "File:Diamond princess cut.jpg"
+  },
+  "pred_royal": {
+   "source": "https://commons.wikimedia.org/wiki/File:Crown_of_Louis_XV_(after_Claude_Ronde),_1722,_at_the_Louvre,_Paris.jpg",
+   "license": "CC0",
+   "credit": "Wilfredo Rodríguez (Wilfredor)",
+   "title": "File:Crown of Louis XV (after Claude Ronde), 1722, at the Louvre, Paris.jpg"
+  },
+  "pred_legend": {
+   "source": "https://commons.wikimedia.org/wiki/File:2026_Ball_Hockey_World_Championship_medal_ceremony_-_United_States_players_with_the_gold_trophy_88.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Tadeáš Bednarz",
+   "title": "File:2026 Ball Hockey World Championship medal ceremony - United States players with the gold trophy 88.jpg"
+  },
+  "pred_titan": {
+   "source": "https://commons.wikimedia.org/wiki/File:Karyn_Marshall_lifting_barbells_1987_weightlifting_championship_Daytona_Beach.jpeg",
+   "license": "CC BY-SA 2.5",
+   "credit": "Virginia Tehan (mother of Karyn Marshall)",
+   "title": "File:Karyn Marshall lifting barbells 1987 weightlifting championship Daytona Beach.jpeg"
+  },
+  "pred_immortal": {
+   "source": "https://commons.wikimedia.org/wiki/File:Phoenix_statue._F%C3%B6nix_Workshop_House._-_F%C3%BCrd%C5%91_street,_J%C3%A1szber%C3%A9ny,_Hungary.JPG",
+   "license": "CC BY-SA 3.0",
+   "credit": "Globetrotter19",
+   "title": "File:Phoenix statue. Fönix Workshop House. - Fürdő street, Jászberény, Hungary.JPG"
+  },
+  "pred_watch_casual": {
+   "source": "https://commons.wikimedia.org/wiki/File:Casio_F-91W.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "credit": "NotFromUtrecht"
+  },
+  "pred_watch_sport": {
+   "source": "https://commons.wikimedia.org/wiki/File:Casio_G-Shock_GA-100,_digital_and_analog_watch_(from_2010,_photographed_in_2023).jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Pittigrilli"
+  },
+  "pred_watch_smart": {
+   "source": "https://commons.wikimedia.org/wiki/File:Garmin_Venu_3_(a).JPG",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "C.Stadler/Bwag"
+  },
+  "pred_watch_premium": {
+   "source": "https://commons.wikimedia.org/wiki/File:Tissot_PRX_35mm.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0",
+   "credit": "Soulreaper"
+  },
+  "pred_watch_luxury": {
+   "source": "https://commons.wikimedia.org/wiki/File:Omega_Seamaster_Planet_Ocean_Chronograph_2210.51.00.jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credit": "John Torcasio"
+  },
+  "pred_art_watch": {
+   "source": "https://commons.wikimedia.org/wiki/File:Rolex-Submariner.jpg",
+   "license": "Public domain",
+   "credit": "FrankWilliams"
+  },
+  "bike_accessory_bottle": {
+   "source": "https://www.flickr.com/photos/59963594@N02/5900952742",
+   "license": "BY-SA",
+   "credit": "JPC24M",
+   "title": "Vélo de course Peugeot classique bleu, 1980"
+  },
+  "bike_accessory_cage": {
+   "source": "https://commons.wikimedia.org/wiki/File:Shimano_PRO_Bottle_Cage_Glass_Fiber_Black.JPG",
+   "license": "CC BY-SA 3.0",
+   "credit": "Tx-re",
+   "title": "File:Shimano PRO Bottle Cage Glass Fiber Black.JPG"
+  },
+  "bike_accessory_bell": {
+   "source": "https://www.flickr.com/photos/59800091@N04/14685889582",
+   "license": "BY",
+   "credit": "Kitty Terwolbeck",
+   "title": "Hidden beauty of Amsterdam - Tuinstraat"
+  },
+  "bike_accessory_patch": {
+   "source": "https://commons.wikimedia.org/wiki/File:Puncture-repaire-kit.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Björn Appel",
+   "title": "File:Puncture-repaire-kit.jpg"
+  },
+  "bike_accessory_tube": {
+   "source": "https://commons.wikimedia.org/wiki/File:Barum_bicycle_inner_tube.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Oostblokblik",
+   "title": "File:Barum bicycle inner tube.jpg"
+  },
+  "bike_accessory_lever": {
+   "source": "https://commons.wikimedia.org/wiki/File:Bicycle_tyre_levers.jpg",
+   "license": "Public domain",
+   "credit": "Danny Wilde (assumed)",
+   "title": "File:Bicycle tyre levers.jpg"
+  },
+  "bike_accessory_pump": {
+   "source": "https://commons.wikimedia.org/wiki/File:Bicycle_pump_frame_mounted.jpg",
+   "license": "Public domain",
+   "credit": "Aaron Linville",
+   "title": "File:Bicycle pump frame mounted.jpg"
+  },
+  "bike_accessory_multitool": {
+   "source": "https://www.flickr.com/photos/82904227@N00/4597680409",
+   "license": "BY",
+   "credit": "purpaboo",
+   "title": "Sainsbury's multi-tool"
+  },
+  "bike_accessory_bag": {
+   "source": "https://www.flickr.com/photos/99247795@N00/700097365",
+   "license": "BY-SA",
+   "credit": "Richard Masoner / Cyclelicious",
+   "title": "My saddle bag"
+  },
+  "bike_accessory_lights": {
+   "source": "https://www.flickr.com/photos/99247795@N00/329756186",
+   "license": "BY-SA",
+   "credit": "Richard Masoner / Cyclelicious",
+   "title": "Princeton Tec Switchback 2 bicycle light mounted on handlebar"
+  },
+  "bike_accessory_lock": {
+   "source": "https://www.flickr.com/photos/10978010@N07/14789188603",
+   "license": "BY",
+   "credit": "londoncyclist",
+   "title": "Knog Party Combo Bike Lock"
+  },
+  "bike_accessory_gloves": {
+   "source": "https://www.flickr.com/photos/76758469@N00/6103129818",
+   "license": "BY",
+   "credit": "Yuya Tamai",
+   "title": "cycling gloves 指貫グローブ"
+  },
+  "bike_accessory_glasses": {
+   "source": "https://www.flickr.com/photos/21630902@N03/6199401761",
+   "license": "BY",
+   "credit": "cdrake2",
+   "title": "Sunglasses"
+  },
+  "helmet": {
+   "source": "https://www.flickr.com/photos/10978010@N07/8388643997",
+   "license": "BY",
+   "credit": "londoncyclist",
+   "title": "Proviz yellow cycle helmet"
+  },
+  "bike_accessory_pedals": {
+   "source": "https://www.flickr.com/photos/99247795@N00/235431497",
+   "license": "BY-SA",
+   "credit": "Richard Masoner / Cyclelicious",
+   "title": "Broken SPD bicycle pedal"
+  },
+  "bike_accessory_cleats_shoes": {
+   "source": "https://www.flickr.com/photos/29158681@N00/4476400686",
+   "license": "BY-SA",
+   "credit": "mrdorkesq",
+   "title": "Converse Chuck Taylor SPD compatible cycling shoes"
+  },
+  "bike_accessory_tyres": {
+   "source": "https://www.flickr.com/photos/29558127@N06/14881331552",
+   "license": "BY",
+   "credit": "Glory Cycles",
+   "title": "Mavic-R-SYS-SLR-2015-Rear-Wheel"
+  },
+  "bike_accessory_computer": {
+   "source": "https://www.flickr.com/photos/33398364@N08/3686520975",
+   "license": "BY",
+   "credit": "Jeff Attaway",
+   "title": "Garmin Edge 705 {Action}"
+  },
+  "bike_accessory_radar": {
+   "source": "https://www.flickr.com/photos/89119745@N00/10596782184",
+   "license": "BY-SA",
+   "credit": "russteaches",
+   "title": "Bicycle Tail Lights Make Great Jack-o-Lantern Lights"
+  },
+  "bike_accessory_power": {
+   "source": "https://www.flickr.com/photos/99247795@N00/3220898843",
+   "license": "BY-SA",
+   "credit": "Richard Masoner / Cyclelicious",
+   "title": "Schwinn Racer"
+  },
+  "bike_accessory_trainer": {
+   "source": "https://www.flickr.com/photos/23243094@N00/4326694802",
+   "license": "BY-SA",
+   "credit": "Bekathwia",
+   "title": "Indoor bike trainer"
+  }
+ }
 }
