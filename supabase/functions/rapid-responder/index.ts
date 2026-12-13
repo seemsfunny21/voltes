@@ -48,7 +48,7 @@ Deno.serve(async req=>{
  const action=norm(payload.action,40);
  let admin=false; // PIN used only for rate-limited login, not on every API request.
  const sessionHash=tokenValid(payload.adminToken)?await digest(payload.adminToken):null;
- if(!admin&&sessionHash){const {data,error}=await db.from('voltes_admin_sessions').select('pin_version').eq('token_hash',sessionHash).maybeSingle();if(error)throw error;admin=!!data&&data.pin_version===await pinVersion()}
+ if(!admin&&sessionHash){const {data,error}=await db.from('voltes_admin_sessions').select('pin_version').eq('token_hash',sessionHash).gt('expires_at',new Date().toISOString()).maybeSingle();if(error)throw error;admin=!!data&&data.pin_version===await pinVersion()}
  if(!['state','signup','cancelSignup','login','logout'].includes(action)&&!admin)return bad('Απαιτείται PIN διαχειριστή',403);
  if(action==='logout'){if(sessionHash){const {error}=await db.from('voltes_admin_sessions').delete().eq('token_hash',sessionHash);if(error)throw error}return reply({ok:true})}
  if(action==='login'){
@@ -58,7 +58,7 @@ Deno.serve(async req=>{
   if(gate.error)throw gate.error;
   if(gate.data!==true)return bad('Λάθος PIN ή υπέρβαση προσπαθειών. Δοκίμασε αργότερα.',403);
   const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
-  const {error}=await db.from('voltes_admin_sessions').insert({token_hash:await digest(token),pin_version:await pinVersion()});if(error)throw error;
+  const {error}=await db.from('voltes_admin_sessions').insert({token_hash:await digest(token),pin_version:await pinVersion(),expires_at:new Date(Date.now()+30*86400000).toISOString()});if(error)throw error;
   return reply({ok:true,adminToken:token});
  }
  // Trash stays private: all routes below require a verified Admin session.

@@ -27,13 +27,13 @@ const tables={
  voltes_ride_admin_notes:[{ride_id:id,slowdown_notes:'PRIVATE_NOTE'}],
  voltes_signups:[{ride_id:id,name:'Αλέξης',cancel_token_hash:null}],
  voltes_route_templates:[],
- voltes_admin_sessions:[{token_hash:hash(token),pin_version:hash('test:1234')}]
+ voltes_admin_sessions:[{token_hash:hash(token),pin_version:hash('test:1234'),expires_at:new Date(Date.now()+86400000).toISOString()}]
 };
 let calls=[],rpcError=null,handler;
 function query(table){
  calls.push(table);let filters=[],single=false;
- const q={select(){return q},order(){return q},eq(k,v){filters.push([k,v]);return q},is(k,v){filters.push([k,v]);return q},limit(){return q},single(){single=true;return q},maybeSingle(){single=true;return q},insert(){return q},update(){return q},delete(){return q},then(resolve,reject){
-  const matched=(tables[table]||[]).filter(row=>filters.every(([k,v])=>row[k]===v));
+ const q={select(){return q},order(){return q},eq(k,v){filters.push([k,v]);return q},gt(k,v){filters.push([k,v,'gt']);return q},is(k,v){filters.push([k,v]);return q},limit(){return q},single(){single=true;return q},maybeSingle(){single=true;return q},insert(){return q},update(){return q},delete(){return q},then(resolve,reject){
+  const matched=(tables[table]||[]).filter(row=>filters.every(([k,v,op])=>op==='gt'?String(row[k]||'')>String(v):row[k]===v));
   return Promise.resolve({data:single?(matched[0]||null):matched,error:null}).then(resolve,reject);
  }};return q;
 }

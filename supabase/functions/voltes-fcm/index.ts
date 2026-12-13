@@ -19,7 +19,7 @@ async function verifiedAdmin(token: unknown): Promise<boolean> {
   const pin = Deno.env.get("ADMIN_PIN") || "";
   if (!pin || typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)) return false;
   const hash = await sha256(token);
-  const { data, error } = await db.from("voltes_admin_sessions").select("pin_version").eq("token_hash", hash).maybeSingle();
+  const { data, error } = await db.from("voltes_admin_sessions").select("pin_version").eq("token_hash", hash).gt("expires_at", new Date().toISOString()).maybeSingle();
   if (error) throw error;
   return Boolean(data && data.pin_version === await sha256(KEY + ":" + pin));
 }

@@ -47,6 +47,14 @@ async function authenticateZelda(req: Request) {
   return member.id;
 }
 
+async function withinRateLimit(memberId: string, action: string, limit: number) {
+  const { data, error } = await db.rpc("voltes_activity_rate_limit", {
+    p_member: memberId, p_action: action, p_limit: limit, p_window_seconds: 3600
+  });
+  if (error) throw error;
+  return data === true;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (req.method !== "POST") return reply({ error: "Method not allowed" }, 405);
@@ -96,6 +104,9 @@ Deno.serve(async (req: Request) => {
     }
 
     if (body.action === "createZeldaPairCode") {
+      if (!await withinRateLimit(memberId, "createZeldaPairCode", 10)) {
+        return reply({ error: "Πολλές προσπάθειες σύνδεσης. Δοκίμασε ξανά αργότερα." }, 429);
+      }
       const code = randomToken();
       const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
       const { error } = await db.from("zelda_activity_pair_codes").insert({
@@ -106,6 +117,9 @@ Deno.serve(async (req: Request) => {
     }
 
     if (body.action === "sync") {
+      if (!await withinRateLimit(memberId, "sync", 60)) {
+        return reply({ error: "Πολλοί συγχρονισμοί. Δοκίμασε ξανά αργότερα." }, 429);
+      }
       if (!Array.isArray(body.days) || body.days.length < 1 || body.days.length > 60) {
         return reply({ error: "Απαιτούνται 1–60 ημερήσια σύνολα." }, 400);
       }

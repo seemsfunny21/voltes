@@ -18,7 +18,7 @@ const json=(value:unknown,status=200)=>new Response(JSON.stringify(value),{statu
 const sha256=async(text:string)=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text))),b=>b.toString(16).padStart(2,"0")).join("");
 async function isAdmin(token:unknown):Promise<boolean>{
  if(typeof token!=="string"||!/^[0-9a-f]{64}$/.test(token)||!PIN)return false;
- const session=await db.from("voltes_admin_sessions").select("pin_version").eq("token_hash",await sha256(token)).maybeSingle();
+ const session=await db.from("voltes_admin_sessions").select("pin_version").eq("token_hash",await sha256(token)).gt("expires_at",new Date().toISOString()).maybeSingle();
  if(session.error)throw session.error;
  const version=await sha256(ROLE_KEY+":"+PIN);
  return Boolean(session.data&&session.data.pin_version===version);
