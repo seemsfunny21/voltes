@@ -588,7 +588,9 @@ function memberRegisterPage(){
  return `<h1>Εγγραφή νέου μέλους</h1><section class="card member-account-page">
   <p class="muted">Δημιούργησε το προσωπικό σου προφίλ χωρίς email. Κράτησε τον κωδικό σου. Αν τον θυμάσαι, μπορείς να τον αλλάξεις μόνος σου. Ο Admin βοηθά μόνο όταν τον ξεχάσεις.</p>
   <form id="memberRegisterForm" autocomplete="on">
-   <label>Όνομα και επώνυμο<input name="name" required minlength="3" maxlength="70" autocomplete="name" placeholder="π.χ. Κώστας Παπαδόπουλος"></label>
+   <label>Ψευδώνυμο<input name="username" required minlength="2" maxlength="70" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="π.χ. seemsfunny"></label>
+   <label>Όνομα<input name="firstName" required minlength="1" maxlength="50" autocomplete="given-name" placeholder="Το όνομά σου"></label>
+   <label>Επώνυμο<input name="lastName" required minlength="1" maxlength="50" autocomplete="family-name" placeholder="Το επώνυμό σου"></label>
    <label>Τύπος νέου κωδικού<select name="credentialType"><option value="password">Κωδικός · 5–15 χαρακτήρες</option><option value="pin">PIN · 4–8 ψηφία</option></select></label><label>PIN ή προσωπικός κωδικός<input type="password" name="password" required minlength="5" maxlength="15" autocomplete="new-password" placeholder="PIN 4–8 ή κωδικός 5–15"></label>
    <label>Επιβεβαίωση κωδικού<input type="password" name="confirmPassword" required minlength="5" maxlength="15" autocomplete="new-password"></label>
    <div class="member-access-actions"><button class="btn" type="submit">Δημιουργία προφίλ</button><button class="btn secondary" type="button" data-go="members">Πίσω</button></div>
@@ -600,7 +602,7 @@ function memberLoginPage(){
  return `<h1>Σύνδεση μέλους</h1><section class="card member-account-page">
   <p class="muted">Συνδέσου με το όνομα ή ψευδώνυμο και τον προσωπικό σου κωδικό.</p>
   <form id="memberLoginForm" autocomplete="on">
-   <label>Όνομα ή ψευδώνυμο<input name="name" required maxlength="70" autocomplete="username" value="${safe(readLocal('voltesLastSignupName'))}"></label>
+   <label>Ψευδώνυμο<input name="name" required maxlength="70" autocomplete="username" autocapitalize="off" value="${safe(readLocal('voltesLastSignupName'))}"></label>
    <label>PIN ή κωδικός<input type="password" name="password" required autocomplete="current-password" minlength="4" maxlength="64"></label>
    <div class="member-access-actions"><button class="btn" type="submit">Σύνδεση</button><button class="btn secondary" type="button" data-go="memberRegister">Νέα εγγραφή</button></div>
   </form>
@@ -1200,13 +1202,15 @@ app.addEventListener('submit',async e=>{
  e.preventDefault();let f=e.target;if(['gameActivityForm','gameMessageForm','gamePlanForm'].includes(f.id)||f.matches?.('.game-rate-form,.game-economy-form'))return handleGameSubmit(e);let d=new FormData(f);
  const values=Object.fromEntries(d.entries());
  if(f.id==='memberRegisterForm'||f.id==='memberLoginForm'){
-  const name=String(values.name||'').trim(),password=String(values.password||'');
-  if(name.length<2||name.length>70||(f.id==='memberRegisterForm'?!matchesMemberCredential(password,values.credentialType):password.length<4||password.length>64)){toast('Έλεγξε το όνομα και τον κωδικό.');return}
-  if(f.id==='memberRegisterForm'&&name.split(/\s+/).length<2){toast('Συμπλήρωσε όνομα και επώνυμο.');return}
-  if(f.id==='memberRegisterForm'&&password!==String(values.confirmPassword||'')){toast('Οι κωδικοί δεν ταιριάζουν.');return}
+  const registering=f.id==='memberRegisterForm';
+  const name=String(registering?values.username:values.name||'').trim(),password=String(values.password||'');
+  const firstName=String(values.firstName||'').trim(),lastName=String(values.lastName||'').trim();
+  if(name.length<2||name.length>70||(registering?!matchesMemberCredential(password,values.credentialType):password.length<4||password.length>64)){toast('Έλεγξε το ψευδώνυμο και τον κωδικό.');return}
+  if(registering&&(!firstName||firstName.length>50||!lastName||lastName.length>50)){toast('Συμπλήρωσε όνομα και επώνυμο.');return}
+  if(registering&&password!==String(values.confirmPassword||'')){toast('Οι κωδικοί δεν ταιριάζουν.');return}
   const button=f.querySelector('button[type="submit"]');if(button)button.disabled=true;
   try{
-   const result=await memberApi(f.id==='memberRegisterForm'?'register':'login',{name,password});
+   const result=await memberApi(registering?'register':'login',{name,...(registering?{firstName,lastName}:{}),password});
    if(result.mustChangePassword){bootstrapMemberName=name;route='memberBootstrap';render();return}
    memberSignedIn(result);await refresh();if(f.id==='memberRegisterForm')await gameCall('join');navigate('memberProfile');autoSyncBikeCloud().catch(()=>{});
   }catch(err){if(button)button.disabled=false;toast(err.message||'Η σύνδεση απέτυχε.')}
