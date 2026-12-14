@@ -32,8 +32,3 @@ jobs:
         run: deno check --node-modules-dir=auto --no-lock supabase/functions/voltes-weather/index.ts
       - name: Check shared app accounts
         run: deno check --node-modules-dir=auto --no-lock supabase/functions/app-accounts/index.ts
-        run: |
-          deno check --node-modules-dir=auto --no-lock supabase/functions/voltes-fcm/index.ts
-          deno check --node-modules-dir=auto --no-lock supabase/functions/voltes-push/index.ts
-          deno check --node-modules-dir=auto --no-lock supabase/functions/voltes-weather/index.ts
-          deno check --node-modules-dir=auto --no-lock supabase/functions/app-accounts/index.ts
