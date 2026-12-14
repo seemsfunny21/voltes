@@ -439,7 +439,7 @@ function themeSettings(){
   <p class="muted">Σύνδεσε την εφαρμογή Δραστηριότητα για να περνούν αυτόματα τα ημερήσια βήματά σου και να υπολογίζονται οι ανταμοιβές άθλησης.</p>
   ${memberAccount&&memberToken?'<p class="note">Προσωπικό προφίλ: <b>'+safe(memberName())+'</b>.</p>'+activityState:activityState+'<button type="button" class="btn" data-do="connectActivity">Σύνδεση ή είσοδος μέλους</button>'}
   <small class="note">Η πρόσβαση στα βήματα εγκρίνεται στο Health Connect. Η κατάσταση σύνδεσης ανανεώνεται αυτόματα όταν επιστρέφεις στην εφαρμογή.</small>
-  <a class="btn secondary" href="intent://steps?module=voltes#Intent;scheme=seemsfunnyactivity;package=gr.seemsfunny.activitybridge;S.browser_fallback_url=https%3A%2F%2Fgithub.com%2Fseemsfunny21%2Factivity%2Freleases%2Fdownload%2Flatest%2Factivity.apk;end">Άνοιγμα Activity APK · Συγχρονισμός βημάτων</a><a class="btn secondary" href="https://github.com/seemsfunny21/activity/releases/download/latest/activity.apk" target="_blank" rel="noopener noreferrer">Κατέβασε το Activity APK</a>
+  <a class="btn secondary" href="intent://steps?module=voltes#Intent;scheme=seemsfunnyactivity;package=gr.seemsfunny.activitybridge;S.browser_fallback_url=https%3A%2F%2Fgithub.com%2Fseemsfunny21%2Fapplications%2Freleases%2Fdownload%2Flatest%2Factivity.apk;end">Άνοιγμα Activity APK · Συγχρονισμός βημάτων</a><a class="btn secondary" href="https://github.com/seemsfunny21/activity/releases/download/latest/activity.apk" target="_blank" rel="noopener noreferrer">Κατέβασε το Activity APK</a>
  </section>`;
  const adminPanel=admin?`
   <div class="settings-admin-primary">
