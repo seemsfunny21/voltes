@@ -89,13 +89,13 @@ Deno.serve(async req=>{
  const action=String(p.action||'').slice(0,40);
  try{
   if(action==='register'){
-   const name=cleanName(p.name),password=p.password;
-   if(name.length<2||name.length>70||!validNewPassword(password))
-    return bad('Γράψε όνομα ή ψευδώνυμο 2–70 χαρακτήρων και PIN 4–8 ψηφίων ή κωδικό 5–15 χαρακτήρων.');
+   const name=cleanName(p.name),firstName=cleanName(p.firstName),lastName=cleanName(p.lastName),password=p.password;
+   if(name.length<2||name.length>70||firstName.length<1||firstName.length>50||lastName.length<1||lastName.length>50||!validNewPassword(password))
+    return bad('Συμπλήρωσε ψευδώνυμο, όνομα, επώνυμο και έγκυρο PIN ή προσωπικό κωδικό.');
    const salt=toHex(crypto.getRandomValues(new Uint8Array(16)));
    const hash=await passwordHash(password,salt);
    const {data,error}=await db.rpc('voltes_member_register',{
-    p_name:name,p_hash:hash,p_salt:salt,p_iterations:iterations
+    p_name:name,p_first_name:firstName,p_last_name:lastName,p_hash:hash,p_salt:salt,p_iterations:iterations
    });
    if(error){
     if(error.code==='23505')return bad('Αυτό το όνομα χρησιμοποιείται ήδη. Διάλεξε άλλο ή ζήτησε ενεργοποίηση από τον Admin.',409);
