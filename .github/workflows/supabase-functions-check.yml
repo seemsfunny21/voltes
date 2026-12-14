@@ -29,3 +29,4 @@ jobs:
           deno check --node-modules-dir=auto --no-lock supabase/functions/voltes-fcm/index.ts
           deno check --node-modules-dir=auto --no-lock supabase/functions/voltes-push/index.ts
           deno check --node-modules-dir=auto --no-lock supabase/functions/voltes-weather/index.ts
+          deno check --node-modules-dir=auto --no-lock supabase/functions/app-accounts/index.ts
